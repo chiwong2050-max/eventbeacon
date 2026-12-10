@@ -2,19 +2,20 @@
 
 import { usePathname, useRouter } from 'next/navigation';
 import { Globe } from 'lucide-react';
-import { LOCALES, LOCALE_NAMES, type Locale } from '@/lib/i18n';
+import { LOCALES, LOCALE_NAMES, isLocale, localePath, type Locale } from '@/lib/i18n';
 
 export default function LanguageSwitcher({ current }: { current: Locale }) {
   const pathname = usePathname();
   const router = useRouter();
 
   function switchTo(locale: Locale) {
-    // Replace the first path segment with the new locale.
     const segs = pathname.split('/').filter(Boolean);
-    if (segs[0]) segs[0] = locale;
-    else segs.unshift(locale);
+    // Only drop the first segment when it is actually a language prefix.
+    // Otherwise (/events, /faq ...) keep the whole path and add the locale in
+    // front, so /events becomes /es/events rather than /es.
+    const rest = segs[0] && isLocale(segs[0]) ? `/${segs.slice(1).join('/')}` : pathname;
     document.cookie = `eb_locale=${locale}; path=/; max-age=31536000`;
-    router.push(`/${segs.join('/')}`);
+    router.push(localePath(locale, rest || '/'));
   }
 
   return (

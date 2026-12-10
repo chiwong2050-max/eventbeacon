@@ -2,11 +2,13 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import sql from '@/app/api/utils/sql';
-import EventMap from '@/components/EventMap';
+import EventMap from '@/components/EventMapLazy';
 import EventActions from '@/components/EventActions';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import { SITE_URL } from '@/lib/site';
 import { formatEventDate, formatEventTime, type EventRow } from '@/lib/events';
+import { getLocale } from '@/lib/locale';
+import { getDict, localePath } from '@/lib/i18n';
 
 export const dynamic = 'force-dynamic';
 
@@ -43,7 +45,8 @@ const DEFAULT_CARD = '/anything-uploads/0a7db28d-d99b-4754-bd87-b4d7828bf127.jpg
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const ev = await getEvent(slug);
-  if (!ev) return { title: 'Event not found — EventBeacon', robots: { index: false } };
+  const locale = await getLocale();
+  if (!ev) return { title: 'Event not found', robots: { index: false } };
 
   const description = `${formatEventDate(ev.start_at, ev.timezone)} · ${
     [ev.venue_name, ev.suburb].filter(Boolean).join(', ') || 'See listing for details'
@@ -52,9 +55,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const url = `${SITE_URL}/event/${ev.slug}`;
 
   return {
-    title: `${ev.title} — EventBeacon`,
+    title: ev.title,
     description,
-    alternates: { canonical: `/event/${ev.slug}` },
     openGraph: {
       title: ev.title,
       description,
@@ -88,6 +90,9 @@ export default async function EventDetailPage({ params }: Props) {
   const { slug } = await params;
   const ev = await getEvent(slug);
   if (!ev) notFound();
+
+  const locale = await getLocale();
+  const dict = getDict(locale);
 
   const isPast = new Date(ev.end_at || ev.start_at).getTime() < Date.now() - 6 * 3600 * 1000;
 
@@ -228,8 +233,8 @@ export default async function EventDetailPage({ params }: Props) {
       />
       <Breadcrumbs
         items={[
-          { name: 'Home', href: '/' },
-          { name: 'Events', href: '/events' },
+          { name: 'Home', href: localePath(locale, '/') },
+          { name: dict.eventsTitle, href: localePath(locale, '/events') },
           ...(ev.suburb
             ? [
                 {
@@ -246,11 +251,11 @@ export default async function EventDetailPage({ params }: Props) {
 
       {isPast && (
         <div className="mt-4 bg-stone-100 border border-stone-300 rounded-2xl p-4">
-          <p className="font-semibold text-stone-800">This event has ended</p>
+          <p className="font-semibold text-stone-800">{dict.eventEndedTitle}</p>
           <p className="text-sm text-stone-600 mt-1">
-            It took place on {fullDate}. Looking for something to do?{' '}
-            <Link href="/events" className="text-[#C2571B] underline">
-              Browse upcoming events
+            {dict.eventEndedBody} {fullDate}.{' '}
+            <Link href={localePath(locale, '/events')} className="text-[#C2571B] underline">
+              {dict.eventBrowseUpcoming}
             </Link>
             .
           </p>
@@ -281,9 +286,9 @@ export default async function EventDetailPage({ params }: Props) {
           </p>
           <p className="mt-2">
             {ev.is_free ? (
-              <span className="text-green-700 font-medium">Free</span>
+              <span className="text-green-700 font-medium">{dict.eventFree}</span>
             ) : (
-              <span className="text-stone-700">{ev.price_note || 'Paid event'}</span>
+              <span className="text-stone-700">{ev.price_note || dict.eventPaid}</span>
             )}
           </p>
         </div>
@@ -293,21 +298,21 @@ export default async function EventDetailPage({ params }: Props) {
 
       {ev.description && (
         <section className="mt-6">
-          <h2 className="text-lg font-semibold mb-2">About this event</h2>
+          <h2 className="text-lg font-semibold mb-2">{dict.eventAbout}</h2>
           <p className="text-stone-700 whitespace-pre-line">{ev.description}</p>
         </section>
       )}
 
       {ev.organiser_name && (
         <section className="mt-6">
-          <h2 className="text-lg font-semibold mb-2">Organiser</h2>
+          <h2 className="text-lg font-semibold mb-2">{dict.eventOrganiser}</h2>
           <p className="text-stone-700">{ev.organiser_name}</p>
         </section>
       )}
 
       {ev.latitude && ev.longitude && (
         <section className="mt-6">
-          <h2 className="text-lg font-semibold mb-2">Map</h2>
+          <h2 className="text-lg font-semibold mb-2">{dict.eventMap}</h2>
           <EventMap events={[ev]} center={{ lat: ev.latitude, lon: ev.longitude }} />
           <a
             href={directionsUrl}
@@ -315,29 +320,29 @@ export default async function EventDetailPage({ params }: Props) {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 text-sm text-[#C2571B] underline mt-2"
           >
-            Get directions
+            {dict.eventDirections}
           </a>
         </section>
       )}
 
       {nearbyList && (
         <section className="mt-8">
-          <h2 className="text-lg font-semibold mb-2">More events nearby</h2>
+          <h2 className="text-lg font-semibold mb-2">{dict.eventMoreNearby}</h2>
           {nearbyList}
         </section>
       )}
 
       {organiserList && (
         <section className="mt-8">
-          <h2 className="text-lg font-semibold mb-2">More from this organiser</h2>
+          <h2 className="text-lg font-semibold mb-2">{dict.eventMoreOrganiser}</h2>
           {organiserList}
         </section>
       )}
 
       <section className="mt-8 bg-stone-50 border border-stone-200 rounded-2xl p-4">
         <p className="text-sm text-stone-600">
-          This listing is from <strong>{ev.source_name || 'the organiser'}</strong>. EventBeacon
-          doesn&apos;t sell tickets — you book or find out more on the organiser&apos;s own page.
+          {dict.eventListingFrom} <strong>{ev.source_name || 'EventBeacon'}</strong>.{' '}
+          {dict.eventListingNoTickets}
         </p>
         {ev.source_url && (
           <a
@@ -346,7 +351,7 @@ export default async function EventDetailPage({ params }: Props) {
             rel="noopener noreferrer"
             className="inline-block mt-3 px-6 py-3 rounded-full bg-[#C2571B] text-white font-semibold hover:bg-[#a94a16]"
           >
-            View on {ev.source_name || "organiser's page"}
+            {dict.eventViewOn} {ev.source_name || 'EventBeacon'}
           </a>
         )}
       </section>

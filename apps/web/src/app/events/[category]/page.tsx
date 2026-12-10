@@ -15,15 +15,15 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category: slug } = await params;
   const name = categoryFromSlug(slug);
-  if (!name) return { title: 'Category not found — EventBeacon', robots: { index: false } };
+  if (!name) return { title: 'Category not found', robots: { index: false } };
   const countRows = await sql(
     `SELECT COUNT(*)::int AS total FROM events WHERE status='published' AND start_at >= now() AND category = $1`,
     [name]
   );
   const total = countRows[0]?.total ?? 0;
-  if (total === 0) return { title: `${name} events — EventBeacon`, robots: { index: false } };
+  if (total === 0) return { title: `${name} events`, robots: { index: false } };
   return {
-    title: `Free ${name.toLowerCase()} events near you — EventBeacon`,
+    title: `Free ${name.toLowerCase()} events near you`,
     description: `${total} upcoming ${name.toLowerCase()} event${total === 1 ? '' : 's'} listed by local organisers.`,
   };
 }

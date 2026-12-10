@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import EditEventModal from '@/components/EditEventModal';
+import EditEventModal from '@/components/EditEventModalLazy';
 
 type EventRowT = {
   id: number;

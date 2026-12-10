@@ -5,8 +5,9 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { List, Map as MapIcon, SlidersHorizontal, X } from 'lucide-react';
 import EventCard from './EventCard';
-import EventMap from './EventMap';
+import EventMap from './EventMapLazy';
 import { CATEGORIES } from '@/lib/events';
+import { getDict, getUi, localePath, type Locale } from '@/lib/i18n';
 
 type Props = {
   events: EventRow[];
@@ -17,21 +18,25 @@ type Props = {
   hasLocation: boolean;
   distance: number;
   fewResults: boolean;
+  locale?: Locale;
 };
-
-const DATE_CHIPS = [
-  { key: 'today', label: 'Today' },
-  { key: 'weekend', label: 'This weekend' },
-  { key: 'week', label: 'This week' },
-  { key: 'month', label: 'This month' },
-];
 
 export default function ResultsClient(props: Props) {
   const { events, page, pages, center, countLine, hasLocation, distance, fewResults } = props;
+  const locale = props.locale || 'en';
+  const dict = getDict(locale);
+  const ui = getUi(locale);
   const router = useRouter();
   const searchParams = useSearchParams();
   const [view, setView] = useState<'list' | 'map'>('list');
   const [filtersOpen, setFiltersOpen] = useState(false);
+
+  const DATE_CHIPS = [
+    { key: 'today', label: ui.dateToday },
+    { key: 'weekend', label: ui.dateWeekend },
+    { key: 'week', label: ui.dateWeek },
+    { key: 'month', label: ui.dateMonth },
+  ];
 
   const activeCats = (searchParams.get('cat') || '').split(',').filter(Boolean);
   const when = searchParams.get('when') || '';
@@ -46,7 +51,7 @@ export default function ResultsClient(props: Props) {
       else params.set(k, v);
     }
     params.delete('page'); // any filter change resets to page 1
-    router.push(`/events?${params.toString()}`);
+    router.push(`${localePath(locale, '/events')}?${params.toString()}`);
   }
 
   function toggleCat(cat: string) {
@@ -65,7 +70,7 @@ export default function ResultsClient(props: Props) {
   function pageUrl(p: number) {
     const params = new URLSearchParams(searchParams.toString());
     params.set('page', String(p));
-    return `/events?${params.toString()}`;
+    return `${localePath(locale, '/events')}?${params.toString()}`;
   }
 
   const hasActiveFilters =
@@ -74,7 +79,7 @@ export default function ResultsClient(props: Props) {
   const filterPanel = (
     <div className="flex flex-col gap-4">
       <div>
-        <p className="text-xs font-medium text-stone-600 mb-1.5">Category</p>
+        <p className="text-xs font-medium text-stone-600 mb-1.5">{dict.filterCategory}</p>
         <div className="flex flex-wrap gap-2">
           {CATEGORIES.map((c) => (
             <button
@@ -94,7 +99,7 @@ export default function ResultsClient(props: Props) {
       </div>
 
       <div>
-        <p className="text-xs font-medium text-stone-600 mb-1.5">When</p>
+        <p className="text-xs font-medium text-stone-600 mb-1.5">{dict.filterWhen}</p>
         <div className="flex flex-wrap gap-2 items-center">
           {DATE_CHIPS.map((c) => (
             <button
@@ -171,11 +176,11 @@ export default function ResultsClient(props: Props) {
                 params.set('lon', String(center.lon));
               }
               if (searchParams.get('place')) params.set('place', searchParams.get('place')!);
-              router.push(`/events?${params.toString()}`);
+              router.push(`${localePath(locale, '/events')}?${params.toString()}`);
             }}
             className="text-sm text-[#C2571B] underline"
           >
-            Clear all filters
+            {dict.clearFilters}
           </button>
         )}
       </div>
@@ -188,9 +193,9 @@ export default function ResultsClient(props: Props) {
     ) : events.length === 0 ? (
       <div className="bg-white border border-stone-200 rounded-2xl p-8 text-center">
         <p className="text-stone-600">
-          No events matched your filters. Try a wider distance, clear a filter, or{' '}
-          <Link href="/submit" className="text-[#C2571B] underline">
-            submit an event
+          {dict.noEventsMatched}{' '}
+          <Link href={localePath(locale, '/submit')} className="text-[#C2571B] underline">
+            {dict.submitEvent}
           </Link>
           .
         </p>
@@ -215,12 +220,12 @@ export default function ResultsClient(props: Props) {
         >
           <span className="flex items-center gap-2">
             <SlidersHorizontal size={15} />
-            Filters
+            {dict.filters}
             {hasActiveFilters && (
               <span className="w-2 h-2 rounded-full bg-[#C2571B]" aria-hidden="true" />
             )}
           </span>
-          {filtersOpen ? <X size={15} /> : <span className="text-stone-400">Show</span>}
+          {filtersOpen ? <X size={15} /> : <span className="text-stone-400">{dict.show}</span>}
         </button>
         {filtersOpen && (
           <div className="border border-t-0 border-stone-300 rounded-b-xl bg-white p-4">
@@ -240,13 +245,13 @@ export default function ResultsClient(props: Props) {
             onClick={() => setView('list')}
             className={`px-3 py-1.5 flex items-center gap-1 ${view === 'list' ? 'bg-[#C2571B] text-white' : 'bg-white'}`}
           >
-            <List size={14} /> List
+            <List size={14} /> {dict.viewList}
           </button>
           <button
             onClick={() => setView('map')}
             className={`px-3 py-1.5 flex items-center gap-1 ${view === 'map' ? 'bg-[#C2571B] text-white' : 'bg-white'}`}
           >
-            <MapIcon size={14} /> Map
+            <MapIcon size={14} /> {dict.viewMap}
           </button>
         </div>
       </div>
@@ -260,7 +265,7 @@ export default function ResultsClient(props: Props) {
             onClick={() => pushParams({ distance: '50' })}
             className="px-5 py-2.5 rounded-full border border-[#C2571B] text-[#C2571B] font-medium hover:bg-amber-50"
           >
-            Show events further away
+            {dict.showFurtherAway}
           </button>
         </div>
       )}

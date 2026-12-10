@@ -1,10 +1,20 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Check, ChevronLeft, ChevronRight, MapPin } from 'lucide-react';
 import LocationPicker from '@/components/LocationPicker';
 import { CATEGORIES, type Place } from '@/lib/events';
+import { getDict, isLocale, localePath, type Locale } from '@/lib/i18n';
+
+function useLocale(): Locale {
+  const [locale, setLocale] = useState<Locale>('en');
+  useEffect(() => {
+    const m = document.cookie.match(/(?:^|; )eb_locale=([^;]+)/);
+    if (m && isLocale(m[1])) setLocale(m[1] as Locale);
+  }, []);
+  return locale;
+}
 
 const TIMEZONES = [
   'Australia/Melbourne',
@@ -41,6 +51,8 @@ type FormState = {
 };
 
 export default function SubmitEventPage() {
+  const locale = useLocale();
+  const dict = getDict(locale);
   const [step, setStep] = useState(0);
   const [form, setForm] = useState<FormState>({
     title: '',
@@ -149,17 +161,13 @@ export default function SubmitEventPage() {
         <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-green-100 mb-4">
           <Check size={28} className="text-green-700" />
         </div>
-        <h1 className="text-2xl font-bold">Thanks — your event was submitted!</h1>
-        <p className="text-stone-600 mt-3">
-          It&apos;s now waiting for a quick check by our team. Once approved, it will appear in
-          search results — usually within a day or two. We&apos;ll only publish free,
-          family-friendly, real local events.
-        </p>
+        <h1 className="text-2xl font-bold">{dict.submitThanksTitle}</h1>
+        <p className="text-stone-600 mt-3">{dict.submitThanksBody}</p>
         <Link
-          href="/events"
+          href={localePath(locale, '/events')}
           className="inline-block mt-6 px-6 py-2.5 rounded-full bg-[#C2571B] text-white font-medium hover:bg-[#a94a16]"
         >
-          Browse events
+          {dict.submitBrowse}
         </Link>
       </main>
     );
@@ -379,18 +387,16 @@ export default function SubmitEventPage() {
 
   return (
     <main className="max-w-2xl mx-auto px-4 py-8">
-      <h1 className="text-2xl font-bold">Submit an event — it&apos;s free</h1>
-      <p className="text-stone-600 mt-2 mb-6">
-        List a real, local, family-friendly event. We review every submission before it appears.
-      </p>
+      <h1 className="text-2xl font-bold">{dict.submitTitle}</h1>
+      <p className="text-stone-600 mt-2 mb-6">{dict.submitIntro}</p>
 
       {/* Event rules panel */}
       <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 mb-6">
-        <p className="text-sm font-semibold text-stone-800">Event rules</p>
+        <p className="text-sm font-semibold text-stone-800">{dict.submitRules}</p>
         <ul className="text-sm text-stone-600 mt-1.5 list-disc list-inside">
-          <li>Family-friendly events only.</li>
-          <li>Real events only — no ads, no fake listings.</li>
-          <li>We don&apos;t sell tickets here — you book on the organiser&apos;s own page.</li>
+          <li>{dict.submitRule1}</li>
+          <li>{dict.submitRule2}</li>
+          <li>{dict.submitRule3}</li>
         </ul>
       </div>
 

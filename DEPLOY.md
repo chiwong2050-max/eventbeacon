@@ -36,12 +36,33 @@ from it, so links to uploaded files are baked in at build time.
 ## Start
 
 ```
-cd apps/web && yarn start -p "${PORT:-4000}"
+cd apps/web && yarn start -p "${PORT:-3064}"
 ```
 
-The server listens on `$PORT`, falling back to 4000 when it is unset or empty.
-Put nginx in front and proxy to that port; pass through `Host`,
+On the production server the app runs behind nginx: nginx terminates TLS for
+`https://localeventfinder.community` and proxies to the app on
+`127.0.0.1:3064` (bound via `PORT=3064`). The app is supervised by systemd, which
+restarts it on failure and starts it on boot. Pass through `Host`,
 `X-Forwarded-For` and `X-Forwarded-Proto`.
+
+## Locale routing
+
+Language prefixes (`/es/events`, `/fr/about`, …) are stripped by the `rewrites()`
+rules in `apps/web/next.config.js`. English stays on the unprefixed, canonical
+URLs (`/`, `/events`, …); the other languages are served from `/<locale>/...`.
+`src/proxy.ts` reads the first path segment and passes the locale to the app on
+the `x-eb-locale` request header.
+
+## Expire-events cron
+
+A daily cron calls the expire-events endpoint to hide events that have ended:
+
+```
+0 3 * * * curl -fsS "https://localeventfinder.community/api/cron/expire-events?token=$CRON_SECRET"
+```
+
+The endpoint accepts the secret either as `?token=...` or in the `x-cron-token`
+header. Set `CRON_SECRET` in the host environment (see below).
 
 ## Environment variables (names only)
 

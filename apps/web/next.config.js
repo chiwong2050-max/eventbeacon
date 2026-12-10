@@ -54,8 +54,21 @@ const nextConfig = {
       },
     ];
   },
-  rewrites() {
-    return [];
+  // Locale-prefixed URLs render the unprefixed (English) routes. The active
+  // locale is set on the request as `x-eb-locale` by proxy.ts. We deliberately
+  // do NOT rewrite in proxy.ts: behind nginx req.nextUrl is the internal host,
+  // so a rewrite there tries to proxy to https://localhost and fails.
+  async rewrites() {
+    return [
+      {
+        source: '/:locale(en|es|fr|de|pt|it|zh|ja|ko|ar|hi)',
+        destination: '/',
+      },
+      {
+        source: '/:locale(en|es|fr|de|pt|it|zh|ja|ko|ar|hi)/:path*',
+        destination: '/:path*',
+      },
+    ];
   },
 };
 

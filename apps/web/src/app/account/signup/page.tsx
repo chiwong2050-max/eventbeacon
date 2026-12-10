@@ -15,14 +15,25 @@
 'use client';
 
 import { useSearchParams } from 'next/navigation';
-import { type FormEvent, Suspense, useState } from 'react';
+import { type FormEvent, Suspense, useEffect, useState } from 'react';
 import { SocialSignInButtons } from '@/components/SocialSignInButtons';
 import { authClient } from '@/lib/auth-client';
 import { getSafeCallbackUrl } from '@/lib/safe-callback-url';
+import { getDict, isLocale, type Locale } from '@/lib/i18n';
+
+function useLocale(): Locale {
+  const [locale, setLocale] = useState<Locale>('en');
+  useEffect(() => {
+    const m = document.cookie.match(/(?:^|; )eb_locale=([^;]+)/);
+    if (m && isLocale(m[1])) setLocale(m[1] as Locale);
+  }, []);
+  return locale;
+}
 
 function SignUpForm() {
   const searchParams = useSearchParams();
   const callbackUrl = searchParams.get('callbackUrl') || '/';
+  const dict = getDict(useLocale());
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -62,10 +73,10 @@ function SignUpForm() {
         }}
         className="flex w-full max-w-[400px] flex-col gap-[16px] rounded-[12px] bg-white p-[24px] shadow"
       >
-        <h1 className="text-[24px] font-semibold">Create account</h1>
+        <h1 className="text-[24px] font-semibold">{dict.signUpTitle}</h1>
 
         <label className="flex flex-col gap-[4px] text-[14px]">
-          Email
+          {dict.signInEmail}
           <input
             type="email"
             required
@@ -76,7 +87,7 @@ function SignUpForm() {
         </label>
 
         <label className="flex flex-col gap-[4px] text-[14px]">
-          Password
+          {dict.signInPassword}
           <input
             type="password"
             required
@@ -96,7 +107,7 @@ function SignUpForm() {
           disabled={loading}
           className="rounded-[8px] bg-blue-600 p-[12px] text-[16px] font-medium text-white disabled:opacity-50"
         >
-          {loading ? 'Creating account…' : 'Sign Up'}
+          {loading ? dict.signUpBusy : dict.signUpButton}
         </button>
 
         <SocialSignInButtons callbackUrl={callbackUrl} />
@@ -105,7 +116,7 @@ function SignUpForm() {
           href={`/account/signin?callbackUrl=${encodeURIComponent(callbackUrl)}`}
           className="text-center text-[14px] text-blue-600 hover:underline"
         >
-          Already have an account? Sign in
+          {dict.signUpHaveAccount}
         </a>
       </form>
     </main>

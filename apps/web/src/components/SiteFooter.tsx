@@ -3,9 +3,11 @@
 import { useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
+import { getDict, localePath, type Locale } from '@/lib/i18n';
 
-export default function SiteFooter() {
+export default function SiteFooter({ locale }: { locale: Locale }) {
   const pathname = usePathname();
+  const dict = getDict(locale);
   const [message, setMessage] = useState('');
   const [email, setEmail] = useState('');
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
@@ -32,10 +34,10 @@ export default function SiteFooter() {
     <footer className="mt-12 border-t border-stone-200 bg-stone-50">
       <div className="max-w-5xl mx-auto px-4 py-8 grid gap-8 md:grid-cols-2">
         <div>
-          <p className="font-semibold mb-2">Report a problem / Suggest an idea</p>
+          <p className="font-semibold mb-2">{dict.footerReportTitle}</p>
           {state === 'sent' ? (
             <p className="text-green-700 bg-green-50 border border-green-200 rounded-lg px-4 py-3">
-              Thanks — your message was sent. We read every one.
+              {dict.footerThanks}
             </p>
           ) : (
             <form onSubmit={send} className="flex flex-col gap-2 max-w-md">
@@ -43,57 +45,52 @@ export default function SiteFooter() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 required
-                placeholder="What did you find, or what should we add?"
+                placeholder={dict.footerReportPlaceholder}
                 className="border border-stone-300 rounded-lg px-3 py-2 text-sm min-h-[70px]"
               />
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="Your email (optional)"
+                placeholder={dict.footerEmailPlaceholder}
                 className="border border-stone-300 rounded-lg px-3 py-2 text-sm"
               />
-              {state === 'error' && (
-                <p className="text-red-600 text-sm">Sending failed. Please try again.</p>
-              )}
+              {state === 'error' && <p className="text-red-600 text-sm">{dict.footerError}</p>}
               <button
                 type="submit"
                 disabled={state === 'sending'}
                 className="self-start text-sm px-4 py-2 rounded-full border border-stone-300 hover:bg-white disabled:opacity-50"
               >
-                {state === 'sending' ? 'Sending...' : 'Send'}
+                {state === 'sending' ? dict.footerSending : dict.footerSend}
               </button>
             </form>
           )}
         </div>
         <div className="text-sm text-stone-600 flex flex-col gap-2">
           <div className="flex flex-wrap gap-x-4 gap-y-1">
-            <Link href="/about" className="hover:underline">
-              About
+            <Link href={localePath(locale, '/about')} className="hover:underline">
+              {dict.footerAbout}
             </Link>
-            <Link href="/faq" className="hover:underline">
-              FAQ
+            <Link href={localePath(locale, '/faq')} className="hover:underline">
+              {dict.footerFaq}
             </Link>
-            <Link href="/terms" className="hover:underline">
-              Terms
+            <Link href={localePath(locale, '/terms')} className="hover:underline">
+              {dict.footerTerms}
             </Link>
-            <Link href="/privacy" className="hover:underline">
-              Privacy
+            <Link href={localePath(locale, '/privacy')} className="hover:underline">
+              {dict.footerPrivacy}
             </Link>
-            <Link href="/contact" className="hover:underline">
-              Contact
+            <Link href={localePath(locale, '/contact')} className="hover:underline">
+              {dict.footerContact}
             </Link>
-            <Link href="/submit" className="hover:underline">
-              Submit an event
+            <Link href={localePath(locale, '/submit')} className="hover:underline">
+              {dict.footerSubmit}
             </Link>
-            <Link href="/host-a-local-event" className="hover:underline">
-              Host a local event
+            <Link href={localePath(locale, '/host-a-local-event')} className="hover:underline">
+              {dict.footerHost}
             </Link>
           </div>
-          <p>
-            EventBeacon is a free directory of local events. We link to the organiser&apos;s page —
-            we never sell tickets.
-          </p>
+          <p>{dict.footerBlurb}</p>
           <p>© 2023 EventBeacon · localeventfinder.community</p>
         </div>
       </div>

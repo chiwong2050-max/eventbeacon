@@ -1,11 +1,18 @@
 import type { Metadata } from 'next';
+import { getLocale } from '@/lib/locale';
+import { getDict, localePath } from '@/lib/i18n';
 
-export const metadata: Metadata = {
-  title: 'FAQ',
-  description: 'How EventBeacon works: listing events, privacy, reporting problems, and contact.',
-  alternates: { canonical: '/faq' },
-  openGraph: { title: 'EventBeacon FAQ', url: '/faq' },
-};
+export const dynamic = 'force-dynamic';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const dict = getDict(locale);
+  return {
+    title: dict.faqTitle,
+    description: 'How EventBeacon works: listing events, privacy, reporting problems, and contact.',
+    openGraph: { title: dict.faqTitle, url: localePath(locale, '/faq') },
+  };
+}
 
 const GROUPS: { heading: string; faqs: { q: string; a: string }[] }[] = [
   {
@@ -90,7 +97,10 @@ const GROUPS: { heading: string; faqs: { q: string; a: string }[] }[] = [
   },
 ];
 
-export default function FaqPage() {
+export default async function FaqPage() {
+  const locale = await getLocale();
+  const dict = getDict(locale);
+  const heads = [dict.faqGroup1, dict.faqGroup2, dict.faqGroup3, dict.faqGroup4];
   const faqJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -109,10 +119,10 @@ export default function FaqPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
-      <h1 className="text-3xl font-bold">Frequently asked questions</h1>
-      {GROUPS.map((g) => (
+      <h1 className="text-3xl font-bold">{dict.faqTitle}</h1>
+      {GROUPS.map((g, gi) => (
         <section key={g.heading} className="mt-8">
-          <h2 className="text-xl font-semibold mb-3">{g.heading}</h2>
+          <h2 className="text-xl font-semibold mb-3">{heads[gi] || g.heading}</h2>
           <div className="flex flex-col gap-4">
             {g.faqs.map((f) => (
               <div key={f.q}>

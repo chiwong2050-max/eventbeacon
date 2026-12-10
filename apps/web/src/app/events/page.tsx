@@ -2,6 +2,9 @@ import type { Metadata } from 'next';
 import sql from '@/app/api/utils/sql';
 import ResultsClient from '@/components/ResultsClient';
 import { CATEGORIES, PAGE_SIZE, type EventRow } from '@/lib/events';
+import { containsRudeWords } from '@/lib/profanity';
+import { getLocale } from '@/lib/locale';
+import { getDict, localePath } from '@/lib/i18n';
 import Link from 'next/link';
 
 export const dynamic = 'force-dynamic';
@@ -17,15 +20,18 @@ function first(v: string | string[] | undefined): string {
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const sp = await searchParams;
   const q = first(sp.q);
+  const locale = await getLocale();
+  const dict = getDict(locale);
   return {
-    title: q ? `“${q}” events` : 'Events near you',
+    title: q ? `${dict.eventsMatching} “${q}”` : dict.eventsTitle,
     robots: { index: false },
-    alternates: { canonical: '/events' },
   };
 }
 
 export default async function EventsPage({ searchParams }: Props) {
   const sp = await searchParams;
+  const locale = await getLocale();
+  const dict = getDict(locale);
   const q = first(sp.q);
   const catParam = first(sp.cat);
   const cats = catParam
@@ -131,25 +137,41 @@ export default async function EventsPage({ searchParams }: Props) {
   const rudeQuery = containsRudeWords(q);
 
   const countLine = rudeQuery
-    ? 'No matches'
+    ? dict.searchNoMatches
     : hasLocation
-      ? `${total} event${total === 1 ? '' : 's'} within ${distance} km of ${placeLabel || 'your location'}`
-      : `${total} event${total === 1 ? '' : 's'} found`;
+      ? `${total} ${dict.eventsListed} · ${placeLabel || ''}`
+      : `${total} ${dict.eventsListed}`;
+
+  const emptySite = total === 0;
 
   return (
     <main className="max-w-5xl mx-auto px-4 py-6">
       <h1 className="text-2xl font-bold mb-4">
-        {rudeQuery ? 'Events near you' : q ? `Events matching “${q}”` : 'Events near you'}
+        {rudeQuery
+          ? dict.eventsTitle
+          : q
+            ? `${dict.eventsMatching} “${q}”`
+            : dict.eventsTitle}
       </h1>
 
-      {rudeQuery ? (
+      {emptySite && !rudeQuery ? (
         <div className="bg-white border border-stone-200 rounded-2xl p-8 text-center">
-          <p className="text-stone-600">No matches. Try a search like:</p>
+          <p className="text-stone-600">{dict.noEventsYet}</p>
+          <Link
+            href={localePath(locale, '/submit')}
+            className="inline-block mt-4 px-6 py-2.5 rounded-full bg-[#C2571B] text-white font-medium hover:bg-[#a94a16]"
+          >
+            {dict.submitEvent}
+          </Link>
+        </div>
+      ) : rudeQuery ? (
+        <div className="bg-white border border-stone-200 rounded-2xl p-8 text-center">
+          <p className="text-stone-600">{dict.searchNoMatches}</p>
           <div className="flex flex-wrap justify-center gap-2 mt-3">
             {['markets', 'music', 'family', 'free'].map((s) => (
               <Link
                 key={s}
-                href={`/events?q=${encodeURIComponent(s)}`}
+                href={`${localePath(locale, '/events')}?q=${encodeURIComponent(s)}`}
                 className="text-sm px-3 py-1.5 rounded-full border border-stone-300 hover:bg-stone-50"
               >
                 {s}
@@ -167,23 +189,20 @@ export default async function EventsPage({ searchParams }: Props) {
           hasLocation={hasLocation}
           distance={distance}
           fewResults={fewResults}
+          locale={locale}
         />
       )}
 
       {/* Subscribe to this search — a calendar feed built from these results */}
       <section className="mt-8 bg-amber-50 border border-amber-200 rounded-2xl p-4">
-        <p className="text-sm font-semibold text-stone-800">Subscribe to this search</p>
-        <p className="text-sm text-stone-600 mt-1">
-          Download this calendar file and add it to your calendar app (Apple Calendar, Google
-          Calendar, Outlook). The matching events will appear in your calendar, and the feed
-          refreshes on its own as new events are listed.
-        </p>
+        <p className="text-sm font-semibold text-stone-800">{dict.subscribeTitle}</p>
+        <p className="text-sm text-stone-600 mt-1">{dict.subscribeBody}</p>
         <a
           href={feedUrl}
           className="inline-block mt-2 text-sm text-[#C2571B] underline"
           download="eventbeacon.ics"
         >
-          Download the calendar file (.ics)
+          {dict.subscribeDownload}
         </a>
       </section>
     </main>

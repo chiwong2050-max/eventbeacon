@@ -63,6 +63,71 @@ type Dict = {
   typeProblem: string;
   typeIdea: string;
   emailNote: string;
+  skipToContent: string;
+  navBrowse: string;
+  navCalendar: string;
+  navHost: string;
+  navSaved: string;
+  navAbout: string;
+  navFaq: string;
+  navContact: string;
+  eventsTitle: string;
+  eventsMatching: string;
+  searchNoMatches: string;
+  noEventsMatched: string;
+  filterCategory: string;
+  filterWhen: string;
+  clearFilters: string;
+  filters: string;
+  show: string;
+  viewList: string;
+  viewMap: string;
+  showFurtherAway: string;
+  subscribeTitle: string;
+  subscribeBody: string;
+  subscribeDownload: string;
+  eventAbout: string;
+  eventOrganiser: string;
+  eventMap: string;
+  eventDirections: string;
+  eventMoreNearby: string;
+  eventMoreOrganiser: string;
+  eventListingFrom: string;
+  eventListingNoTickets: string;
+  eventViewOn: string;
+  eventEndedTitle: string;
+  eventEndedBody: string;
+  eventBrowseUpcoming: string;
+  eventFree: string;
+  eventPaid: string;
+  faqTitle: string;
+  faqGroup1: string;
+  faqGroup2: string;
+  faqGroup3: string;
+  faqGroup4: string;
+  aboutTitle: string;
+  aboutPara1: string;
+  aboutPara2: string;
+  aboutPara3: string;
+  submitTitle: string;
+  submitIntro: string;
+  submitRules: string;
+  submitRule1: string;
+  submitRule2: string;
+  submitRule3: string;
+  submitThanksTitle: string;
+  submitThanksBody: string;
+  submitBrowse: string;
+  signInTitle: string;
+  signInEmail: string;
+  signInPassword: string;
+  signInButton: string;
+  signInBusy: string;
+  signInNoAccount: string;
+  signUpTitle: string;
+  signUpButton: string;
+  signUpBusy: string;
+  signUpHaveAccount: string;
 };
 
 export const translations: Record<Locale, Dict> = {
@@ -106,6 +171,79 @@ export const translations: Record<Locale, Dict> = {
     typeProblem: 'Problem',
     typeIdea: 'Idea',
     emailNote: 'Only used to reply to you.',
+    skipToContent: 'Skip to content',
+    navBrowse: 'Browse',
+    navCalendar: 'Calendar',
+    navHost: 'Host a local event',
+    navSaved: 'Saved',
+    navAbout: 'About',
+    navFaq: 'FAQ',
+    navContact: 'Contact',
+    eventsTitle: 'Events near you',
+    eventsMatching: 'Events matching',
+    searchNoMatches: 'No matches. Try a search like:',
+    noEventsMatched: 'No events matched your filters. Try a wider distance, clear a filter, or',
+    filterCategory: 'Category',
+    filterWhen: 'When',
+    clearFilters: 'Clear all filters',
+    filters: 'Filters',
+    show: 'Show',
+    viewList: 'List',
+    viewMap: 'Map',
+    showFurtherAway: 'Show events further away',
+    subscribeTitle: 'Subscribe to this search',
+    subscribeBody:
+      'Download this calendar file and add it to your calendar app (Apple Calendar, Google Calendar, Outlook). The matching events will appear in your calendar, and the feed refreshes on its own as new events are listed.',
+    subscribeDownload: 'Download the calendar file (.ics)',
+    eventAbout: 'About this event',
+    eventOrganiser: 'Organiser',
+    eventMap: 'Map',
+    eventDirections: 'Get directions',
+    eventMoreNearby: 'More events nearby',
+    eventMoreOrganiser: 'More from this organiser',
+    eventListingFrom: 'This listing is from',
+    eventListingNoTickets:
+      "doesn't sell tickets — you book or find out more on the organiser's own page.",
+    eventViewOn: 'View on',
+    eventEndedTitle: 'This event has ended',
+    eventEndedBody: 'It took place on',
+    eventBrowseUpcoming: 'Browse upcoming events',
+    eventFree: 'Free',
+    eventPaid: 'Paid event',
+    faqTitle: 'Frequently asked questions',
+    faqGroup1: 'What EventBeacon does',
+    faqGroup2: 'Finding events',
+    faqGroup3: 'Privacy and your data',
+    faqGroup4: 'Problems and contact',
+    aboutTitle: 'About EventBeacon',
+    aboutPara1:
+      'EventBeacon is a free directory of local events — markets, classes, meetups, sport, music, community days and workshops. We help you find what is on near you, with a gentle nudge toward small, community-run events close to home.',
+    aboutPara2:
+      "We are a directory, not a ticket seller. Every listing links to the organiser's own page, with a clear credit to where the listing came from. Listings are reviewed by people, and we only publish real, family-friendly events.",
+    aboutPara3:
+      'We show honest numbers only. When we say an area has 12 events listed, that is the real count from our database — no padding, no invented popularity.',
+    submitTitle: "Submit an event — it's free",
+    submitIntro:
+      'List a real, local, family-friendly event. We review every submission before it appears.',
+    submitRules: 'Event rules',
+    submitRule1: 'Family-friendly events only.',
+    submitRule2: 'Real events only — no ads, no fake listings.',
+    submitRule3:
+      "We don't sell tickets here — you book on the organiser's own page.",
+    submitThanksTitle: 'Thanks — your event was submitted!',
+    submitThanksBody:
+      "It's now waiting for a quick check by our team. Once approved, it will appear in search results — usually within a day or two. We'll only publish free, family-friendly, real local events.",
+    submitBrowse: 'Browse events',
+    signInTitle: 'Sign in',
+    signInEmail: 'Email',
+    signInPassword: 'Password',
+    signInButton: 'Sign In',
+    signInBusy: 'Signing in…',
+    signInNoAccount: 'No account? Sign up',
+    signUpTitle: 'Create account',
+    signUpButton: 'Sign Up',
+    signUpBusy: 'Creating account…',
+    signUpHaveAccount: 'Already have an account? Sign in',
   },
   es: {
     siteTagline: 'Encuentra eventos cerca de ti',
@@ -148,6 +286,80 @@ export const translations: Record<Locale, Dict> = {
     typeProblem: 'Problema',
     typeIdea: 'Idea',
     emailNote: 'Solo se usa para responderte.',
+    skipToContent: 'Saltar al contenido',
+    navBrowse: 'Explorar',
+    navCalendar: 'Calendario',
+    navHost: 'Organiza un evento local',
+    navSaved: 'Guardados',
+    navAbout: 'Acerca de',
+    navFaq: 'Preguntas frecuentes',
+    navContact: 'Contacto',
+    eventsTitle: 'Eventos cerca de ti',
+    eventsMatching: 'Eventos que coinciden con',
+    searchNoMatches: 'Sin coincidencias. Prueba una búsqueda como:',
+    noEventsMatched:
+      'Ningún evento coincidió con tus filtros. Prueba una distancia mayor, quita un filtro o',
+    filterCategory: 'Categoría',
+    filterWhen: 'Cuándo',
+    clearFilters: 'Borrar todos los filtros',
+    filters: 'Filtros',
+    show: 'Mostrar',
+    viewList: 'Lista',
+    viewMap: 'Mapa',
+    showFurtherAway: 'Mostrar eventos más lejanos',
+    subscribeTitle: 'Suscribirse a esta búsqueda',
+    subscribeBody:
+      'Descarga este archivo de calendario y añádelo a tu aplicación de calendario (Apple Calendar, Google Calendar, Outlook). Los eventos que coincidan aparecerán en tu calendario, y el canal se actualiza solo a medida que se publican nuevos eventos.',
+    subscribeDownload: 'Descargar el archivo de calendario (.ics)',
+    eventAbout: 'Acerca de este evento',
+    eventOrganiser: 'Organizador',
+    eventMap: 'Mapa',
+    eventDirections: 'Cómo llegar',
+    eventMoreNearby: 'Más eventos cerca',
+    eventMoreOrganiser: 'Más de este organizador',
+    eventListingFrom: 'Este anuncio proviene de',
+    eventListingNoTickets:
+      'no vende entradas: reservas o encuentras más información en la página del propio organizador.',
+    eventViewOn: 'Ver en',
+    eventEndedTitle: 'Este evento ha finalizado',
+    eventEndedBody: 'Se celebró el',
+    eventBrowseUpcoming: 'Ver próximos eventos',
+    eventFree: 'Gratis',
+    eventPaid: 'Evento de pago',
+    faqTitle: 'Preguntas frecuentes',
+    faqGroup1: 'Qué hace EventBeacon',
+    faqGroup2: 'Encontrar eventos',
+    faqGroup3: 'Privacidad y tus datos',
+    faqGroup4: 'Problemas y contacto',
+    aboutTitle: 'Acerca de EventBeacon',
+    aboutPara1:
+      'EventBeacon es un directorio gratuito de eventos locales: mercados, clases, quedadas, deporte, música, días comunitarios y talleres. Te ayudamos a descubrir qué pasa cerca de ti, con un empujoncito hacia los pequeños eventos comunitarios cercanos a casa.',
+    aboutPara2:
+      'Somos un directorio, no un vendedor de entradas. Cada anuncio enlaza a la página del propio organizador, con un crédito claro de dónde proviene. Los anuncios son revisados por personas y solo publicamos eventos reales y aptos para toda la familia.',
+    aboutPara3:
+      'Solo mostramos cifras honestas. Cuando decimos que una zona tiene 12 eventos publicados, esa es la cifra real de nuestra base de datos: sin relleno ni popularidad inventada.',
+    submitTitle: 'Publica un evento — es gratis',
+    submitIntro:
+      'Publica un evento local, real y apto para toda la familia. Revisamos cada propuesta antes de que aparezca.',
+    submitRules: 'Normas de eventos',
+    submitRule1: 'Solo eventos aptos para toda la familia.',
+    submitRule2: 'Solo eventos reales: ni anuncios ni publicaciones falsas.',
+    submitRule3:
+      'Aquí no vendemos entradas: reservas en la página del propio organizador.',
+    submitThanksTitle: '¡Gracias, tu evento se ha enviado!',
+    submitThanksBody:
+      'Ahora espera una revisión rápida de nuestro equipo. Una vez aprobado, aparecerá en los resultados de búsqueda, normalmente en uno o dos días. Solo publicamos eventos locales reales, gratuitos y aptos para toda la familia.',
+    submitBrowse: 'Ver eventos',
+    signInTitle: 'Iniciar sesión',
+    signInEmail: 'Correo electrónico',
+    signInPassword: 'Contraseña',
+    signInButton: 'Iniciar sesión',
+    signInBusy: 'Iniciando sesión…',
+    signInNoAccount: '¿No tienes cuenta? Regístrate',
+    signUpTitle: 'Crear cuenta',
+    signUpButton: 'Registrarse',
+    signUpBusy: 'Creando cuenta…',
+    signUpHaveAccount: '¿Ya tienes cuenta? Inicia sesión',
   },
   fr: {
     siteTagline: 'Trouvez des événements près de chez vous',
@@ -192,6 +404,80 @@ export const translations: Record<Locale, Dict> = {
     typeProblem: 'Problème',
     typeIdea: 'Idée',
     emailNote: 'Utilisé uniquement pour vous répondre.',
+    skipToContent: 'Aller au contenu',
+    navBrowse: 'Parcourir',
+    navCalendar: 'Calendrier',
+    navHost: 'Organisez un événement local',
+    navSaved: 'Enregistrés',
+    navAbout: 'À propos',
+    navFaq: 'FAQ',
+    navContact: 'Contact',
+    eventsTitle: 'Événements près de chez vous',
+    eventsMatching: 'Événements correspondant à',
+    searchNoMatches: 'Aucun résultat. Essayez une recherche comme :',
+    noEventsMatched:
+      'Aucun événement ne correspond à vos filtres. Essayez une distance plus large, retirez un filtre ou',
+    filterCategory: 'Catégorie',
+    filterWhen: 'Quand',
+    clearFilters: 'Effacer tous les filtres',
+    filters: 'Filtres',
+    show: 'Afficher',
+    viewList: 'Liste',
+    viewMap: 'Carte',
+    showFurtherAway: 'Afficher les événements plus éloignés',
+    subscribeTitle: 'S’abonner à cette recherche',
+    subscribeBody:
+      'Téléchargez ce fichier de calendrier et ajoutez-le à votre application de calendrier (Apple Calendar, Google Calendar, Outlook). Les événements correspondants apparaîtront dans votre calendrier, et le flux se met à jour automatiquement au fur et à mesure des nouvelles annonces.',
+    subscribeDownload: 'Télécharger le fichier de calendrier (.ics)',
+    eventAbout: 'À propos de cet événement',
+    eventOrganiser: 'Organisateur',
+    eventMap: 'Carte',
+    eventDirections: 'Itinéraire',
+    eventMoreNearby: 'Plus d’événements à proximité',
+    eventMoreOrganiser: 'Plus de cet organisateur',
+    eventListingFrom: 'Cette annonce provient de',
+    eventListingNoTickets:
+      'ne vend pas de billets — vous réservez ou en savoir plus sur la page de l’organisateur.',
+    eventViewOn: 'Voir sur',
+    eventEndedTitle: 'Cet événement est terminé',
+    eventEndedBody: 'Il a eu lieu le',
+    eventBrowseUpcoming: 'Voir les prochains événements',
+    eventFree: 'Gratuit',
+    eventPaid: 'Événement payant',
+    faqTitle: 'Questions fréquentes',
+    faqGroup1: 'Ce que fait EventBeacon',
+    faqGroup2: 'Trouver des événements',
+    faqGroup3: 'Confidentialité et vos données',
+    faqGroup4: 'Problèmes et contact',
+    aboutTitle: 'À propos d’EventBeacon',
+    aboutPara1:
+      'EventBeacon est un annuaire gratuit d’événements locaux — marchés, cours, rencontres, sport, musique, journées communautaires et ateliers. Nous vous aidons à découvrir ce qui se passe près de chez vous, avec une petite incitation vers les petits événements communautaires proches de chez vous.',
+    aboutPara2:
+      'Nous sommes un annuaire, pas un vendeur de billets. Chaque annonce renvoie vers la page de l’organisateur, avec un crédit clair de sa provenance. Les annonces sont vérifiées par des personnes, et nous ne publions que de vrais événements adaptés aux familles.',
+    aboutPara3:
+      'Nous n’affichons que des chiffres honnêtes. Quand nous disons qu’une zone compte 12 événements, c’est le nombre réel de notre base de données — sans gonflement ni popularité inventée.',
+    submitTitle: 'Proposez un événement — c’est gratuit',
+    submitIntro:
+      'Publiez un vrai événement local adapté aux familles. Nous vérifions chaque proposition avant sa parution.',
+    submitRules: 'Règles des événements',
+    submitRule1: 'Uniquement des événements adaptés aux familles.',
+    submitRule2: 'Uniquement de vrais événements — pas de publicités ni de fausses annonces.',
+    submitRule3:
+      'Nous ne vendons pas de billets ici — vous réservez sur la page de l’organisateur.',
+    submitThanksTitle: 'Merci — votre événement a été soumis !',
+    submitThanksBody:
+      'Il attend maintenant une vérification rapide par notre équipe. Une fois approuvé, il apparaîtra dans les résultats de recherche — généralement en un jour ou deux. Nous ne publions que des événements locaux, gratuits et adaptés aux familles.',
+    submitBrowse: 'Parcourir les événements',
+    signInTitle: 'Se connecter',
+    signInEmail: 'E-mail',
+    signInPassword: 'Mot de passe',
+    signInButton: 'Se connecter',
+    signInBusy: 'Connexion…',
+    signInNoAccount: 'Pas de compte ? Inscrivez-vous',
+    signUpTitle: 'Créer un compte',
+    signUpButton: 'S’inscrire',
+    signUpBusy: 'Création du compte…',
+    signUpHaveAccount: 'Vous avez déjà un compte ? Connectez-vous',
   },
   de: {
     siteTagline: 'Veranstaltungen in deiner Nähe finden',
@@ -234,6 +520,80 @@ export const translations: Record<Locale, Dict> = {
     typeProblem: 'Problem',
     typeIdea: 'Idee',
     emailNote: 'Wird nur verwendet, um dir zu antworten.',
+    skipToContent: 'Zum Inhalt springen',
+    navBrowse: 'Stöbern',
+    navCalendar: 'Kalender',
+    navHost: 'Lokale Veranstaltung hosten',
+    navSaved: 'Gespeichert',
+    navAbout: 'Über uns',
+    navFaq: 'FAQ',
+    navContact: 'Kontakt',
+    eventsTitle: 'Veranstaltungen in deiner Nähe',
+    eventsMatching: 'Veranstaltungen passend zu',
+    searchNoMatches: 'Keine Treffer. Versuche eine Suche wie:',
+    noEventsMatched:
+      'Keine Veranstaltungen entsprachen deinen Filtern. Versuche eine größere Entfernung, entferne einen Filter oder',
+    filterCategory: 'Kategorie',
+    filterWhen: 'Wann',
+    clearFilters: 'Alle Filter löschen',
+    filters: 'Filter',
+    show: 'Anzeigen',
+    viewList: 'Liste',
+    viewMap: 'Karte',
+    showFurtherAway: 'Weiter entfernte Veranstaltungen anzeigen',
+    subscribeTitle: 'Diese Suche abonnieren',
+    subscribeBody:
+      'Lade diese Kalenderdatei herunter und füge sie deiner Kalender-App hinzu (Apple Calendar, Google Calendar, Outlook). Die passenden Veranstaltungen erscheinen in deinem Kalender, und der Feed aktualisiert sich selbst, sobald neue Veranstaltungen eingetragen werden.',
+    subscribeDownload: 'Kalenderdatei herunterladen (.ics)',
+    eventAbout: 'Über diese Veranstaltung',
+    eventOrganiser: 'Veranstalter',
+    eventMap: 'Karte',
+    eventDirections: 'Route anzeigen',
+    eventMoreNearby: 'Mehr Veranstaltungen in der Nähe',
+    eventMoreOrganiser: 'Mehr von diesem Veranstalter',
+    eventListingFrom: 'Dieser Eintrag stammt von',
+    eventListingNoTickets:
+      'verkauft keine Tickets — du buchst oder erfährst mehr auf der Seite des Veranstalters.',
+    eventViewOn: 'Ansehen auf',
+    eventEndedTitle: 'Diese Veranstaltung ist beendet',
+    eventEndedBody: 'Sie fand statt am',
+    eventBrowseUpcoming: 'Kommende Veranstaltungen ansehen',
+    eventFree: 'Kostenlos',
+    eventPaid: 'Kostenpflichtige Veranstaltung',
+    faqTitle: 'Häufig gestellte Fragen',
+    faqGroup1: 'Was EventBeacon macht',
+    faqGroup2: 'Veranstaltungen finden',
+    faqGroup3: 'Datenschutz und deine Daten',
+    faqGroup4: 'Probleme und Kontakt',
+    aboutTitle: 'Über EventBeacon',
+    aboutPara1:
+      'EventBeacon ist ein kostenloses Verzeichnis lokaler Veranstaltungen — Märkte, Kurse, Treffen, Sport, Musik, Gemeinschaftstage und Workshops. Wir helfen dir zu entdecken, was in deiner Nähe läuft, mit einem freundlichen Anstoß zu kleinen, von der Community organisierten Veranstaltungen in der Nähe.',
+    aboutPara2:
+      'Wir sind ein Verzeichnis, kein Ticketverkäufer. Jeder Eintrag verlinkt auf die Seite des Veranstalters, mit klarer Angabe der Herkunft. Einträge werden von Menschen geprüft, und wir veröffentlichen nur echte, familienfreundliche Veranstaltungen.',
+    aboutPara3:
+      'Wir zeigen nur ehrliche Zahlen. Wenn wir sagen, dass ein Gebiet 12 Veranstaltungen hat, ist das die echte Zahl aus unserer Datenbank — kein Aufblähen, keine erfundene Beliebtheit.',
+    submitTitle: 'Veranstaltung eintragen — kostenlos',
+    submitIntro:
+      'Trage eine echte, lokale, familienfreundliche Veranstaltung ein. Wir prüfen jeden Eintrag, bevor er erscheint.',
+    submitRules: 'Regeln für Veranstaltungen',
+    submitRule1: 'Nur familienfreundliche Veranstaltungen.',
+    submitRule2: 'Nur echte Veranstaltungen — keine Werbung, keine gefälschten Einträge.',
+    submitRule3:
+      'Wir verkaufen hier keine Tickets — du buchst auf der Seite des Veranstalters.',
+    submitThanksTitle: 'Danke — deine Veranstaltung wurde übermittelt!',
+    submitThanksBody:
+      'Sie wartet jetzt auf eine schnelle Prüfung durch unser Team. Nach der Freigabe erscheint sie in den Suchergebnissen — meist innerhalb von ein bis zwei Tagen. Wir veröffentlichen nur kostenlose, familienfreundliche, echte lokale Veranstaltungen.',
+    submitBrowse: 'Veranstaltungen ansehen',
+    signInTitle: 'Anmelden',
+    signInEmail: 'E-Mail',
+    signInPassword: 'Passwort',
+    signInButton: 'Anmelden',
+    signInBusy: 'Anmelden…',
+    signInNoAccount: 'Kein Konto? Registrieren',
+    signUpTitle: 'Konto erstellen',
+    signUpButton: 'Registrieren',
+    signUpBusy: 'Konto wird erstellt…',
+    signUpHaveAccount: 'Schon ein Konto? Anmelden',
   },
   pt: {
     siteTagline: 'Encontre eventos perto de você',
@@ -277,6 +637,80 @@ export const translations: Record<Locale, Dict> = {
     typeProblem: 'Problema',
     typeIdea: 'Ideia',
     emailNote: 'Usado apenas para responder a você.',
+    skipToContent: 'Ir para o conteúdo',
+    navBrowse: 'Explorar',
+    navCalendar: 'Calendário',
+    navHost: 'Organize um evento local',
+    navSaved: 'Salvos',
+    navAbout: 'Sobre',
+    navFaq: 'Perguntas frequentes',
+    navContact: 'Contato',
+    eventsTitle: 'Eventos perto de você',
+    eventsMatching: 'Eventos correspondentes a',
+    searchNoMatches: 'Nenhum resultado. Tente uma busca como:',
+    noEventsMatched:
+      'Nenhum evento corresponde aos seus filtros. Tente uma distância maior, remova um filtro ou',
+    filterCategory: 'Categoria',
+    filterWhen: 'Quando',
+    clearFilters: 'Limpar todos os filtros',
+    filters: 'Filtros',
+    show: 'Mostrar',
+    viewList: 'Lista',
+    viewMap: 'Mapa',
+    showFurtherAway: 'Mostrar eventos mais distantes',
+    subscribeTitle: 'Inscrever-se nesta busca',
+    subscribeBody:
+      'Baixe este arquivo de calendário e adicione-o ao seu aplicativo de calendário (Apple Calendar, Google Calendar, Outlook). Os eventos correspondentes aparecerão no seu calendário, e o feed é atualizado sozinho à medida que novos eventos são listados.',
+    subscribeDownload: 'Baixar o arquivo de calendário (.ics)',
+    eventAbout: 'Sobre este evento',
+    eventOrganiser: 'Organizador',
+    eventMap: 'Mapa',
+    eventDirections: 'Obter direções',
+    eventMoreNearby: 'Mais eventos por perto',
+    eventMoreOrganiser: 'Mais deste organizador',
+    eventListingFrom: 'Este anúncio é de',
+    eventListingNoTickets:
+      'não vende ingressos — você reserva ou sabe mais na página do próprio organizador.',
+    eventViewOn: 'Ver em',
+    eventEndedTitle: 'Este evento terminou',
+    eventEndedBody: 'Aconteceu em',
+    eventBrowseUpcoming: 'Ver próximos eventos',
+    eventFree: 'Grátis',
+    eventPaid: 'Evento pago',
+    faqTitle: 'Perguntas frequentes',
+    faqGroup1: 'O que o EventBeacon faz',
+    faqGroup2: 'Encontrar eventos',
+    faqGroup3: 'Privacidade e seus dados',
+    faqGroup4: 'Problemas e contato',
+    aboutTitle: 'Sobre o EventBeacon',
+    aboutPara1:
+      'O EventBeacon é um diretório gratuito de eventos locais — mercados, aulas, encontros, esporte, música, dias comunitários e oficinas. Ajudamos você a descobrir o que está acontecendo perto de você, com um empurrãozinho para pequenos eventos comunitários perto de casa.',
+    aboutPara2:
+      'Somos um diretório, não um vendedor de ingressos. Cada anúncio leva à página do próprio organizador, com um crédito claro de onde veio. Os anúncios são revisados por pessoas, e só publicamos eventos reais e para toda a família.',
+    aboutPara3:
+      'Mostramos apenas números honestos. Quando dizemos que uma área tem 12 eventos listados, esse é o número real do nosso banco de dados — sem inflar, sem popularidade inventada.',
+    submitTitle: 'Envie um evento — é grátis',
+    submitIntro:
+      'Publique um evento real, local e para toda a família. Revisamos cada envio antes de ele aparecer.',
+    submitRules: 'Regras dos eventos',
+    submitRule1: 'Apenas eventos para toda a família.',
+    submitRule2: 'Apenas eventos reais — sem anúncios nem listagens falsas.',
+    submitRule3:
+      'Não vendemos ingressos aqui — você reserva na página do próprio organizador.',
+    submitThanksTitle: 'Obrigado — seu evento foi enviado!',
+    submitThanksBody:
+      'Agora ele aguarda uma rápida verificação da nossa equipe. Após a aprovação, aparecerá nos resultados de busca — normalmente em um ou dois dias. Só publicamos eventos locais, gratuitos, reais e para toda a família.',
+    submitBrowse: 'Ver eventos',
+    signInTitle: 'Entrar',
+    signInEmail: 'E-mail',
+    signInPassword: 'Senha',
+    signInButton: 'Entrar',
+    signInBusy: 'Entrando…',
+    signInNoAccount: 'Não tem conta? Cadastre-se',
+    signUpTitle: 'Criar conta',
+    signUpButton: 'Cadastre-se',
+    signUpBusy: 'Criando conta…',
+    signUpHaveAccount: 'Já tem uma conta? Entrar',
   },
   it: {
     siteTagline: 'Trova eventi vicino a te',
@@ -319,6 +753,80 @@ export const translations: Record<Locale, Dict> = {
     typeProblem: 'Problema',
     typeIdea: 'Idea',
     emailNote: 'Usata solo per risponderti.',
+    skipToContent: 'Vai al contenuto',
+    navBrowse: 'Esplora',
+    navCalendar: 'Calendario',
+    navHost: 'Organizza un evento locale',
+    navSaved: 'Salvati',
+    navAbout: 'Chi siamo',
+    navFaq: 'FAQ',
+    navContact: 'Contatti',
+    eventsTitle: 'Eventi vicino a te',
+    eventsMatching: 'Eventi corrispondenti a',
+    searchNoMatches: 'Nessun risultato. Prova una ricerca come:',
+    noEventsMatched:
+      'Nessun evento corrisponde ai tuoi filtri. Prova una distanza maggiore, rimuovi un filtro o',
+    filterCategory: 'Categoria',
+    filterWhen: 'Quando',
+    clearFilters: 'Cancella tutti i filtri',
+    filters: 'Filtri',
+    show: 'Mostra',
+    viewList: 'Elenco',
+    viewMap: 'Mappa',
+    showFurtherAway: 'Mostra eventi più lontani',
+    subscribeTitle: 'Iscriviti a questa ricerca',
+    subscribeBody:
+      'Scarica questo file di calendario e aggiungilo alla tua app di calendario (Apple Calendar, Google Calendar, Outlook). Gli eventi corrispondenti appariranno nel tuo calendario e il feed si aggiorna da solo man mano che vengono elencati nuovi eventi.',
+    subscribeDownload: 'Scarica il file di calendario (.ics)',
+    eventAbout: 'Informazioni su questo evento',
+    eventOrganiser: 'Organizzatore',
+    eventMap: 'Mappa',
+    eventDirections: 'Indicazioni stradali',
+    eventMoreNearby: 'Altri eventi nelle vicinanze',
+    eventMoreOrganiser: 'Altri da questo organizzatore',
+    eventListingFrom: 'Questo annuncio proviene da',
+    eventListingNoTickets:
+      'non vende biglietti — prenoti o trovi maggiori informazioni sulla pagina dell’organizzatore.',
+    eventViewOn: 'Visualizza su',
+    eventEndedTitle: 'Questo evento è terminato',
+    eventEndedBody: 'Si è svolto il',
+    eventBrowseUpcoming: 'Vedi i prossimi eventi',
+    eventFree: 'Gratis',
+    eventPaid: 'Evento a pagamento',
+    faqTitle: 'Domande frequenti',
+    faqGroup1: 'Cosa fa EventBeacon',
+    faqGroup2: 'Trovare eventi',
+    faqGroup3: 'Privacy e i tuoi dati',
+    faqGroup4: 'Problemi e contatti',
+    aboutTitle: 'Informazioni su EventBeacon',
+    aboutPara1:
+      'EventBeacon è una directory gratuita di eventi locali — mercati, corsi, incontri, sport, musica, giornate di comunità e laboratori. Ti aiutiamo a scoprire cosa succede vicino a te, con una spinta gentile verso i piccoli eventi di comunità vicino a casa.',
+    aboutPara2:
+      'Siamo una directory, non un venditore di biglietti. Ogni annuncio rimanda alla pagina dell’organizzatore, con un credito chiaro sulla provenienza. Gli annunci sono verificati da persone e pubblichiamo solo eventi reali e adatti alle famiglie.',
+    aboutPara3:
+      'Mostriamo solo numeri onesti. Quando diciamo che una zona ha 12 eventi elencati, è il numero reale del nostro database — senza gonfiature né popolarità inventata.',
+    submitTitle: 'Invia un evento — è gratis',
+    submitIntro:
+      'Pubblica un evento reale, locale e adatto alle famiglie. Verifichiamo ogni proposta prima che venga pubblicata.',
+    submitRules: 'Regole degli eventi',
+    submitRule1: 'Solo eventi adatti alle famiglie.',
+    submitRule2: 'Solo eventi reali — niente pubblicità né annunci falsi.',
+    submitRule3:
+      'Qui non vendiamo biglietti — prenoti sulla pagina dell’organizzatore.',
+    submitThanksTitle: 'Grazie — il tuo evento è stato inviato!',
+    submitThanksBody:
+      'Ora attende una rapida verifica da parte del nostro team. Una volta approvato, apparirà nei risultati di ricerca — di solito entro uno o due giorni. Pubblichiamo solo eventi locali, gratuiti, reali e adatti alle famiglie.',
+    submitBrowse: 'Vedi gli eventi',
+    signInTitle: 'Accedi',
+    signInEmail: 'Email',
+    signInPassword: 'Password',
+    signInButton: 'Accedi',
+    signInBusy: 'Accesso…',
+    signInNoAccount: 'Non hai un account? Registrati',
+    signUpTitle: 'Crea account',
+    signUpButton: 'Registrati',
+    signUpBusy: 'Creazione account…',
+    signUpHaveAccount: 'Hai già un account? Accedi',
   },
   zh: {
     siteTagline: '查找您附近的活动',
@@ -358,6 +866,76 @@ export const translations: Record<Locale, Dict> = {
     typeProblem: '问题',
     typeIdea: '建议',
     emailNote: '仅用于回复您。',
+    skipToContent: '跳到内容',
+    navBrowse: '浏览',
+    navCalendar: '日历',
+    navHost: '举办本地活动',
+    navSaved: '已保存',
+    navAbout: '关于',
+    navFaq: '常见问题',
+    navContact: '联系',
+    eventsTitle: '您附近的活动',
+    eventsMatching: '匹配的活动',
+    searchNoMatches: '没有匹配结果。试试这样的搜索：',
+    noEventsMatched: '没有活动符合您的筛选条件。试试扩大距离、清除某个筛选，或',
+    filterCategory: '类别',
+    filterWhen: '时间',
+    clearFilters: '清除所有筛选',
+    filters: '筛选',
+    show: '显示',
+    viewList: '列表',
+    viewMap: '地图',
+    showFurtherAway: '显示更远的活动',
+    subscribeTitle: '订阅此搜索',
+    subscribeBody:
+      '下载此日历文件并添加到您的日历应用（Apple Calendar、Google Calendar、Outlook）。匹配的活动将出现在您的日历中，且随着新活动上架，订阅源会自动刷新。',
+    subscribeDownload: '下载日历文件（.ics）',
+    eventAbout: '关于此活动',
+    eventOrganiser: '主办方',
+    eventMap: '地图',
+    eventDirections: '获取路线',
+    eventMoreNearby: '更多附近活动',
+    eventMoreOrganiser: '该主办方的更多活动',
+    eventListingFrom: '此活动信息来自',
+    eventListingNoTickets: '不售票——您可在主办方自己的页面上预订或了解更多信息。',
+    eventViewOn: '在以下位置查看',
+    eventEndedTitle: '此活动已结束',
+    eventEndedBody: '活动举办于',
+    eventBrowseUpcoming: '浏览即将举行的活动',
+    eventFree: '免费',
+    eventPaid: '付费活动',
+    faqTitle: '常见问题',
+    faqGroup1: 'EventBeacon 的功能',
+    faqGroup2: '查找活动',
+    faqGroup3: '隐私与您的数据',
+    faqGroup4: '问题与联系',
+    aboutTitle: '关于 EventBeacon',
+    aboutPara1:
+      'EventBeacon 是一个免费的本地活动目录——集市、课程、聚会、运动、音乐、社区日和工坊。我们帮您发现身边正在举办的活动，并温柔地引导您关注离家不远的社区小型活动。',
+    aboutPara2:
+      '我们是目录，不是售票方。每一条活动信息都链接到主办方自己的页面，并清楚标明信息来源。活动信息由人工审核，我们只发布真实、适合全家参与的活动。',
+    aboutPara3:
+      '我们只展示真实的数字。当我们说某个地区有 12 个活动时，那是来自我们数据库的真实数量——没有虚增，也没有编造的热度。',
+    submitTitle: '提交活动——免费',
+    submitIntro: '发布一个真实、本地、适合全家参与的活动。每一条提交我们都会在展示前审核。',
+    submitRules: '活动规则',
+    submitRule1: '仅限适合全家参与的活动。',
+    submitRule2: '仅限真实活动——不接受广告或虚假信息。',
+    submitRule3: '我们这里不售票——请在主办方自己的页面上预订。',
+    submitThanksTitle: '谢谢——您的活动已提交！',
+    submitThanksBody:
+      '它现在正等待我们团队的快速审核。审核通过后，它会出现在搜索结果中——通常在一两天内。我们只发布免费、适合全家参与、真实的本地活动。',
+    submitBrowse: '浏览活动',
+    signInTitle: '登录',
+    signInEmail: '邮箱',
+    signInPassword: '密码',
+    signInButton: '登录',
+    signInBusy: '正在登录…',
+    signInNoAccount: '还没有账号？注册',
+    signUpTitle: '创建账号',
+    signUpButton: '注册',
+    signUpBusy: '正在创建账号…',
+    signUpHaveAccount: '已有账号？登录',
   },
   ja: {
     siteTagline: 'お近くのイベントを見つける',
@@ -399,6 +977,80 @@ export const translations: Record<Locale, Dict> = {
     typeProblem: '問題',
     typeIdea: 'アイデア',
     emailNote: '返信にのみ使用します。',
+    skipToContent: 'コンテンツへスキップ',
+    navBrowse: '見つける',
+    navCalendar: 'カレンダー',
+    navHost: '地域イベントを主催する',
+    navSaved: '保存済み',
+    navAbout: '概要',
+    navFaq: 'よくある質問',
+    navContact: 'お問い合わせ',
+    eventsTitle: 'お近くのイベント',
+    eventsMatching: '一致するイベント',
+    searchNoMatches: '一致するものがありません。次のような検索を試してください：',
+    noEventsMatched:
+      'フィルターに一致するイベントはありませんでした。距離を広げるか、フィルターを解除するか、',
+    filterCategory: 'カテゴリ',
+    filterWhen: 'いつ',
+    clearFilters: 'すべてのフィルターを解除',
+    filters: 'フィルター',
+    show: '表示',
+    viewList: 'リスト',
+    viewMap: '地図',
+    showFurtherAway: 'もっと遠くのイベントを表示',
+    subscribeTitle: 'この検索を購読する',
+    subscribeBody:
+      'このカレンダーファイルをダウンロードして、お使いのカレンダーアプリ（Apple Calendar、Google Calendar、Outlook）に追加してください。一致するイベントがカレンダーに表示され、新しいイベントが登録されるたびにフィードが自動で更新されます。',
+    subscribeDownload: 'カレンダーファイルをダウンロード（.ics）',
+    eventAbout: 'このイベントについて',
+    eventOrganiser: '主催者',
+    eventMap: '地図',
+    eventDirections: '経路を表示',
+    eventMoreNearby: '近くの他のイベント',
+    eventMoreOrganiser: 'この主催者の他のイベント',
+    eventListingFrom: 'この掲載情報の提供元：',
+    eventListingNoTickets:
+      'チケットを販売していません — 予約や詳細は主催者自身のページでご確認ください。',
+    eventViewOn: '表示：',
+    eventEndedTitle: 'このイベントは終了しました',
+    eventEndedBody: '開催日：',
+    eventBrowseUpcoming: '今後のイベントを見る',
+    eventFree: '無料',
+    eventPaid: '有料イベント',
+    faqTitle: 'よくある質問',
+    faqGroup1: 'EventBeacon の役割',
+    faqGroup2: 'イベントを見つける',
+    faqGroup3: 'プライバシーとあなたのデータ',
+    faqGroup4: '問題とお問い合わせ',
+    aboutTitle: 'EventBeacon について',
+    aboutPara1:
+      'EventBeacon は地域イベントの無料ディレクトリです — マルシェ、教室、交流会、スポーツ、音楽、コミュニティの日、ワークショップ。お近くで何が行われているかを見つけやすくし、家の近くの小さなコミュニティ主催イベントへそっと後押しします。',
+    aboutPara2:
+      '私たちはディレクトリであり、チケット販売者ではありません。各掲載は主催者自身のページにリンクし、情報の出所を明記しています。掲載情報は人が確認し、本物の、家族で楽しめるイベントのみを公開します。',
+    aboutPara3:
+      '私たちは正直な数字だけを表示します。ある地域に12件のイベントがあると言うとき、それはデータベースからの実際の数です — 水増しも、でっち上げの人気もありません。',
+    submitTitle: 'イベントを投稿 — 無料です',
+    submitIntro:
+      '本物の、地域の、家族で楽しめるイベントを掲載しましょう。すべての投稿は公開前に確認します。',
+    submitRules: 'イベントのルール',
+    submitRule1: '家族で楽しめるイベントのみ。',
+    submitRule2: '本物のイベントのみ — 広告や虚偽の掲載は不可。',
+    submitRule3:
+      'ここではチケットを販売しません — 主催者自身のページで予約してください。',
+    submitThanksTitle: 'ありがとうございます — イベントを送信しました！',
+    submitThanksBody:
+      '現在、チームによる簡単な確認を待っています。承認されると検索結果に表示されます — 通常1〜2日以内です。無料で、家族で楽しめる、本物の地域イベントのみを公開します。',
+    submitBrowse: 'イベントを見る',
+    signInTitle: 'サインイン',
+    signInEmail: 'メールアドレス',
+    signInPassword: 'パスワード',
+    signInButton: 'サインイン',
+    signInBusy: 'サインイン中…',
+    signInNoAccount: 'アカウントをお持ちでない方は登録',
+    signUpTitle: 'アカウントを作成',
+    signUpButton: '登録',
+    signUpBusy: 'アカウントを作成中…',
+    signUpHaveAccount: 'すでにアカウントをお持ちですか？サインイン',
   },
   ko: {
     siteTagline: '가까운 이벤트 찾기',
@@ -440,6 +1092,79 @@ export const translations: Record<Locale, Dict> = {
     typeProblem: '문제',
     typeIdea: '아이디어',
     emailNote: '회신에만 사용됩니다.',
+    skipToContent: '콘텐츠로 건너뛰기',
+    navBrowse: '둘러보기',
+    navCalendar: '캘린더',
+    navHost: '지역 이벤트 주최하기',
+    navSaved: '저장됨',
+    navAbout: '소개',
+    navFaq: '자주 묻는 질문',
+    navContact: '연락처',
+    eventsTitle: '내 주변 이벤트',
+    eventsMatching: '일치하는 이벤트',
+    searchNoMatches: '일치하는 항목이 없습니다. 다음과 같이 검색해 보세요:',
+    noEventsMatched: '필터에 맞는 이벤트가 없습니다. 거리를 넓히거나, 필터를 해제하거나,',
+    filterCategory: '카테고리',
+    filterWhen: '시기',
+    clearFilters: '모든 필터 지우기',
+    filters: '필터',
+    show: '표시',
+    viewList: '목록',
+    viewMap: '지도',
+    showFurtherAway: '더 멀리 있는 이벤트 표시',
+    subscribeTitle: '이 검색 구독하기',
+    subscribeBody:
+      '이 캘린더 파일을 다운로드하여 캘린더 앱(Apple Calendar, Google Calendar, Outlook)에 추가하세요. 일치하는 이벤트가 캘린더에 표시되며, 새 이벤트가 등록될 때마다 피드가 자동으로 새로고침됩니다.',
+    subscribeDownload: '캘린더 파일 다운로드(.ics)',
+    eventAbout: '이 이벤트 소개',
+    eventOrganiser: '주최자',
+    eventMap: '지도',
+    eventDirections: '길찾기',
+    eventMoreNearby: '근처의 다른 이벤트',
+    eventMoreOrganiser: '이 주최자의 다른 이벤트',
+    eventListingFrom: '이 등록 정보 제공:',
+    eventListingNoTickets:
+      '티켓을 판매하지 않습니다 — 예약이나 자세한 내용은 주최자 본인의 페이지에서 확인하세요.',
+    eventViewOn: '보기:',
+    eventEndedTitle: '이 이벤트는 종료되었습니다',
+    eventEndedBody: '개최일:',
+    eventBrowseUpcoming: '다가오는 이벤트 보기',
+    eventFree: '무료',
+    eventPaid: '유료 이벤트',
+    faqTitle: '자주 묻는 질문',
+    faqGroup1: 'EventBeacon이 하는 일',
+    faqGroup2: '이벤트 찾기',
+    faqGroup3: '개인정보와 데이터',
+    faqGroup4: '문제 및 문의',
+    aboutTitle: 'EventBeacon 소개',
+    aboutPara1:
+      'EventBeacon은 지역 이벤트의 무료 디렉터리입니다 — 장터, 클래스, 모임, 스포츠, 음악, 커뮤니티의 날, 워크숍. 가까운 곳에서 열리는 이벤트를 찾도록 도와주고, 집 근처의 작은 커뮤니티 주최 이벤트로 살며시 이끌어 줍니다.',
+    aboutPara2:
+      '우리는 디렉터리이며 티켓 판매자가 아닙니다. 모든 등록은 주최자 본인의 페이지로 연결되며, 정보 출처를 명확히 표시합니다. 등록 정보는 사람이 검토하며, 실제로 온 가족이 즐길 수 있는 이벤트만 게시합니다.',
+    aboutPara3:
+      '우리는 정직한 숫자만 보여줍니다. 어떤 지역에 이벤트가 12개 있다고 할 때, 그것은 데이터베이스의 실제 수치입니다 — 부풀리기도, 꾸며낸 인기도 없습니다.',
+    submitTitle: '이벤트를 등록하세요 — 무료입니다',
+    submitIntro:
+      '실제 지역의, 온 가족이 즐길 수 있는 이벤트를 등록하세요. 모든 제출은 게시 전에 검토합니다.',
+    submitRules: '이벤트 규칙',
+    submitRule1: '온 가족이 즐길 수 있는 이벤트만.',
+    submitRule2: '실제 이벤트만 — 광고나 가짜 등록은 안 됩니다.',
+    submitRule3:
+      '여기서는 티켓을 판매하지 않습니다 — 주최자 본인의 페이지에서 예약하세요.',
+    submitThanksTitle: '감사합니다 — 이벤트가 제출되었습니다!',
+    submitThanksBody:
+      '이제 담당 팀의 간단한 검토를 기다리고 있습니다. 승인되면 검색 결과에 표시됩니다 — 보통 하루나 이틀 안에요. 무료이고, 온 가족이 즐길 수 있는, 실제 지역 이벤트만 게시합니다.',
+    submitBrowse: '이벤트 둘러보기',
+    signInTitle: '로그인',
+    signInEmail: '이메일',
+    signInPassword: '비밀번호',
+    signInButton: '로그인',
+    signInBusy: '로그인 중…',
+    signInNoAccount: '계정이 없으신가요? 가입하기',
+    signUpTitle: '계정 만들기',
+    signUpButton: '가입하기',
+    signUpBusy: '계정을 만드는 중…',
+    signUpHaveAccount: '이미 계정이 있으신가요? 로그인',
   },
   ar: {
     siteTagline: 'اعثر على الفعاليات القريبة منك',
@@ -480,6 +1205,78 @@ export const translations: Record<Locale, Dict> = {
     typeProblem: 'مشكلة',
     typeIdea: 'فكرة',
     emailNote: 'تُستخدم للرد عليك فقط.',
+    skipToContent: 'تخطَّ إلى المحتوى',
+    navBrowse: 'تصفح',
+    navCalendar: 'التقويم',
+    navHost: 'استضف فعالية محلية',
+    navSaved: 'المحفوظة',
+    navAbout: 'حول',
+    navFaq: 'الأسئلة الشائعة',
+    navContact: 'اتصل بنا',
+    eventsTitle: 'فعاليات قريبة منك',
+    eventsMatching: 'الفعاليات المطابقة لـ',
+    searchNoMatches: 'لا توجد نتائج مطابقة. جرّب بحثاً مثل:',
+    noEventsMatched:
+      'لم تطابق أي فعالية عوامل التصفية. جرّب مسافة أوسع، أو أزل أحد عوامل التصفية، أو',
+    filterCategory: 'الفئة',
+    filterWhen: 'الوقت',
+    clearFilters: 'مسح كل عوامل التصفية',
+    filters: 'عوامل التصفية',
+    show: 'عرض',
+    viewList: 'قائمة',
+    viewMap: 'خريطة',
+    showFurtherAway: 'عرض فعاليات أبعد',
+    subscribeTitle: 'اشترك في هذا البحث',
+    subscribeBody:
+      'نزّل ملف التقويم هذا وأضفه إلى تطبيق التقويم لديك (Apple Calendar، Google Calendar، Outlook). ستظهر الفعاليات المطابقة في تقويمك، ويتحدّث التغذية تلقائياً عند إضافة فعاليات جديدة.',
+    subscribeDownload: 'نزّل ملف التقويم (.ics)',
+    eventAbout: 'حول هذه الفعالية',
+    eventOrganiser: 'المنظّم',
+    eventMap: 'خريطة',
+    eventDirections: 'احصل على الاتجاهات',
+    eventMoreNearby: 'المزيد من الفعاليات القريبة',
+    eventMoreOrganiser: 'المزيد من هذا المنظّم',
+    eventListingFrom: 'هذا الإدراج من',
+    eventListingNoTickets:
+      'لا يبيع التذاكر — يمكنك الحجز أو معرفة المزيد على صفحة المنظّم الخاصة.',
+    eventViewOn: 'عرض على',
+    eventEndedTitle: 'انتهت هذه الفعالية',
+    eventEndedBody: 'أُقيمت في',
+    eventBrowseUpcoming: 'تصفح الفعاليات القادمة',
+    eventFree: 'مجاناً',
+    eventPaid: 'فعالية مدفوعة',
+    faqTitle: 'الأسئلة الشائعة',
+    faqGroup1: 'ما الذي يفعله EventBeacon',
+    faqGroup2: 'العثور على الفعاليات',
+    faqGroup3: 'الخصوصية وبياناتك',
+    faqGroup4: 'المشكلات والتواصل',
+    aboutTitle: 'حول EventBeacon',
+    aboutPara1:
+      'EventBeacon دليل مجاني للفعاليات المحلية — أسواق ودروس ولقاءات ورياضة وموسيقى وأيام مجتمعية وورش عمل. نساعدك على اكتشاف ما يجري بالقرب منك، مع دفعة لطيفة نحو الفعاليات الصغيرة التي ينظمها المجتمع قريباً من المنزل.',
+    aboutPara2:
+      'نحن دليل ولسنا بائع تذاكر. كل إدراج يرتبط بصفحة المنظّم الخاصة، مع إشارة واضحة إلى مصدر الإدراج. يراجع الأشخاص كل إدراج، ولا ننشر سوى فعاليات حقيقية مناسبة للعائلات.',
+    aboutPara3:
+      'نعرض أرقاماً صادقة فقط. عندما نقول إن منطقة ما بها 12 فعالية مدرجة، فهذا هو العدد الحقيقي من قاعدة بياناتنا — بلا نفخ ولا شعبية مختلقة.',
+    submitTitle: 'أضف فعالية — مجاناً',
+    submitIntro: 'أدرج فعالية حقيقية ومحلية ومناسبة للعائلات. نراجع كل طلب قبل ظهوره.',
+    submitRules: 'قواعد الفعاليات',
+    submitRule1: 'فقط الفعاليات المناسبة للعائلات.',
+    submitRule2: 'فقط الفعاليات الحقيقية — لا إعلانات ولا إدراجات مزيفة.',
+    submitRule3: 'لا نبيع التذاكر هنا — تحجز على صفحة المنظّم الخاصة.',
+    submitThanksTitle: 'شكراً — تم إرسال فعاليتك!',
+    submitThanksBody:
+      'إنها الآن في انتظار مراجعة سريعة من فريقنا. بمجرد الموافقة، ستظهر في نتائج البحث — عادة خلال يوم أو يومين. لا ننشر سوى فعاليات محلية حقيقية ومجانية ومناسبة للعائلات.',
+    submitBrowse: 'تصفح الفعاليات',
+    signInTitle: 'تسجيل الدخول',
+    signInEmail: 'البريد الإلكتروني',
+    signInPassword: 'كلمة المرور',
+    signInButton: 'تسجيل الدخول',
+    signInBusy: 'جارٍ تسجيل الدخول…',
+    signInNoAccount: 'ليس لديك حساب؟ سجّل',
+    signUpTitle: 'إنشاء حساب',
+    signUpButton: 'سجّل',
+    signUpBusy: 'جارٍ إنشاء الحساب…',
+    signUpHaveAccount: 'لديك حساب بالفعل؟ سجّل الدخول',
   },
   hi: {
     siteTagline: 'अपने पास के इवेंट खोजें',
@@ -521,9 +1318,228 @@ export const translations: Record<Locale, Dict> = {
     typeProblem: 'समस्या',
     typeIdea: 'सुझाव',
     emailNote: 'केवल उत्तर देने के लिए उपयोग किया जाता है।',
+    skipToContent: 'सामग्री पर जाएँ',
+    navBrowse: 'ब्राउज़ करें',
+    navCalendar: 'कैलेंडर',
+    navHost: 'स्थानीय इवेंट आयोजित करें',
+    navSaved: 'सहेजे गए',
+    navAbout: 'परिचय',
+    navFaq: 'सामान्य प्रश्न',
+    navContact: 'संपर्क',
+    eventsTitle: 'आपके पास के इवेंट',
+    eventsMatching: 'से मेल खाते इवेंट',
+    searchNoMatches: 'कोई मेल नहीं। ऐसी खोज आज़माएँ:',
+    noEventsMatched: 'आपके फ़िल्टर से कोई इवेंट नहीं मिला। अधिक दूरी आज़माएँ, कोई फ़िल्टर हटाएँ, या',
+    filterCategory: 'श्रेणी',
+    filterWhen: 'कब',
+    clearFilters: 'सभी फ़िल्टर हटाएँ',
+    filters: 'फ़िल्टर',
+    show: 'दिखाएँ',
+    viewList: 'सूची',
+    viewMap: 'मैप',
+    showFurtherAway: 'दूर के इवेंट दिखाएँ',
+    subscribeTitle: 'इस खोज की सदस्यता लें',
+    subscribeBody:
+      'यह कैलेंडर फ़ाइल डाउनलोड करें और इसे अपने कैलेंडर ऐप (Apple Calendar, Google Calendar, Outlook) में जोड़ें। मेल खाते इवेंट आपके कैलेंडर में दिखेंगे, और नए इवेंट सूचीबद्ध होते ही फ़ीड अपने आप रीफ़्रेश हो जाता है।',
+    subscribeDownload: 'कैलेंडर फ़ाइल डाउनलोड करें (.ics)',
+    eventAbout: 'इस इवेंट के बारे में',
+    eventOrganiser: 'आयोजक',
+    eventMap: 'मैप',
+    eventDirections: 'दिशाएँ पाएँ',
+    eventMoreNearby: 'आस-पास और इवेंट',
+    eventMoreOrganiser: 'इस आयोजक के और इवेंट',
+    eventListingFrom: 'यह लिस्टिंग यहाँ से है',
+    eventListingNoTickets:
+      'टिकट नहीं बेचता — आप आयोजक के अपने पेज पर बुक करें या अधिक जानें।',
+    eventViewOn: 'यहाँ देखें',
+    eventEndedTitle: 'यह इवेंट समाप्त हो गया है',
+    eventEndedBody: 'यह आयोजित हुआ था',
+    eventBrowseUpcoming: 'आने वाले इवेंट ब्राउज़ करें',
+    eventFree: 'मुफ़्त',
+    eventPaid: 'पेड इवेंट',
+    faqTitle: 'अक्सर पूछे जाने वाले प्रश्न',
+    faqGroup1: 'EventBeacon क्या करता है',
+    faqGroup2: 'इवेंट खोजना',
+    faqGroup3: 'गोपनीयता और आपका डेटा',
+    faqGroup4: 'समस्याएँ और संपर्क',
+    aboutTitle: 'EventBeacon के बारे में',
+    aboutPara1:
+      'EventBeacon स्थानीय इवेंट की एक मुफ़्त निर्देशिका है — मंडियाँ, कक्षाएँ, मिलने, खेल, संगीत, सामुदायिक दिन और कार्यशालाएँ। हम आपके पास क्या हो रहा है, यह खोजने में मदद करते हैं, और घर के पास छोटे, समुदाय-संचालित इवेंट की ओर कोमल संकेत देते हैं।',
+    aboutPara2:
+      'हम एक निर्देशिका हैं, टिकट विक्रेता नहीं। हर लिस्टिंग आयोजक के अपने पेज से जुड़ती है, और लिस्टिंग कहाँ से आई, इसका स्पष्ट श्रेय दिया जाता है। लिस्टिंग की समीक्षा लोग करते हैं, और हम केवल असली, परिवार-अनुकूल इवेंट प्रकाशित करते हैं।',
+    aboutPara3:
+      'हम केवल ईमानदार संख्याएँ दिखाते हैं। जब हम कहते हैं कि किसी क्षेत्र में 12 इवेंट सूचीबद्ध हैं, तो यह हमारे डेटाबेस से असली गिनती है — न कोई बढ़ोतरी, न मनगढ़ंत लोकप्रियता।',
+    submitTitle: 'इवेंट भेजें — यह मुफ़्त है',
+    submitIntro:
+      'एक असली, स्थानीय, परिवार-अनुकूल इवेंट सूचीबद्ध करें। प्रकाशित होने से पहले हम हर सबमिशन की समीक्षा करते हैं।',
+    submitRules: 'इवेंट नियम',
+    submitRule1: 'केवल परिवार-अनुकूल इवेंट।',
+    submitRule2: 'केवल असली इवेंट — कोई विज्ञापन नहीं, कोई फ़र्ज़ी लिस्टिंग नहीं।',
+    submitRule3: 'हम यहाँ टिकट नहीं बेचते — आप आयोजक के अपने पेज पर बुक करते हैं।',
+    submitThanksTitle: 'धन्यवाद — आपका इवेंट सबमिट हो गया!',
+    submitThanksBody:
+      'अब यह हमारी टीम की एक छोटी जाँच की प्रतीक्षा कर रहा है। मंज़ूरी मिलने पर यह खोज परिणामों में दिखेगा — आमतौर पर एक-दो दिनों में। हम केवल मुफ़्त, परिवार-अनुकूल, असली स्थानीय इवेंट प्रकाशित करते हैं।',
+    submitBrowse: 'इवेंट ब्राउज़ करें',
+    signInTitle: 'साइन इन करें',
+    signInEmail: 'ईमेल',
+    signInPassword: 'पासवर्ड',
+    signInButton: 'साइन इन करें',
+    signInBusy: 'साइन इन हो रहा है…',
+    signInNoAccount: 'खाता नहीं है? साइन अप करें',
+    signUpTitle: 'खाता बनाएँ',
+    signUpButton: 'साइन अप करें',
+    signUpBusy: 'खाता बनाया जा रहा है…',
+    signUpHaveAccount: 'पहले से खाता है? साइन इन करें',
   },
 };
 
 export function t(locale: Locale): Dict {
   return translations[locale] || translations.en;
+}
+
+export function getDict(locale: Locale): Dict {
+  return translations[locale] || translations.en;
+}
+
+export const COMPLETE_LOCALES: Locale[] = [...LOCALES];
+
+export function isCompleteLocale(l: Locale): boolean {
+  return COMPLETE_LOCALES.includes(l);
+}
+
+// Build the URL for `path` in `locale`. English keeps the unprefixed, canonical
+// URL; every other language is prefixed with its locale (e.g. /es/events).
+export function localePath(locale: Locale, path: string): string {
+  const clean = path && path !== '/' ? path : '';
+  const prefix = locale === 'en' ? '' : `/${locale}`;
+  return `${prefix}${clean}` || '/';
+}
+
+// Small extra set of UI strings used by the search form and the filter chips.
+type UiDict = {
+  dateToday: string;
+  dateWeekend: string;
+  dateWeek: string;
+  dateMonth: string;
+  searchWhat: string;
+  searchButton: string;
+  searchListening: string;
+  searchPlaceholder: string;
+};
+
+export const ui: Record<Locale, UiDict> = {
+  en: {
+    dateToday: 'Today',
+    dateWeekend: 'This weekend',
+    dateWeek: 'This week',
+    dateMonth: 'This month',
+    searchWhat: 'What?',
+    searchButton: 'Search',
+    searchListening: 'Listening...',
+    searchPlaceholder: 'market, jazz, workshop...',
+  },
+  es: {
+    dateToday: 'Hoy',
+    dateWeekend: 'Este fin de semana',
+    dateWeek: 'Esta semana',
+    dateMonth: 'Este mes',
+    searchWhat: '¿Qué?',
+    searchButton: 'Buscar',
+    searchListening: 'Escuchando...',
+    searchPlaceholder: 'mercado, jazz, taller...',
+  },
+  fr: {
+    dateToday: "Aujourd'hui",
+    dateWeekend: 'Ce week-end',
+    dateWeek: 'Cette semaine',
+    dateMonth: 'Ce mois-ci',
+    searchWhat: 'Quoi ?',
+    searchButton: 'Rechercher',
+    searchListening: 'Écoute…',
+    searchPlaceholder: 'marché, jazz, atelier…',
+  },
+  de: {
+    dateToday: 'Heute',
+    dateWeekend: 'Dieses Wochenende',
+    dateWeek: 'Diese Woche',
+    dateMonth: 'Dieser Monat',
+    searchWhat: 'Was?',
+    searchButton: 'Suchen',
+    searchListening: 'Höre zu…',
+    searchPlaceholder: 'Markt, Jazz, Workshop…',
+  },
+  pt: {
+    dateToday: 'Hoje',
+    dateWeekend: 'Este fim de semana',
+    dateWeek: 'Esta semana',
+    dateMonth: 'Este mês',
+    searchWhat: 'O quê?',
+    searchButton: 'Pesquisar',
+    searchListening: 'A ouvir…',
+    searchPlaceholder: 'mercado, jazz, workshop…',
+  },
+  it: {
+    dateToday: 'Oggi',
+    dateWeekend: 'Questo fine settimana',
+    dateWeek: 'Questa settimana',
+    dateMonth: 'Questo mese',
+    searchWhat: 'Cosa?',
+    searchButton: 'Cerca',
+    searchListening: 'In ascolto…',
+    searchPlaceholder: 'mercatino, jazz, laboratorio…',
+  },
+  zh: {
+    dateToday: '今天',
+    dateWeekend: '本周末',
+    dateWeek: '本周',
+    dateMonth: '本月',
+    searchWhat: '什么？',
+    searchButton: '搜索',
+    searchListening: '正在收听…',
+    searchPlaceholder: '集市、爵士乐、工作坊…',
+  },
+  ja: {
+    dateToday: '今日',
+    dateWeekend: '今週末',
+    dateWeek: '今週',
+    dateMonth: '今月',
+    searchWhat: '何を？',
+    searchButton: '検索',
+    searchListening: '聞き取り中…',
+    searchPlaceholder: 'マーケット、ジャズ、ワークショップ…',
+  },
+  ko: {
+    dateToday: '오늘',
+    dateWeekend: '이번 주말',
+    dateWeek: '이번 주',
+    dateMonth: '이번 달',
+    searchWhat: '무엇을?',
+    searchButton: '검색',
+    searchListening: '듣는 중…',
+    searchPlaceholder: '마켓, 재즈, 워크숍…',
+  },
+  ar: {
+    dateToday: 'اليوم',
+    dateWeekend: 'نهاية هذا الأسبوع',
+    dateWeek: 'هذا الأسبوع',
+    dateMonth: 'هذا الشهر',
+    searchWhat: 'ماذا؟',
+    searchButton: 'بحث',
+    searchListening: 'جارٍ الاستماع…',
+    searchPlaceholder: 'سوق، جاز، ورشة…',
+  },
+  hi: {
+    dateToday: 'आज',
+    dateWeekend: 'इस सप्ताहांत',
+    dateWeek: 'इस सप्ताह',
+    dateMonth: 'इस महीने',
+    searchWhat: 'क्या?',
+    searchButton: 'खोजें',
+    searchListening: 'सुन रहे हैं…',
+    searchPlaceholder: 'बाज़ार, जैज़, कार्यशाला…',
+  },
+};
+
+export function getUi(locale: Locale): UiDict {
+  return ui[locale] || ui.en;
 }

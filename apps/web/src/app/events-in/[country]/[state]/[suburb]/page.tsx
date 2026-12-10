@@ -29,7 +29,7 @@ async function getPlace(country: string, state: string, suburb: string): Promise
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await params;
   const place = await getPlace(p.country, p.state, p.suburb);
-  if (!place) return { title: 'Area not found — EventBeacon', robots: { index: false } };
+  if (!place) return { title: 'Area not found', robots: { index: false } };
   const countRows = await sql(
     `SELECT COUNT(*)::int AS total FROM events WHERE status='published' AND start_at >= now() AND LOWER(suburb) = LOWER($1)`,
     [place.suburb]
@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const total = countRows[0]?.total ?? 0;
   if (total === 0)
     return {
-      title: `Events in ${place.suburb} — EventBeacon`,
+      title: `Events in ${place.suburb}`,
       robots: { index: false },
       alternates: { canonical: `/events-in/${p.country}/${p.state}/${p.suburb}` },
     };

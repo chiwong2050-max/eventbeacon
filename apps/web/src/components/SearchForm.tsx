@@ -5,24 +5,41 @@ import { useRouter } from 'next/navigation';
 import { Mic, Search } from 'lucide-react';
 import LocationPicker, { recallPlace } from './LocationPicker';
 import { CATEGORIES, type Place } from '@/lib/events';
+import { getUi, localePath, type Locale } from '@/lib/i18n';
 
-const DATE_CHIPS = [
-  { key: 'today', label: 'Today' },
-  { key: 'weekend', label: 'This weekend' },
-  { key: 'week', label: 'This week' },
-  { key: 'month', label: 'This month' },
-];
+const WHEN_CATEGORY: Record<Locale, { when: string; category: string }> = {
+  en: { when: 'When?', category: 'Category' },
+  es: { when: '¿Cuándo?', category: 'Categoría' },
+  fr: { when: 'Quand ?', category: 'Catégorie' },
+  de: { when: 'Wann?', category: 'Kategorie' },
+  pt: { when: 'Quando?', category: 'Categoria' },
+  it: { when: 'Quando?', category: 'Categoria' },
+  zh: { when: '什么时候？', category: '类别' },
+  ja: { when: 'いつ？', category: 'カテゴリー' },
+  ko: { when: '언제?', category: '카테고리' },
+  ar: { when: 'متى؟', category: 'الفئة' },
+  hi: { when: 'कब?', category: 'श्रेणी' },
+};
 
-type Props = { initialCategory?: string };
+type Props = { initialCategory?: string; locale?: Locale };
 
-export default function SearchForm({ initialCategory = '' }: Props) {
+export default function SearchForm({ initialCategory = '', locale = 'en' }: Props) {
   const router = useRouter();
+  const ui = getUi(locale);
+  const wc = WHEN_CATEGORY[locale] || WHEN_CATEGORY.en;
   const [q, setQ] = useState('');
   const [place, setPlace] = useState<Place | null>(null);
   const [placeDisplay, setPlaceDisplay] = useState('');
   const [dateChip, setDateChip] = useState('');
   const [category, setCategory] = useState(initialCategory);
   const [listening, setListening] = useState(false);
+
+  const DATE_CHIPS = [
+    { key: 'today', label: ui.dateToday },
+    { key: 'weekend', label: ui.dateWeekend },
+    { key: 'week', label: ui.dateWeek },
+    { key: 'month', label: ui.dateMonth },
+  ];
 
   // Pre-fill the last location this visitor used (kept on their device).
   useEffect(() => {
@@ -44,7 +61,7 @@ export default function SearchForm({ initialCategory = '' }: Props) {
     }
     if (category) params.set('cat', category);
     if (dateChip) params.set('when', dateChip);
-    router.push(`/events?${params.toString()}`);
+    router.push(`${localePath(locale, '/events')}?${params.toString()}`);
   }
 
   function startVoice() {
@@ -80,13 +97,13 @@ export default function SearchForm({ initialCategory = '' }: Props) {
     <div className="bg-white border border-stone-200 rounded-2xl p-4 md:p-6 shadow-sm">
       <div className="flex flex-col gap-3">
         <div>
-          <label className="block text-xs font-medium text-stone-600 mb-1">What?</label>
+          <label className="block text-xs font-medium text-stone-600 mb-1">{ui.searchWhat}</label>
           <div className="flex gap-2">
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && search()}
-              placeholder="market, jazz, workshop..."
+              placeholder={ui.searchPlaceholder}
               className="flex-1 border border-stone-300 rounded-lg px-3 py-2"
             />
             <button
@@ -102,10 +119,10 @@ export default function SearchForm({ initialCategory = '' }: Props) {
               className="px-5 py-2 rounded-lg bg-[#C2571B] text-white font-medium hover:bg-[#a94a16]"
             >
               <Search size={16} className="inline mr-1 -mt-0.5" />
-              Search
+              {ui.searchButton}
             </button>
           </div>
-          {listening && <p className="text-xs text-[#C2571B] mt-1">Listening...</p>}
+          {listening && <p className="text-xs text-[#C2571B] mt-1">{ui.searchListening}</p>}
         </div>
 
         <LocationPicker
@@ -117,7 +134,7 @@ export default function SearchForm({ initialCategory = '' }: Props) {
         />
 
         <div>
-          <p className="text-xs font-medium text-stone-600 mb-1">When?</p>
+          <p className="text-xs font-medium text-stone-600 mb-1">{wc.when}</p>
           <div className="flex flex-wrap gap-2">
             {DATE_CHIPS.map((c) => (
               <button
@@ -137,7 +154,7 @@ export default function SearchForm({ initialCategory = '' }: Props) {
         </div>
 
         <div>
-          <p className="text-xs font-medium text-stone-600 mb-1">Category</p>
+          <p className="text-xs font-medium text-stone-600 mb-1">{wc.category}</p>
           <div className="flex flex-wrap gap-2">
             {CATEGORIES.map((c) => (
               <button

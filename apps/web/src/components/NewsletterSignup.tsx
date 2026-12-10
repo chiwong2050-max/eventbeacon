@@ -4,8 +4,10 @@ import { useState } from 'react';
 import { Check } from 'lucide-react';
 import LocationPicker, { recallPlace } from '@/components/LocationPicker';
 import type { Place } from '@/lib/events';
+import { getDict, type Locale } from '@/lib/i18n';
 
-export default function NewsletterSignup() {
+export default function NewsletterSignup({ locale = 'en' }: { locale?: Locale }) {
+  const dict = getDict(locale);
   const [email, setEmail] = useState('');
   const [place, setPlace] = useState<Place | null>(null);
   const [consent, setConsent] = useState(false);
@@ -54,10 +56,9 @@ export default function NewsletterSignup() {
         <div className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-green-100 mb-2">
           <Check size={20} className="text-green-700" />
         </div>
-        <p className="font-semibold text-stone-800">You&apos;re on the list!</p>
+        <p className="font-semibold text-stone-800">{dict.signupDone}</p>
         <p className="text-sm text-stone-600 mt-1">
-          We&apos;ll email you a weekly list of free events near {place ? place.suburb : 'you'} once
-          it&apos;s ready.
+          {dict.signupDoneNote} {place ? place.suburb : 'you'}.
         </p>
       </div>
     );
@@ -68,17 +69,15 @@ export default function NewsletterSignup() {
       onSubmit={submit}
       className="bg-amber-50 border border-amber-200 rounded-2xl p-5 flex flex-col gap-3"
     >
-      <p className="font-semibold text-stone-800">Weekend events near me</p>
-      <p className="text-sm text-stone-600 -mt-2">
-        Get a free weekly email with what&apos;s on near you.
-      </p>
+      <p className="font-semibold text-stone-800">{dict.weekendSignupTitle}</p>
+      <p className="text-sm text-stone-600 -mt-2">{dict.weekendSignupIntro}</p>
       <div className="flex flex-col sm:flex-row gap-3">
         <input
           type="email"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="you@example.com"
+          placeholder={dict.emailPlaceholder}
           className="flex-1 border border-stone-300 rounded-lg px-3 py-2"
         />
         <div className="flex-1">
@@ -95,7 +94,7 @@ export default function NewsletterSignup() {
           onChange={(e) => setConsent(e.target.checked)}
           className="mt-1"
         />
-        <span>Send me a weekly list of events near me. I can unsubscribe any time.</span>
+        <span>{dict.consentLine}</span>
       </label>
       {error && <p className="text-sm text-red-600">{error}</p>}
       <button
@@ -103,7 +102,7 @@ export default function NewsletterSignup() {
         disabled={state === 'sending'}
         className="self-start px-5 py-2 rounded-full bg-[#C2571B] text-white text-sm font-medium hover:bg-[#a94a16] disabled:opacity-50"
       >
-        {state === 'sending' ? 'Signing up…' : 'Sign up free'}
+        {state === 'sending' ? dict.signingUp : dict.signupFree}
       </button>
     </form>
   );

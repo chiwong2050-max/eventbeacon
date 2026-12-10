@@ -21,9 +21,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     [state, country]
   );
   const total = rows[0]?.total ?? 0;
-  if (total === 0) return { title: `Events in ${state} — EventBeacon`, robots: { index: false } };
+  if (total === 0) return { title: `Events in ${state}`, robots: { index: false } };
   return {
-    title: `Events in ${state}, ${country} — EventBeacon`,
+    title: `Events in ${state}, ${country}`,
     description: `Browse local events across ${state}. ${total} upcoming event${total === 1 ? '' : 's'} listed.`,
   };
 }
