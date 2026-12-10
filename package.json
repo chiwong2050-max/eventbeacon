@@ -1,0 +1,26 @@
+{
+  "workspaces": [
+    "apps/*"
+  ],
+  "devDependencies": {
+    "eslint": "^9.27.0",
+    "oxfmt": "^0.79.0",
+    "oxlint": "^1.50.0",
+    "pg": "^8.18.0",
+    "pg-copy-streams": "^7.0.0",
+    "typescript-eslint": "^8.33.0"
+  },
+  "resolutions": {
+    "framer-motion": "12.40.0",
+    "motion": "12.40.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "packageManager": "yarn@4.14.1",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "db:setup": "node scripts/setup-dev-database.mjs"
+  }
+}

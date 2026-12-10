@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "projectGroupId": "c5494efa-3085-4964-84b8-0c47996ccc39",
+  "filesFolder": "apps/web/public/anything-uploads",
+  "files": [
+    {
+      "path": "03934cab-7bd1-490c-88ff-d363c6a1e9c3.jpg",
+      "oldUrls": [
+        "https://raw.createusercontent.com/03934cab-7bd1-490c-88ff-d363c6a1e9c3/",
+        "https://ucarecdn.com/03934cab-7bd1-490c-88ff-d363c6a1e9c3/"
+      ],
+      "size": 442043,
+      "contentType": "image/jpeg",
+      "source": "uploadcare"
+    },
+    {
+      "path": "0a7db28d-d99b-4754-bd87-b4d7828bf127.jpg",
+      "oldUrls": [
+        "https://raw.createusercontent.com/0a7db28d-d99b-4754-bd87-b4d7828bf127/",
+        "https://ucarecdn.com/0a7db28d-d99b-4754-bd87-b4d7828bf127/"
+      ],
+      "size": 377590,
+      "contentType": "image/jpeg",
+      "source": "uploadcare"
+    },
+    {
+      "path": "1e014f22-c0c0-4a95-b552-30dc95983dcf.jpg",
+      "oldUrls": [
+        "https://raw.createusercontent.com/1e014f22-c0c0-4a95-b552-30dc95983dcf/",
+        "https://ucarecdn.com/1e014f22-c0c0-4a95-b552-30dc95983dcf/"
+      ],
+      "size": 403405,
+      "contentType": "image/jpeg",
+      "source": "uploadcare"
+    },
+    {
+      "path": "4ca02d09-2b12-4997-93e2-e964a47c7437.jpg",
+      "oldUrls": [
+        "https://raw.createusercontent.com/4ca02d09-2b12-4997-93e2-e964a47c7437/",
+        "https://ucarecdn.com/4ca02d09-2b12-4997-93e2-e964a47c7437/"
+      ],
+      "size": 378297,
+      "contentType": "image/jpeg",
+      "source": "uploadcare"
+    },
+    {
+      "path": "707bef2f-fdf4-4d71-b284-f01004b18439.jpg",
+      "oldUrls": [
+        "https://raw.createusercontent.com/707bef2f-fdf4-4d71-b284-f01004b18439/",
+        "https://ucarecdn.com/707bef2f-fdf4-4d71-b284-f01004b18439/"
+      ],
+      "size": 375183,
+      "contentType": "image/jpeg",
+      "source": "uploadcare"
+    },
+    {
+      "path": "7e7ea8fa-a355-405a-bc49-4ad92a48115b.jpg",
+      "oldUrls": [
+        "https://raw.createusercontent.com/7e7ea8fa-a355-405a-bc49-4ad92a48115b/",
+        "https://ucarecdn.com/7e7ea8fa-a355-405a-bc49-4ad92a48115b/"
+      ],
+      "size": 387681,
+      "contentType": "image/jpeg",
+      "source": "uploadcare"
+    },
+    {
+      "path": "8cccc973-cd78-4c7d-8901-9da64f54268f.jpg",
+      "oldUrls": [
+        "https://raw.createusercontent.com/8cccc973-cd78-4c7d-8901-9da64f54268f/",
+        "https://ucarecdn.com/8cccc973-cd78-4c7d-8901-9da64f54268f/"
+      ],
+      "size": 421530,
+      "contentType": "image/jpeg",
+      "source": "uploadcare"
+    },
+    {
+      "path": "8d8edf9c-0dff-484e-acaf-d83a144ca2e3.jpg",
+      "oldUrls": [
+        "https://raw.createusercontent.com/8d8edf9c-0dff-484e-acaf-d83a144ca2e3/",
+        "https://ucarecdn.com/8d8edf9c-0dff-484e-acaf-d83a144ca2e3/"
+      ],
+      "size": 370318,
+      "contentType": "image/jpeg",
+      "source": "uploadcare"
+    },
+    {
+      "path": "990e2f48-75f3-449e-9877-4fa4af887896.jpg",
+      "oldUrls": [
+        "https://raw.createusercontent.com/990e2f48-75f3-449e-9877-4fa4af887896/",
+        "https://ucarecdn.com/990e2f48-75f3-449e-9877-4fa4af887896/"
+      ],
+      "size": 361066,
+      "contentType": "image/jpeg",
+      "source": "uploadcare"
+    },
+    {
+      "path": "c9eb4b8f-ad8c-434e-b573-00babd92b0ef.jpg",
+      "oldUrls": [
+        "https://raw.createusercontent.com/c9eb4b8f-ad8c-434e-b573-00babd92b0ef/",
+        "https://ucarecdn.com/c9eb4b8f-ad8c-434e-b573-00babd92b0ef/"
+      ],
+      "size": 379794,
+      "contentType": "image/jpeg",
+      "source": "uploadcare"
+    },
+    {
+      "path": "dc5b612f-44e9-4bfb-9a40-2355d03ccad1.jpg",
+      "oldUrls": [
+        "https://raw.createusercontent.com/dc5b612f-44e9-4bfb-9a40-2355d03ccad1/",
+        "https://ucarecdn.com/dc5b612f-44e9-4bfb-9a40-2355d03ccad1/"
+      ],
+      "size": 382533,
+      "contentType": "image/jpeg",
+      "source": "uploadcare"
+    }
+  ],
+  "skipped": [],
+  "notServed": []
+}

@@ -1,0 +1,19 @@
+# EventBeacon
+
+> EventBeacon is a free directory of local, family-friendly events — markets, classes, meetups, sport, music and community days. Every listing links to the organiser's own page; EventBeacon never sells tickets. Listings are reviewed before they appear.
+
+Main sections:
+
+- [All events](https://localeventfinder.community/events): browse upcoming events, filter by category, distance and date.
+- [Event calendar](https://localeventfinder.community/calendar): a month view showing how many events are on each day near a chosen place.
+- [Browse by area](https://localeventfinder.community/events-in/australia): country, state and suburb pages with upcoming events.
+- [Browse by category](https://localeventfinder.community/events/markets-and-food): category pages such as markets, music, sport and family.
+- [Submit an event](https://localeventfinder.community/submit): free listing for organisers; submissions are reviewed before publishing.
+- [Host a local event](https://localeventfinder.community/host-a-local-event): plain tips and a printable checklist for running a small local event.
+- [FAQ](https://localeventfinder.community/faq): how the site works, privacy, and how to report a problem.
+- [About](https://localeventfinder.community/about): what EventBeacon is and how listings work.
+- [Contact](https://localeventfinder.community/contact): how to reach the team.
+- [Privacy](https://localeventfinder.community/privacy): what is stored and what is never done with it.
+- [Terms](https://localeventfinder.community/terms): simple terms of use.
+
+Event pages include schema.org Event structured data. Expired events stay online for 90 days with an "Ended" label, then are removed from search engines.
