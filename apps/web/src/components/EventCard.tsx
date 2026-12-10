@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import { formatEventDate, formatDistance, type EventRow } from '@/lib/events';
+import { getDict, type Locale } from '@/lib/i18n';
 
-export default function EventCard({ ev }: { ev: EventRow }) {
+export default function EventCard({ ev, locale = 'en' }: { ev: EventRow; locale?: Locale }) {
+  const dict = getDict(locale);
   const dist = ev.distance_km != null ? formatDistance(Number(ev.distance_km)) : '';
   return (
     <Link
@@ -20,9 +22,9 @@ export default function EventCard({ ev }: { ev: EventRow }) {
           </p>
           <p className="text-sm mt-1">
             {ev.is_free ? (
-              <span className="text-green-700 font-medium">Free</span>
+              <span className="text-green-700 font-medium">{dict.eventFree}</span>
             ) : (
-              <span className="text-stone-600">{ev.price_note || 'Paid'}</span>
+              <span className="text-stone-600">{ev.price_note || dict.eventPaid}</span>
             )}
             {dist && <span className="text-stone-500"> · {dist}</span>}
           </p>
@@ -32,7 +34,7 @@ export default function EventCard({ ev }: { ev: EventRow }) {
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={ev.image_url}
-            alt={`Image for the event ${ev.title}`}
+            alt={`${dict.cardImageAlt} ${ev.title}`}
             width={80}
             height={80}
             loading="lazy"

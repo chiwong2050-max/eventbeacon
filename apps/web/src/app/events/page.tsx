@@ -5,6 +5,7 @@ import { CATEGORIES, PAGE_SIZE, type EventRow } from '@/lib/events';
 import { containsRudeWords } from '@/lib/profanity';
 import { getLocale } from '@/lib/locale';
 import { getDict, localePath } from '@/lib/i18n';
+import { SITE_URL } from '@/lib/site';
 import Link from 'next/link';
 
 export const dynamic = 'force-dynamic';
@@ -17,14 +18,34 @@ function first(v: string | string[] | undefined): string {
   return Array.isArray(v) ? v[0] || '' : v || '';
 }
 
+// Filters that turn /events into a filtered view (never indexed on its own).
+const QUERY_KEYS = [
+  'q',
+  'cat',
+  'free',
+  'sort',
+  'page',
+  'lat',
+  'lon',
+  'distance',
+  'when',
+  'on',
+  'place',
+];
+
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const sp = await searchParams;
   const q = first(sp.q);
   const locale = await getLocale();
   const dict = getDict(locale);
+  // The plain list is indexable; any filtered view canonicalises to it and
+  // stays out of the index (its results are a duplicate of the parent page).
+  const hasQuery = QUERY_KEYS.some((k) => first(sp[k]) !== '');
+  const canonical = `${SITE_URL}${localePath(locale, '/events')}`;
   return {
     title: q ? `${dict.eventsMatching} “${q}”` : dict.eventsTitle,
-    robots: { index: false },
+    alternates: { canonical },
+    robots: hasQuery ? { index: false, follow: true } : { index: true, follow: true },
   };
 }
 

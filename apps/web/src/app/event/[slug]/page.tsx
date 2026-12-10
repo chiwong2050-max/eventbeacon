@@ -6,7 +6,7 @@ import EventMap from '@/components/EventMapLazy';
 import EventActions from '@/components/EventActions';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import { SITE_URL } from '@/lib/site';
-import { formatEventDate, formatEventTime, type EventRow } from '@/lib/events';
+import { areaPath, formatEventDate, formatEventTime, type EventRow } from '@/lib/events';
 import { getLocale } from '@/lib/locale';
 import { getDict, localePath } from '@/lib/i18n';
 
@@ -232,16 +232,15 @@ export default async function EventDetailPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Breadcrumbs
+        locale={locale}
         items={[
-          { name: 'Home', href: localePath(locale, '/') },
+          { name: dict.home, href: localePath(locale, '/') },
           { name: dict.eventsTitle, href: localePath(locale, '/events') },
           ...(ev.suburb
             ? [
                 {
-                  name: `Events in ${ev.suburb}`,
-                  href: `/events-in/${encodeURIComponent((ev.country || 'australia').toLowerCase().replace(/\s+/g, '-'))}/${encodeURIComponent(
-                    (ev.state_region || '').toLowerCase().replace(/\s+/g, '-')
-                  )}/${encodeURIComponent(ev.suburb.toLowerCase().replace(/\s+/g, '-'))}`,
+                  name: dict.areaEventsIn.replace('{place}', ev.suburb),
+                  href: areaPath(ev.country || 'australia', ev.state_region, ev.suburb),
                 },
               ]
             : []),
@@ -294,7 +293,7 @@ export default async function EventDetailPage({ params }: Props) {
         </div>
       </div>
 
-      <EventActions ev={ev} isPast={isPast} />
+      <EventActions ev={ev} isPast={isPast} locale={locale} />
 
       {ev.description && (
         <section className="mt-6">
@@ -313,7 +312,7 @@ export default async function EventDetailPage({ params }: Props) {
       {ev.latitude && ev.longitude && (
         <section className="mt-6">
           <h2 className="text-lg font-semibold mb-2">{dict.eventMap}</h2>
-          <EventMap events={[ev]} center={{ lat: ev.latitude, lon: ev.longitude }} />
+          <EventMap events={[ev]} center={{ lat: ev.latitude, lon: ev.longitude }} locale={locale} />
           <a
             href={directionsUrl}
             target="_blank"
@@ -353,6 +352,24 @@ export default async function EventDetailPage({ params }: Props) {
           >
             {dict.eventViewOn} {ev.source_name || 'EventBeacon'}
           </a>
+        )}
+        {/* Imported (e.g. council) events credit their data source and licence. */}
+        {ev.source?.startsWith('import-') && (
+          <p className="text-xs text-stone-500 mt-2">
+            {dict.eventSource}{' '}
+            {ev.source_url ? (
+              <a
+                href={ev.source_url}
+                target="_blank"
+                rel="noopener nofollow"
+                className="underline"
+              >
+                {ev.source_name}
+              </a>
+            ) : (
+              ev.source_name
+            )}
+          </p>
         )}
       </section>
     </main>

@@ -2,6 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import sql from '@/app/api/utils/sql';
+import { placeSlug } from '@/lib/events';
+import { getLocale } from '@/lib/locale';
+import { getDict } from '@/lib/i18n';
 
 export const dynamic = 'force-dynamic';
 
@@ -9,6 +12,11 @@ type Props = { params: Promise<{ country: string }> };
 
 function deSlug(s: string): string {
   return decodeURIComponent(s).replace(/-/g, ' ');
+}
+
+// Simple {placeholder} interpolation for the dictionary's area-page copy.
+function fmt(template: string, vars: Record<string, string>): string {
+  return template.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
 }
 
 type StateRow = { state_region: string; places: number };
@@ -32,6 +40,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CountryPage({ params }: Props) {
   const { country } = await params;
+  const locale = await getLocale();
+  const dict = getDict(locale);
   const name = deSlug(country);
 
   const states = (await sql(
@@ -71,45 +81,52 @@ export default async function CountryPage({ params }: Props) {
   if (!t || (t.towns === 0 && t.upcoming === 0)) notFound();
 
   const hasStates = states.length > 0;
+  const countrySlug = placeSlug(name);
+  const eventWord = (n: number) => (n === 1 ? dict.eventSingular : dict.eventPlural);
+  const townWord = (n: number) => (n === 1 ? dict.townSingular : dict.townPlural);
+
+  const intro =
+    t.upcoming > 0
+      ? `${fmt(dict.areaUpcomingListed, { count: String(t.upcoming), events: eventWord(t.upcoming), place: name })}, ${fmt(dict.areaThisMonth, { count: String(t.this_month) })}, ${fmt(dict.areaAcrossTowns, { count: String(t.towns), towns: townWord(t.towns) })}.`
+      : fmt(dict.areaNoneYet, { place: name });
+  const introCats =
+    topCats.length > 0
+      ? ` ${fmt(dict.areaTopCategories, { list: topCats.map((c) => c.category.toLowerCase()).join(', ') })}`
+      : '';
 
   return (
     <main className="max-w-5xl mx-auto px-4 py-8">
-      <h1 className="text-2xl md:text-3xl font-bold">Events in {name}</h1>
+      <h1 className="text-2xl md:text-3xl font-bold">{fmt(dict.areaEventsIn, { place: name })}</h1>
       <p className="text-stone-600 mt-2">
-        {t.upcoming > 0
-          ? `${t.upcoming} upcoming event${t.upcoming === 1 ? '' : 's'} listed in ${name} right now, including ${t.this_month} this month, across ${t.towns} town${t.towns === 1 ? '' : 's'} we cover.`
-          : `We don't have any events listed in ${name} yet.`}
-        {topCats.length > 0 &&
-          ` The most common categories are ${topCats.map((c) => c.category.toLowerCase()).join(', ')}.`}
+        {intro}
+        {introCats}
       </p>
 
       {t.upcoming === 0 && (
         <div className="mt-6 bg-white border border-stone-200 rounded-2xl p-8 text-center">
-          <p className="text-stone-600 mb-4">
-            Nothing here yet — you can be the first to list a local event.
-          </p>
+          <p className="text-stone-600 mb-4">{dict.areaNothingYet}</p>
           <Link
             href="/submit"
             className="inline-block px-6 py-2.5 rounded-full bg-[#C2571B] text-white font-medium hover:bg-[#a94a16]"
           >
-            Submit an event
+            {dict.submitEvent}
           </Link>
         </div>
       )}
 
       {hasStates && (
         <section className="mt-8">
-          <h2 className="text-lg font-semibold mb-3">Browse by state or region</h2>
+          <h2 className="text-lg font-semibold mb-3">{dict.areaBrowseByState}</h2>
           <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {states.map((s) => (
               <li key={s.state_region}>
                 <Link
-                  href={`/events-in/${country}/${encodeURIComponent(s.state_region.toLowerCase().replace(/\s+/g, '-'))}`}
+                  href={`/events-in/${countrySlug}/${placeSlug(s.state_region)}`}
                   className="flex items-center justify-between bg-white border border-stone-200 rounded-xl px-4 py-3 hover:bg-stone-50"
                 >
                   <span className="font-medium text-sm">{s.state_region}</span>
                   <span className="text-xs text-stone-400">
-                    {Number(s.events)} event{Number(s.events) === 1 ? '' : 's'}
+                    {Number(s.events)} {eventWord(Number(s.events))}
                   </span>
                 </Link>
               </li>

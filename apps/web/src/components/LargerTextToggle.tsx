@@ -2,9 +2,11 @@
 
 import { useEffect, useState } from 'react';
 import { Type } from 'lucide-react';
+import { getDict, type Dict, type Locale } from '@/lib/i18n';
 
 // "Larger text" toggle — remembered on this device.
-export default function LargerTextToggle() {
+export default function LargerTextToggle({ dict, locale }: { dict?: Dict; locale?: Locale }) {
+  const d = dict ?? getDict(locale ?? 'en');
   const [on, setOn] = useState(false);
 
   useEffect(() => {
@@ -30,7 +32,7 @@ export default function LargerTextToggle() {
       className="inline-flex items-center gap-2 text-sm px-3 py-2 rounded-lg border border-stone-300 hover:bg-stone-50"
     >
       <Type size={15} />
-      {on ? 'Normal text' : 'Larger text'}
+      {on ? d.normalText : d.largerText}
     </button>
   );
 }

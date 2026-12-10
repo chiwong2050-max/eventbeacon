@@ -50,10 +50,10 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
         <nav
           id="main-menu"
           className="border-t border-stone-200 bg-white px-4 py-3"
-          aria-label="Main menu"
+          aria-label={dict.mainMenuAria}
         >
           <div className="pb-3 mb-2 border-b border-stone-100 flex items-center justify-between gap-3 lg:hidden">
-            <LargerTextToggle />
+            <LargerTextToggle dict={dict} />
             <div className="sm:hidden">
               <LanguageSwitcher current={locale} />
             </div>

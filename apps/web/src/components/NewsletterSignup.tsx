@@ -23,7 +23,7 @@ export default function NewsletterSignup({ locale = 'en' }: { locale?: Locale })
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!consent) {
-      setError('Please tick the consent box to sign up.');
+      setError(dict.consentRequired);
       return;
     }
     setState('sending');
@@ -42,11 +42,11 @@ export default function NewsletterSignup({ locale = 'en' }: { locale?: Locale })
         }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Sending failed');
+      if (!res.ok) throw new Error(data.error || dict.newsletterFailed);
       setState('sent');
     } catch (err) {
       setState('error');
-      setError(err instanceof Error ? err.message : 'Sending failed. Please try again.');
+      setError(err instanceof Error ? err.message : dict.newsletterFailed);
     }
   }
 
@@ -83,6 +83,7 @@ export default function NewsletterSignup({ locale = 'en' }: { locale?: Locale })
         <div className="flex-1">
           <LocationPicker
             value={place ? `${place.suburb} ${place.postcode || ''}`.trim() : ''}
+            locale={locale}
             onChange={(p) => setPlace(p)}
           />
         </div>

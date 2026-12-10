@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { Mic, Search } from 'lucide-react';
 import LocationPicker, { recallPlace } from './LocationPicker';
 import { CATEGORIES, type Place } from '@/lib/events';
-import { getUi, localePath, type Locale } from '@/lib/i18n';
+import { getDict, getUi, localePath, type Locale } from '@/lib/i18n';
 
 const WHEN_CATEGORY: Record<Locale, { when: string; category: string }> = {
   en: { when: 'When?', category: 'Category' },
@@ -25,6 +25,7 @@ type Props = { initialCategory?: string; locale?: Locale };
 
 export default function SearchForm({ initialCategory = '', locale = 'en' }: Props) {
   const router = useRouter();
+  const dict = getDict(locale);
   const ui = getUi(locale);
   const wc = WHEN_CATEGORY[locale] || WHEN_CATEGORY.en;
   const [q, setQ] = useState('');
@@ -79,7 +80,7 @@ export default function SearchForm({ initialCategory = '', locale = 'en' }: Prop
     };
     const Ctor = w.SpeechRecognition || w.webkitSpeechRecognition;
     if (!Ctor) {
-      alert("Voice search isn't supported in this browser. Please type your search.");
+      alert(dict.voiceUnsupported);
       return;
     }
     const rec = new Ctor();
@@ -109,7 +110,7 @@ export default function SearchForm({ initialCategory = '', locale = 'en' }: Prop
             <button
               type="button"
               onClick={startVoice}
-              aria-label="Voice search"
+              aria-label={dict.voiceSearch}
               className="px-3 py-2 rounded-lg border border-stone-300 hover:bg-stone-50"
             >
               <Mic size={16} />
@@ -127,6 +128,7 @@ export default function SearchForm({ initialCategory = '', locale = 'en' }: Prop
 
         <LocationPicker
           value={placeDisplay}
+          locale={locale}
           onChange={(p, display) => {
             setPlace(p);
             setPlaceDisplay(display);

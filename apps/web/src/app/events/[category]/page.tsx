@@ -3,7 +3,9 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import sql from '@/app/api/utils/sql';
 import EventCard from '@/components/EventCard';
-import { categoryFromSlug, PAGE_SIZE, type EventRow } from '@/lib/events';
+import { categoryFromSlug, PAGE_SIZE, areaPath, type EventRow } from '@/lib/events';
+import { getLocale } from '@/lib/locale';
+import { getDict } from '@/lib/i18n';
 
 export const dynamic = 'force-dynamic';
 
@@ -31,6 +33,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CategoryPage({ params, searchParams }: Props) {
   const { category: slug } = await params;
   const sp = await searchParams;
+  const locale = await getLocale();
+  const dict = getDict(locale);
   const page = Math.max(
     1,
     parseInt((Array.isArray(sp.page) ? sp.page[0] : sp.page) || '1', 10) || 1
@@ -103,11 +107,11 @@ export default async function CategoryPage({ params, searchParams }: Props) {
         <>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-6">
             {events.map((ev) => (
-              <EventCard key={ev.id} ev={ev} />
+              <EventCard key={ev.id} ev={ev} locale={locale} />
             ))}
           </div>
           {pages > 1 && (
-            <nav className="flex flex-wrap justify-center gap-1 mt-8" aria-label="Pages">
+            <nav className="flex flex-wrap justify-center gap-1 mt-8" aria-label={dict.pagesLabel}>
               {pageNumbers.map((n, i) =>
                 n === -1 ? (
                   <span key={`g${i}`} className="px-2 text-stone-400">
@@ -139,7 +143,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
             {topSuburbs.map((s) => (
               <Link
                 key={`${s.suburb}-${s.state_region || ''}`}
-                href={`/events-in/${encodeURIComponent(s.country.toLowerCase().replace(/\s+/g, '-'))}/${encodeURIComponent((s.state_region || '').toLowerCase().replace(/\s+/g, '-'))}/${encodeURIComponent(s.suburb.toLowerCase().replace(/\s+/g, '-'))}`}
+                href={areaPath(s.country, s.state_region, s.suburb)}
                 className="text-sm px-3 py-1.5 rounded-full border border-stone-300 hover:bg-stone-50"
               >
                 {s.suburb}

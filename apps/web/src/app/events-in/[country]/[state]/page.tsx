@@ -2,6 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import sql from '@/app/api/utils/sql';
+import { placeSlug } from '@/lib/events';
+import { getLocale } from '@/lib/locale';
+import { getDict } from '@/lib/i18n';
 
 export const dynamic = 'force-dynamic';
 
@@ -9,6 +12,11 @@ type Props = { params: Promise<{ country: string; state: string }> };
 
 function deSlug(s: string): string {
   return decodeURIComponent(s).replace(/-/g, ' ');
+}
+
+// Simple {placeholder} interpolation for the dictionary's area-page copy.
+function fmt(template: string, vars: Record<string, string>): string {
+  return template.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -30,6 +38,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function StatePage({ params }: Props) {
   const p = await params;
+  const locale = await getLocale();
+  const dict = getDict(locale);
   const state = deSlug(p.state);
   const country = deSlug(p.country);
 
@@ -66,55 +76,62 @@ export default async function StatePage({ params }: Props) {
     [state, country]
   )) as { suburb: string; postcode: string | null; events: number }[];
 
-  const countrySlug = encodeURIComponent(country.toLowerCase().replace(/\s+/g, '-'));
+  const countrySlug = placeSlug(country);
+  const stateSlug = placeSlug(state);
+  const eventWord = (n: number) => (n === 1 ? dict.eventSingular : dict.eventPlural);
+  const townWord = (n: number) => (n === 1 ? dict.townSingular : dict.townPlural);
+
+  const intro =
+    t.upcoming > 0
+      ? `${fmt(dict.areaUpcomingListed, { count: String(t.upcoming), events: eventWord(t.upcoming), place: state })}, ${fmt(dict.areaThisMonth, { count: String(t.this_month) })}, ${fmt(dict.areaAcrossTowns, { count: String(t.towns), towns: townWord(t.towns) })}.`
+      : fmt(dict.areaNoneYet, { place: state });
+  const introCats =
+    topCats.length > 0
+      ? ` ${fmt(dict.areaTopCategories, { list: topCats.map((c) => c.category.toLowerCase()).join(', ') })}`
+      : '';
 
   return (
     <main className="max-w-5xl mx-auto px-4 py-8">
       <Link href={`/events-in/${countrySlug}`} className="text-sm text-[#C2571B] underline">
-        ← Events in {country}
+        ← {fmt(dict.areaEventsIn, { place: country })}
       </Link>
       <h1 className="text-2xl md:text-3xl font-bold mt-3">
-        Events in {state}, {country}
+        {fmt(dict.areaEventsIn, { place: `${state}, ${country}` })}
       </h1>
       <p className="text-stone-600 mt-2">
-        {t.upcoming > 0
-          ? `${t.upcoming} upcoming event${t.upcoming === 1 ? '' : 's'} listed in ${state} right now, including ${t.this_month} this month, across ${t.towns} town${t.towns === 1 ? '' : 's'} we cover.`
-          : `We don't have any events listed in ${state} yet.`}
-        {topCats.length > 0 &&
-          ` The most common categories are ${topCats.map((c) => c.category.toLowerCase()).join(', ')}.`}
+        {intro}
+        {introCats}
       </p>
 
       {t.upcoming === 0 && (
         <div className="mt-6 bg-white border border-stone-200 rounded-2xl p-8 text-center">
-          <p className="text-stone-600 mb-4">
-            Nothing here yet — you can be the first to list a local event.
-          </p>
+          <p className="text-stone-600 mb-4">{dict.areaNothingYet}</p>
           <Link
             href="/submit"
             className="inline-block px-6 py-2.5 rounded-full bg-[#C2571B] text-white font-medium hover:bg-[#a94a16]"
           >
-            Submit an event
+            {dict.submitEvent}
           </Link>
         </div>
       )}
 
       <section className="mt-8">
-        <h2 className="text-lg font-semibold mb-3">Towns and suburbs</h2>
+        <h2 className="text-lg font-semibold mb-3">{dict.areaTownsAndSuburbs}</h2>
         {towns.length === 0 ? (
-          <p className="text-sm text-stone-500">No towns listed for this region yet.</p>
+          <p className="text-sm text-stone-500">{dict.areaNoTowns}</p>
         ) : (
           <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {towns.map((tw) => (
               <li key={`${tw.suburb}-${tw.postcode || ''}`}>
                 <Link
-                  href={`/events-in/${countrySlug}/${p.state}/${encodeURIComponent(tw.suburb.toLowerCase().replace(/\s+/g, '-'))}`}
+                  href={`/events-in/${countrySlug}/${stateSlug}/${placeSlug(tw.suburb)}`}
                   className="flex items-center justify-between bg-white border border-stone-200 rounded-xl px-4 py-3 hover:bg-stone-50"
                 >
                   <span className="font-medium text-sm">
                     {tw.suburb} {tw.postcode || ''}
                   </span>
                   <span className="text-xs text-stone-400">
-                    {tw.events} event{tw.events === 1 ? '' : 's'}
+                    {tw.events} {eventWord(Number(tw.events))}
                   </span>
                 </Link>
               </li>

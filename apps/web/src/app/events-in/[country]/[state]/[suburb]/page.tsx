@@ -5,7 +5,9 @@ import sql from '@/app/api/utils/sql';
 import EventCard from '@/components/EventCard';
 import NewsletterSignup from '@/components/NewsletterSignup';
 import { SITE_URL } from '@/lib/site';
-import { PAGE_SIZE, type EventRow, type Place } from '@/lib/events';
+import { PAGE_SIZE, areaPath, placeSlug, type EventRow, type Place } from '@/lib/events';
+import { getLocale } from '@/lib/locale';
+import { getDict } from '@/lib/i18n';
 
 export const dynamic = 'force-dynamic';
 
@@ -18,10 +20,36 @@ function deSlug(s: string): string {
   return decodeURIComponent(s).replace(/-/g, ' ');
 }
 
+// Simple {placeholder} interpolation for the dictionary's area-page copy.
+function fmt(template: string, vars: Record<string, string>): string {
+  return template.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
+}
+
 async function getPlace(country: string, state: string, suburb: string): Promise<Place | null> {
+  // Match either the legacy URL form (hyphens stood for spaces) or the stored
+  // place slug, so names that already contain a hyphen ("Mt Coot-tha" →
+  // "mt-coot-tha") resolve instead of 404-ing.
   const rows = await sql(
-    `SELECT * FROM places WHERE LOWER(suburb) = LOWER($1) AND LOWER(state_region) = LOWER($2) AND LOWER(country) = LOWER($3) LIMIT 1`,
-    [deSlug(suburb), deSlug(state), deSlug(country)]
+    `SELECT * FROM places
+     WHERE (
+       LOWER(country) = LOWER($1)
+       OR LOWER(TRIM(REGEXP_REPLACE(country, '\\s+', '-', 'g'))) = LOWER($4)
+     ) AND (
+       LOWER(state_region) = LOWER($2)
+       OR LOWER(TRIM(REGEXP_REPLACE(state_region, '\\s+', '-', 'g'))) = LOWER($5)
+     ) AND (
+       LOWER(suburb) = LOWER($3)
+       OR LOWER(TRIM(REGEXP_REPLACE(suburb, '\\s+', '-', 'g'))) = LOWER($6)
+     )
+     LIMIT 1`,
+    [
+      deSlug(country),
+      deSlug(state),
+      deSlug(suburb),
+      decodeURIComponent(country),
+      decodeURIComponent(state),
+      decodeURIComponent(suburb),
+    ]
   );
   return (rows[0] as Place) || null;
 }
@@ -61,6 +89,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function AreaPage({ params, searchParams }: Props) {
   const p = await params;
   const sp = await searchParams;
+  const locale = await getLocale();
+  const dict = getDict(locale);
   const page = Math.max(
     1,
     parseInt((Array.isArray(sp.page) ? sp.page[0] : sp.page) || '1', 10) || 1
@@ -125,7 +155,17 @@ export default async function AreaPage({ params, searchParams }: Props) {
     else if (pageNumbers[pageNumbers.length - 1] !== -1) pageNumbers.push(-1);
   }
 
-  const countrySlug = encodeURIComponent(deSlug(p.country).toLowerCase().replace(/\s+/g, '-'));
+  const countrySlug = placeSlug(p.country);
+  const eventWord = (n: number) => (n === 1 ? dict.eventSingular : dict.eventPlural);
+
+  const intro =
+    total > 0
+      ? `${fmt(dict.areaUpcomingListed, { count: String(total), events: eventWord(total), place: place.suburb })}, ${fmt(dict.areaThisMonth, { count: String(t.this_month) })}.`
+      : fmt(dict.areaNoneYet, { place: place.suburb });
+  const introCats =
+    topCats.length > 0
+      ? ` ${fmt(dict.areaTopCategories, { list: topCats.map((c) => c.category.toLowerCase()).join(', ') })}`
+      : '';
 
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
@@ -142,13 +182,13 @@ export default async function AreaPage({ params, searchParams }: Props) {
         '@type': 'ListItem',
         position: 3,
         name: deSlug(p.state),
-        item: `${SITE_URL}/events-in/${countrySlug}/${p.state}`,
+        item: `${SITE_URL}/events-in/${countrySlug}/${placeSlug(p.state)}`,
       },
       {
         '@type': 'ListItem',
         position: 4,
         name: place.suburb,
-        item: `${SITE_URL}/events-in/${countrySlug}/${p.state}/${p.suburb}`,
+        item: `${SITE_URL}${areaPath(p.country, place.state_region, place.suburb)}`,
       },
     ],
   };
@@ -160,44 +200,40 @@ export default async function AreaPage({ params, searchParams }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <Link
-        href={`/events-in/${countrySlug}/${p.state}`}
+        href={`/events-in/${countrySlug}/${placeSlug(p.state)}`}
         className="text-sm text-[#C2571B] underline"
       >
-        ← Events in {deSlug(p.state)}
+        ← {fmt(dict.areaEventsIn, { place: deSlug(p.state) })}
       </Link>
       <h1 className="text-2xl md:text-3xl font-bold mt-3">
-        Events in {place.suburb}
-        {place.state_region ? `, ${place.state_region}` : ''}
+        {fmt(dict.areaEventsIn, {
+          place: place.state_region ? `${place.suburb}, ${place.state_region}` : place.suburb,
+        })}
       </h1>
       <p className="text-stone-600 mt-2">
-        {total > 0
-          ? `${total} upcoming event${total === 1 ? '' : 's'} listed in ${place.suburb} right now, including ${t.this_month} this month.`
-          : `We don't have any events listed in ${place.suburb} yet.`}
-        {topCats.length > 0 &&
-          ` The most common categories are ${topCats.map((c) => c.category.toLowerCase()).join(', ')}.`}
+        {intro}
+        {introCats}
       </p>
 
       {total === 0 ? (
         <div className="mt-6 bg-white border border-stone-200 rounded-2xl p-8 text-center">
-          <p className="text-stone-600 mb-4">
-            Nothing here yet — if you run or know of a local event, you can list it free.
-          </p>
+          <p className="text-stone-600 mb-4">{dict.areaNothingYet}</p>
           <Link
             href="/submit"
             className="inline-block px-6 py-2.5 rounded-full bg-[#C2571B] text-white font-medium hover:bg-[#a94a16]"
           >
-            Submit an event
+            {dict.submitEvent}
           </Link>
         </div>
       ) : (
         <>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-6">
             {events.map((ev) => (
-              <EventCard key={ev.id} ev={ev} />
+              <EventCard key={ev.id} ev={ev} locale={locale} />
             ))}
           </div>
           {pages > 1 && (
-            <nav className="flex flex-wrap justify-center gap-1 mt-8" aria-label="Pages">
+            <nav className="flex flex-wrap justify-center gap-1 mt-8" aria-label={dict.pagesLabel}>
               {pageNumbers.map((n, i) =>
                 n === -1 ? (
                   <span key={`g${i}`} className="px-2 text-stone-400">
@@ -210,7 +246,7 @@ export default async function AreaPage({ params, searchParams }: Props) {
                 ) : (
                   <Link
                     key={n}
-                    href={`/events-in/${p.country}/${p.state}/${p.suburb}?page=${n}`}
+                    href={`${areaPath(p.country, place.state_region, place.suburb)}?page=${n}`}
                     className="px-3 py-1.5 rounded-lg border border-stone-300 text-sm hover:bg-stone-50"
                   >
                     {n}
@@ -224,7 +260,9 @@ export default async function AreaPage({ params, searchParams }: Props) {
 
       {topCats.length > 0 && (
         <section className="mt-8">
-          <h2 className="text-lg font-semibold mb-3">Browse by category in {place.suburb}</h2>
+          <h2 className="text-lg font-semibold mb-3">
+            {fmt(dict.areaBrowseCategoryIn, { place: place.suburb })}
+          </h2>
           <div className="flex flex-wrap gap-2">
             {topCats.map((c) => (
               <Link
@@ -241,12 +279,12 @@ export default async function AreaPage({ params, searchParams }: Props) {
 
       {nearby.length > 0 && (
         <section className="mt-8">
-          <h2 className="text-lg font-semibold mb-3">Nearby areas</h2>
+          <h2 className="text-lg font-semibold mb-3">{dict.areaNearby}</h2>
           <div className="flex flex-wrap gap-2">
             {nearby.map((n) => (
               <Link
                 key={`${n.suburb}-${n.state_region}`}
-                href={`/events-in/${countrySlug}/${p.state}/${encodeURIComponent(n.suburb.toLowerCase().replace(/\s+/g, '-'))}`}
+                href={areaPath(p.country, place.state_region, n.suburb)}
                 className="text-sm px-3 py-1.5 rounded-full border border-stone-300 hover:bg-stone-50"
               >
                 {n.suburb}{' '}
@@ -258,7 +296,7 @@ export default async function AreaPage({ params, searchParams }: Props) {
       )}
 
       <section className="mt-10">
-        <NewsletterSignup />
+        <NewsletterSignup locale={locale} />
       </section>
     </main>
   );

@@ -3,10 +3,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronRight, MapPin } from 'lucide-react';
 import type { Place } from '@/lib/events';
+import { getDict, type Locale } from '@/lib/i18n';
 
 type Props = {
   value: string;
   onChange: (place: Place | null, display: string) => void;
+  locale?: Locale;
 };
 
 const LAST_KEY = 'eventbeacon_last_place';
@@ -28,7 +30,8 @@ export function recallPlace(): { place: Place; display: string } | null {
   }
 }
 
-export default function LocationPicker({ value, onChange }: Props) {
+export default function LocationPicker({ value, onChange, locale = 'en' }: Props) {
+  const dict = getDict(locale);
   const [query, setQuery] = useState(value);
   const [results, setResults] = useState<Place[]>([]);
   const [open, setOpen] = useState(false);
@@ -115,9 +118,7 @@ export default function LocationPicker({ value, onChange }: Props) {
 
   function nearMe() {
     if (!navigator.geolocation) {
-      setGeoError(
-        "Your browser can't share your location. Please type a suburb or postcode instead."
-      );
+      setGeoError(dict.locationGeoUnsupported);
       return;
     }
     navigator.geolocation.getCurrentPosition(
@@ -129,20 +130,17 @@ export default function LocationPicker({ value, onChange }: Props) {
         onChange(
           {
             id: -1,
-            suburb: 'Near me',
+            suburb: dict.locationNearMe,
             state_region: null,
             country: '',
             postcode: null,
             latitude: pos.coords.latitude,
             longitude: pos.coords.longitude,
           },
-          'Near me'
+          dict.locationNearMe
         );
       },
-      () =>
-        setGeoError(
-          "We couldn't get your location — permission was blocked. Please type a suburb or postcode instead."
-        ),
+      () => setGeoError(dict.locationGeoError),
       { timeout: 8000 }
     );
   }
@@ -169,7 +167,7 @@ export default function LocationPicker({ value, onChange }: Props) {
   return (
     <div className="relative" ref={boxRef}>
       <label className="block text-xs font-medium text-stone-600 mb-1">
-        Type a suburb or postcode and pick from the list
+        {dict.locationLabel}
       </label>
       <div className="flex gap-2">
         <input
@@ -184,7 +182,7 @@ export default function LocationPicker({ value, onChange }: Props) {
           }}
           onFocus={() => setOpen(true)}
           onKeyDown={onKeyDown}
-          placeholder="e.g. Carlton 3053 · Ponsonby 1011 · Camden NW1 · Austin 78701"
+          placeholder={dict.locationPlaceholder}
           className="flex-1 border border-stone-300 rounded-lg px-3 py-2"
           role="combobox"
           aria-expanded={showSuggestions}
@@ -197,7 +195,7 @@ export default function LocationPicker({ value, onChange }: Props) {
           className="text-sm px-3 py-2 rounded-lg border border-stone-300 hover:bg-stone-50 whitespace-nowrap"
         >
           <MapPin size={14} className="inline mr-1 -mt-0.5" />
-          Near me
+          {dict.locationNearMe}
         </button>
       </div>
       {geoError && <p className="text-xs text-red-600 mt-1">{geoError}</p>}
@@ -235,7 +233,7 @@ export default function LocationPicker({ value, onChange }: Props) {
         }}
         className="text-xs text-[#C2571B] underline mt-1.5"
       >
-        Or browse by country → state → town
+        {dict.locationBrowse}
       </button>
 
       {browse !== 'closed' && (
@@ -266,7 +264,7 @@ export default function LocationPicker({ value, onChange }: Props) {
                 onClick={() => setBrowse('countries')}
                 className="text-xs text-[#C2571B] underline mb-2"
               >
-                ← All countries
+                {dict.locationAllCountries}
               </button>
               <ul className="flex flex-col gap-1">
                 {states.map((s) => (

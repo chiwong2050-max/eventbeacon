@@ -3,8 +3,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev --port 4000",
+    "prebuild": "vitest run",
     "build": "next build",
     "start": "next start",
+    "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

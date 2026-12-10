@@ -6,7 +6,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { List, Map as MapIcon, SlidersHorizontal, X } from 'lucide-react';
 import EventCard from './EventCard';
 import EventMap from './EventMapLazy';
-import { CATEGORIES } from '@/lib/events';
+import { CATEGORIES, type EventRow } from '@/lib/events';
 import { getDict, getUi, localePath, type Locale } from '@/lib/i18n';
 
 type Props = {
@@ -120,7 +120,7 @@ export default function ResultsClient(props: Props) {
             value={on}
             onChange={(e) => pushParams({ on: e.target.value || null, when: null })}
             className="text-sm border border-stone-300 rounded-full px-3 py-1.5"
-            aria-label="Pick a date"
+            aria-label={dict.pickDate}
           />
         </div>
       </div>
@@ -132,12 +132,12 @@ export default function ResultsClient(props: Props) {
             checked={freeOnly}
             onChange={(e) => pushParams({ free: e.target.checked ? '1' : null })}
           />
-          <span className="text-stone-700">Free only</span>
+          <span className="text-stone-700">{dict.filterFreeOnly}</span>
         </label>
 
         {hasLocation && (
           <label className="flex items-center gap-2 text-sm">
-            <span className="text-stone-600">Within</span>
+            <span className="text-stone-600">{dict.filterWithin}</span>
             <select
               value={distance}
               onChange={(e) => pushParams({ distance: e.target.value })}
@@ -153,15 +153,15 @@ export default function ResultsClient(props: Props) {
         )}
 
         <label className="flex items-center gap-2 text-sm">
-          <span className="text-stone-600">Sort</span>
+          <span className="text-stone-600">{dict.sortLabel}</span>
           <select
             value={sort}
             onChange={(e) => pushParams({ sort: e.target.value })}
             className="border border-stone-300 rounded-lg px-2 py-1.5"
           >
-            <option value="soonest">Soonest</option>
-            {hasLocation && <option value="nearest">Nearest</option>}
-            <option value="az">A to Z</option>
+            <option value="soonest">{dict.sortSoonest}</option>
+            {hasLocation && <option value="nearest">{dict.sortNearest}</option>}
+            <option value="az">{dict.sortAz}</option>
           </select>
         </label>
 
@@ -189,7 +189,7 @@ export default function ResultsClient(props: Props) {
 
   const resultsArea =
     view === 'map' ? (
-      <EventMap events={events} center={center} />
+      <EventMap events={events} center={center} locale={locale} />
     ) : events.length === 0 ? (
       <div className="bg-white border border-stone-200 rounded-2xl p-8 text-center">
         <p className="text-stone-600">
@@ -203,7 +203,7 @@ export default function ResultsClient(props: Props) {
     ) : (
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {events.map((ev) => (
-          <EventCard key={ev.id} ev={ev} />
+          <EventCard key={ev.id} ev={ev} locale={locale} />
         ))}
       </div>
     );
@@ -271,7 +271,7 @@ export default function ResultsClient(props: Props) {
       )}
 
       {pages > 1 && (
-        <nav className="flex flex-wrap justify-center items-center gap-1 mt-8" aria-label="Pages">
+        <nav className="flex flex-wrap justify-center items-center gap-1 mt-8" aria-label={dict.pagesLabel}>
           {pageNumbers.map((p, i) =>
             p === -1 ? (
               <span key={`gap-${i}`} className="px-2 text-stone-400">

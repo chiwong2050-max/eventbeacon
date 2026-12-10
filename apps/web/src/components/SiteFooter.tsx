@@ -91,7 +91,7 @@ export default function SiteFooter({ locale }: { locale: Locale }) {
             </Link>
           </div>
           <p>{dict.footerBlurb}</p>
-          <p>© 2023 EventBeacon · localeventfinder.community</p>
+          <p>© {new Date().getFullYear()} EventBeacon · localeventfinder.community</p>
         </div>
       </div>
     </footer>

@@ -1,10 +1,12 @@
 import Link from 'next/link';
 import { SITE_URL } from '@/lib/site';
+import { getDict, type Locale } from '@/lib/i18n';
 
 type Crumb = { name: string; href?: string };
 
 // Visible breadcrumbs + BreadcrumbList JSON-LD, rendered server-side.
-export default function Breadcrumbs({ items }: { items: Crumb[] }) {
+export default function Breadcrumbs({ items, locale = 'en' }: { items: Crumb[]; locale?: Locale }) {
+  const dict = getDict(locale);
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -17,7 +19,7 @@ export default function Breadcrumbs({ items }: { items: Crumb[] }) {
   };
 
   return (
-    <nav aria-label="Breadcrumb" className="text-sm mb-4">
+    <nav aria-label={dict.breadcrumbAria} className="text-sm mb-4">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

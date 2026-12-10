@@ -1,33 +1,31 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, CalendarPlus } from 'lucide-react';
 import LocationPicker, { recallPlace } from '@/components/LocationPicker';
 import EventCard from '@/components/EventCard';
+import { getDict, type Locale } from '@/lib/i18n';
 import { PAGE_SIZE, type EventRow, type Place } from '@/lib/events';
 
-const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-const MONTH_NAMES = [
-  'January',
-  'February',
-  'March',
-  'April',
-  'May',
-  'June',
-  'July',
-  'August',
-  'September',
-  'October',
-  'November',
-  'December',
-];
+// 2020-06-01 was a Monday — the grid below is Monday-first.
+const WEEK_START_UTC = Date.UTC(2020, 5, 1);
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+function weekdayNames(locale: Locale, width: 'short' | 'long'): string[] {
+  const fmt = new Intl.DateTimeFormat(locale, { weekday: width, timeZone: 'UTC' });
+  return Array.from({ length: 7 }, (_, i) => fmt.format(new Date(WEEK_START_UTC + i * DAY_MS)));
+}
 
 function isLeap(y: number): boolean {
   return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
 }
 
-function monthLabel(y: number, m: number): string {
-  return `${MONTH_NAMES[m - 1]} ${y}`;
+function monthLabel(locale: Locale, y: number, m: number): string {
+  return new Intl.DateTimeFormat(locale, {
+    year: 'numeric',
+    month: 'long',
+    timeZone: 'UTC',
+  }).format(new Date(Date.UTC(y, m - 1, 1)));
 }
 
 // Weekday of the 1st of the month, without using Date (0=Monday … 6=Sunday).
@@ -60,7 +58,9 @@ function isoDay(y: number, m: number, d: number): string {
   return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
 }
 
-export default function CalendarClient() {
+export default function CalendarClient({ locale = 'en' }: { locale?: Locale }) {
+  const dict = getDict(locale);
+  const weekdays = useMemo(() => weekdayNames(locale, 'short'), [locale]);
   // "Today" is only known after mount (avoids server/client mismatch).
   const [now, setNow] = useState<Date | null>(null);
   const [year, setYear] = useState<number | null>(null);
@@ -76,6 +76,7 @@ export default function CalendarClient() {
   const [grid, setGrid] = useState<(number | null)[]>([]);
   const [label, setLabel] = useState('');
   const [dayLabel, setDayLabel] = useState('');
+  const todayIso = now ? isoDay(now.getFullYear(), now.getMonth() + 1, now.getDate()) : '';
 
   // Restore last used place and set the starting month on mount.
   useEffect(() => {
@@ -91,8 +92,8 @@ export default function CalendarClient() {
   useEffect(() => {
     if (year === null || month === null) return;
     setGrid(buildGrid(year, month));
-    setLabel(monthLabel(year, month));
-  }, [year, month]);
+    setLabel(monthLabel(locale, year, month));
+  }, [locale, year, month]);
 
   // Friendly label for the selected day (e.g. "Wednesday, 10 December").
   useEffect(() => {
@@ -101,17 +102,15 @@ export default function CalendarClient() {
       return;
     }
     const [y, m, d] = selectedDay.split('-').map(Number);
-    const names = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-    // Zeller again: weekday for the chosen day.
-    const mm = m < 3 ? m + 12 : m;
-    const yy = m < 3 ? y - 1 : y;
-    const K = yy % 100;
-    const J = Math.floor(yy / 100);
-    const h =
-      (d + Math.floor((13 * (mm + 1)) / 5) + K + Math.floor(K / 4) + Math.floor(J / 4) + 5 * J) % 7;
-    const dow = (h + 6) % 7; // 0=Sunday
-    setDayLabel(`${names[dow]}, ${d} ${MONTH_NAMES[m - 1]}`);
-  }, [selectedDay]);
+    setDayLabel(
+      new Intl.DateTimeFormat(locale, {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        timeZone: 'UTC',
+      }).format(new Date(Date.UTC(y, m - 1, d)))
+    );
+  }, [locale, selectedDay]);
 
   // Fetch month counts whenever month or place changes.
   useEffect(() => {
@@ -229,7 +228,7 @@ export default function CalendarClient() {
         <button
           type="button"
           onClick={prevMonth}
-          aria-label="Previous month"
+          aria-label={dict.previousMonth}
           className="p-2 rounded-lg border border-stone-300 hover:bg-stone-50"
         >
           <ChevronLeft size={16} />
@@ -241,20 +240,20 @@ export default function CalendarClient() {
             onClick={goToday}
             className="text-xs px-2.5 py-1 rounded-full border border-stone-300 hover:bg-stone-50"
           >
-            Today
+            {dict.today}
           </button>
         </div>
         <button
           type="button"
           onClick={nextMonth}
-          aria-label="Next month"
+          aria-label={dict.nextMonth}
           className="p-2 rounded-lg border border-stone-300 hover:bg-stone-50"
         >
           <ChevronRight size={16} />
         </button>
       </div>
       <div className="grid grid-cols-7 gap-1 text-center text-xs text-stone-500 mb-1">
-        {WEEKDAYS.map((w) => (
+        {weekdays.map((w) => (
           <span key={w}>{w}</span>
         ))}
       </div>
@@ -287,14 +286,14 @@ export default function CalendarClient() {
               {count > 0 && (
                 <span
                   className={`w-1.5 h-1.5 rounded-full mt-0.5 ${isSelected ? 'bg-white' : 'bg-[#C2571B]'}`}
-                  aria-label={`${count} events`}
+                  aria-label={`${count} ${dict.eventPlural}`}
                 />
               )}
             </button>
           );
         })}
       </div>
-      {loading && <p className="text-xs text-stone-400 mt-2">Loading counts…</p>}
+      {loading && <p className="text-xs text-stone-400 mt-2">{dict.loadingCounts}</p>}
     </div>
   );
 
@@ -305,26 +304,26 @@ export default function CalendarClient() {
           <div className="flex items-center justify-between mb-3">
             <h2 className="font-semibold">{dayLabel}</h2>
             <p className="text-sm text-stone-500">
-              {dayTotal} event{dayTotal === 1 ? '' : 's'}
+              {dayTotal} {dayTotal === 1 ? dict.eventSingular : dict.eventPlural}
             </p>
           </div>
           {dayLoading ? (
-            <p className="text-sm text-stone-400">Loading…</p>
+            <p className="text-sm text-stone-400">{dict.loadingGeneric}</p>
           ) : dayEvents.length === 0 ? (
             <p className="text-sm text-stone-500 bg-white border border-stone-200 rounded-2xl p-6 text-center">
-              No events on this day near {place ? place.suburb : 'you'}.
+              {place ? `${dict.noEventsOnDayNear} ${place.suburb}.` : dict.noEventsOnDay}
             </p>
           ) : (
             <div className="grid gap-4 sm:grid-cols-2">
               {dayEvents.map((ev) => (
-                <EventCard key={ev.id} ev={ev} />
+                <EventCard key={ev.id} ev={ev} locale={locale} />
               ))}
             </div>
           )}
           {dayPages > 1 && (
             <nav
               className="flex flex-wrap justify-center items-center gap-1 mt-6"
-              aria-label="Pages"
+              aria-label={dict.pagesLabel}
             >
               {dayPageNumbers.map((p, i) =>
                 p === -1 ? (
@@ -351,7 +350,7 @@ export default function CalendarClient() {
         </>
       ) : (
         <p className="text-sm text-stone-500 bg-white border border-stone-200 rounded-2xl p-6 text-center">
-          Tap a day with a dot to see its events.
+          {dict.tapADay}
         </p>
       )}
     </div>
@@ -360,6 +359,7 @@ export default function CalendarClient() {
   return (
     <div className="flex flex-col gap-4">
       <LocationPicker
+        locale={locale}
         value={place ? `${place.suburb} ${place.postcode || ''}`.trim() : ''}
         onChange={(p) => {
           setPlace(p);
@@ -370,19 +370,18 @@ export default function CalendarClient() {
       {/* Subscribe to this search */}
       <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4">
         <p className="flex items-center gap-1.5 text-sm font-semibold text-stone-800">
-          <CalendarPlus size={15} className="text-[#C2571B]" /> Subscribe to this search
+          <CalendarPlus size={15} className="text-[#C2571B]" /> {dict.subscribeSearch}
         </p>
         <p className="text-sm text-stone-600 mt-1">
-          Add this calendar feed to your calendar app and new events near{' '}
-          {place ? place.suburb : 'you'} will show up automatically. It updates on its own — no need
-          to check back.
+          {dict.subscribeIntroLead} {place ? place.suburb : dict.youLabel}{' '}
+          {dict.subscribeIntroTail}
         </p>
         <a
           href={subscribeUrl}
           className="inline-block mt-2 text-sm text-[#C2571B] underline"
           download="eventbeacon.ics"
         >
-          Download the calendar file (.ics)
+          {dict.downloadCalendarFile}
         </a>
       </div>
 

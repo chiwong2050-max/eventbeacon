@@ -2,9 +2,10 @@
 
 import { usePathname, useRouter } from 'next/navigation';
 import { Globe } from 'lucide-react';
-import { LOCALES, LOCALE_NAMES, isLocale, localePath, type Locale } from '@/lib/i18n';
+import { LOCALES, LOCALE_NAMES, getDict, isLocale, localePath, type Locale } from '@/lib/i18n';
 
 export default function LanguageSwitcher({ current }: { current: Locale }) {
+  const dict = getDict(current);
   const pathname = usePathname();
   const router = useRouter();
 
@@ -24,7 +25,7 @@ export default function LanguageSwitcher({ current }: { current: Locale }) {
       <select
         value={current}
         onChange={(e) => switchTo(e.target.value as Locale)}
-        aria-label="Language"
+        aria-label={dict.languageAria}
         className="text-sm border border-stone-300 rounded-lg px-2 py-1.5 bg-white"
       >
         {LOCALES.map((l) => (

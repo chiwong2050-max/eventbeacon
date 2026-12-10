@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import CalendarClient from '@/components/CalendarClient';
+import { getLocale } from '@/lib/locale';
+import { getDict } from '@/lib/i18n';
 
 export const metadata: Metadata = {
   title: 'Event calendar',
@@ -8,14 +10,14 @@ export const metadata: Metadata = {
   openGraph: { title: 'Event calendar — EventBeacon', url: '/calendar' },
 };
 
-export default function CalendarPage() {
+export default async function CalendarPage() {
+  const locale = await getLocale();
+  const dict = getDict(locale);
   return (
     <main className="max-w-5xl mx-auto px-4 py-6">
-      <h1 className="text-2xl font-bold mb-2">Event calendar</h1>
-      <p className="text-stone-600 mb-6">
-        Pick a place, then see how many events are on each day. Tap a day to see the list.
-      </p>
-      <CalendarClient />
+      <h1 className="text-2xl font-bold mb-2">{dict.calendarTitle}</h1>
+      <p className="text-stone-600 mb-6">{dict.calendarSubtitle}</p>
+      <CalendarClient locale={locale} />
     </main>
   );
 }
