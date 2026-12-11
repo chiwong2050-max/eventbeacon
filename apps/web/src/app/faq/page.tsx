@@ -41,7 +41,7 @@ const GROUPS: { heading: string; faqs: { q: string; a: string }[] }[] = [
     faqs: [
       {
         q: 'How do I search for my area?',
-        a: "Type your suburb or postcode (like Carlton 3053) into the location box and pick from the list. 'Near me' is a quick option if your browser can share your location, but typing works everywhere.",
+        a: "Type your town or postcode (like London, Austin or Melbourne) into the location box and pick from the list. 'Near me' is a quick option if your browser can share your location, but typing works everywhere.",
       },
       {
         q: 'Can I browse without typing?',

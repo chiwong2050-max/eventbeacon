@@ -16,18 +16,45 @@ function useLocale(): Locale {
   return locale;
 }
 
+// Major worldwide timezones. The visitor's own timezone is prepended at runtime.
 const TIMEZONES = [
-  'Australia/Melbourne',
+  'UTC',
+  'Pacific/Auckland',
+  'Pacific/Honolulu',
   'Australia/Sydney',
+  'Australia/Melbourne',
   'Australia/Brisbane',
   'Australia/Adelaide',
   'Australia/Perth',
-  'Pacific/Auckland',
+  'Asia/Tokyo',
+  'Asia/Shanghai',
+  'Asia/Hong_Kong',
+  'Asia/Singapore',
+  'Asia/Kolkata',
+  'Asia/Dubai',
+  'Europe/Istanbul',
+  'Europe/Moscow',
+  'Europe/Berlin',
+  'Europe/Paris',
+  'Europe/Madrid',
+  'Europe/Rome',
+  'Europe/Amsterdam',
+  'Europe/Stockholm',
+  'Europe/Warsaw',
   'Europe/London',
-  'America/Chicago',
-  'America/New_York',
-  'America/Los_Angeles',
+  'Africa/Lagos',
+  'Africa/Cairo',
+  'Africa/Johannesburg',
+  'America/Sao_Paulo',
+  'America/Argentina/Buenos_Aires',
+  'America/Bogota',
+  'America/Lima',
+  'America/Mexico_City',
   'America/Toronto',
+  'America/New_York',
+  'America/Chicago',
+  'America/Denver',
+  'America/Los_Angeles',
   'America/Vancouver',
 ];
 
@@ -59,7 +86,7 @@ export default function SubmitEventPage() {
     description: '',
     start_at: '',
     end_at: '',
-    timezone: 'Australia/Melbourne',
+    timezone: '',
     venue_name: '',
     address_text: '',
     category: '',
@@ -75,6 +102,14 @@ export default function SubmitEventPage() {
   const [errors, setErrors] = useState<string[]>([]);
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [errorMsg, setErrorMsg] = useState('');
+  const [tzOptions, setTzOptions] = useState<string[]>(TIMEZONES);
+
+  // Use the visitor's own timezone instead of assuming an Australian city.
+  useEffect(() => {
+    const detected = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+    setTzOptions(Array.from(new Set([detected, ...TIMEZONES])));
+    setForm((f) => (f.timezone ? f : { ...f, timezone: detected }));
+  }, []);
 
   const set = (key: keyof FormState, value: string | boolean) =>
     setForm((f) => ({ ...f, [key]: value }));
@@ -94,7 +129,7 @@ export default function SubmitEventPage() {
     if (s === 1) {
       if (!place) errs.push('Please pick a suburb or postcode from the list.');
       if (!form.venue_name.trim())
-        errs.push('Please give the venue a name (e.g. "Carlton Gardens").');
+        errs.push('Please give the venue a name (e.g. "Riverside Hall").');
     }
     if (s === 2) {
       if (form.description.trim().length < 20)
@@ -141,7 +176,7 @@ export default function SubmitEventPage() {
           suburb: place?.suburb || '',
           state_region: place?.state_region || '',
           postcode: place?.postcode || '',
-          country: place?.country || 'Australia',
+          country: place?.country || '',
           latitude: place?.latitude,
           longitude: place?.longitude,
         }),
@@ -187,7 +222,7 @@ export default function SubmitEventPage() {
           value={form.title}
           onChange={(e) => set('title', e.target.value)}
           className={`mt-1 ${inputCls}`}
-          placeholder="e.g. Carlton Farmers Market"
+          placeholder="e.g. Central Farmers Market"
         />
       </label>
       <label className="block">
@@ -230,7 +265,7 @@ export default function SubmitEventPage() {
           onChange={(e) => set('timezone', e.target.value)}
           className={`mt-1 ${inputCls}`}
         >
-          {TIMEZONES.map((tz) => (
+          {tzOptions.map((tz) => (
             <option key={tz}>{tz}</option>
           ))}
         </select>
@@ -276,6 +311,7 @@ export default function SubmitEventPage() {
     <div key="place" className="flex flex-col gap-4">
       <LocationPicker
         value={place ? `${place.suburb} ${place.postcode || ''}`.trim() : ''}
+        locale={locale}
         onChange={(p) => {
           setPlace(p);
           setPinChecked(false);
@@ -287,7 +323,7 @@ export default function SubmitEventPage() {
           value={form.venue_name}
           onChange={(e) => set('venue_name', e.target.value)}
           className={`mt-1 ${inputCls}`}
-          placeholder='e.g. "Carlton Gardens"'
+          placeholder='e.g. "Riverside Hall"'
         />
       </label>
       <label className="block">

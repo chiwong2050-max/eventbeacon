@@ -21,9 +21,9 @@ const SECTIONS = [
     desc: 'A month view showing how many events are on each day near a chosen place.',
   },
   {
-    href: '/events-in/australia',
+    href: '/events',
     title: 'Browse by area',
-    desc: 'Country, state and suburb pages with upcoming events in each.',
+    desc: 'Search anywhere in the world — pick a country, region or town to see upcoming events.',
   },
   {
     href: '/submit',
