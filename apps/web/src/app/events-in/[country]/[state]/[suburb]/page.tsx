@@ -4,7 +4,9 @@ import { notFound } from 'next/navigation';
 import sql from '@/app/api/utils/sql';
 import EventCard from '@/components/EventCard';
 import NewsletterSignup from '@/components/NewsletterSignup';
+import PieSideImage from '@/components/PieSideImage';
 import { SITE_URL } from '@/lib/site';
+import { pieCard } from '@/lib/pie';
 import { PAGE_SIZE, areaPath, placeSlug, type EventRow, type Place } from '@/lib/events';
 import { getLocale } from '@/lib/locale';
 import { getDict } from '@/lib/i18n';
@@ -69,6 +71,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       robots: { index: false },
       alternates: { canonical: `/events-in/${p.country}/${p.state}/${p.suburb}` },
     };
+  // Header card for this area page, when the worker has rendered one (English
+  // pages only — the translated URLs have no cards).
+  const locale = await getLocale();
+  const card =
+    locale === 'en'
+      ? await pieCard(
+          areaPath(place.country, place.state_region, place.suburb),
+          `${place.suburb} - illustrated header image`
+        )
+      : null;
   return {
     title: `Events in ${place.suburb}${place.state_region ? `, ${place.state_region}` : ''}`,
     description: `Find free and local events in ${place.suburb}. ${total} event${total === 1 ? '' : 's'} listed.`,
@@ -77,11 +89,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: `Events in ${place.suburb}`,
       description: `${total} upcoming local event${total === 1 ? '' : 's'} listed.`,
       url: `/events-in/${p.country}/${p.state}/${p.suburb}`,
+      ...(card ? { images: [{ url: card.og, width: 1200, height: 630, alt: card.alt }] } : {}),
     },
     twitter: {
-      card: 'summary',
+      card: card ? 'summary_large_image' : 'summary',
       title: `Events in ${place.suburb}`,
       description: `${total} upcoming local event${total === 1 ? '' : 's'} listed.`,
+      ...(card ? { images: [card.og] } : {}),
     },
   };
 }
@@ -149,6 +163,14 @@ export default async function AreaPage({ params, searchParams }: Props) {
     )) as { suburb: string; state_region: string; distance_km: number }[];
   }
 
+  const sideCard =
+    locale === 'en'
+      ? await pieCard(
+          areaPath(place.country, place.state_region, place.suburb),
+          `${place.suburb} - illustrated header image`
+        )
+      : null;
+
   const pageNumbers: number[] = [];
   for (let i = 1; i <= pages; i++) {
     if (i <= 3 || i > pages - 2 || Math.abs(i - page) <= 1) pageNumbers.push(i);
@@ -214,6 +236,8 @@ export default async function AreaPage({ params, searchParams }: Props) {
         {intro}
         {introCats}
       </p>
+
+      {sideCard && <PieSideImage side={sideCard.side} alt={sideCard.alt} />}
 
       {total === 0 ? (
         <div className="mt-6 bg-white border border-stone-200 rounded-2xl p-8 text-center">

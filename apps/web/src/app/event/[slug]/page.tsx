@@ -5,7 +5,9 @@ import sql from '@/app/api/utils/sql';
 import EventMap from '@/components/EventMapLazy';
 import EventActions from '@/components/EventActions';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import PieSideImage from '@/components/PieSideImage';
 import { SITE_URL } from '@/lib/site';
+import { pieCard } from '@/lib/pie';
 import { areaPath, formatEventDate, formatEventTime, type EventRow } from '@/lib/events';
 import { getLocale } from '@/lib/locale';
 import { getDict, localePath } from '@/lib/i18n';
@@ -51,7 +53,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = `${formatEventDate(ev.start_at, ev.timezone)} · ${
     [ev.venue_name, ev.suburb].filter(Boolean).join(', ') || 'See listing for details'
   }. ${ev.is_free ? 'Free event' : ev.price_note || 'Paid event'}.`.slice(0, 200);
-  const image = ev.image_url || CATEGORY_IMAGES[ev.category] || DEFAULT_CARD;
+  // Prefer the event's own photo, then the free page card (English pages only),
+  // then the shared category/site image.
+  const card =
+    locale === 'en'
+      ? await pieCard(`/event/${ev.slug}`, `${ev.title} - illustrated header image`)
+      : null;
+  const image = ev.image_url || card?.og || CATEGORY_IMAGES[ev.category] || DEFAULT_CARD;
   const url = `${SITE_URL}/event/${ev.slug}`;
 
   return {
@@ -128,6 +136,10 @@ export default async function EventDetailPage({ params }: Props) {
 
   const cardImage = ev.image_url || CATEGORY_IMAGES[ev.category] || DEFAULT_CARD;
   const eventUrl = `${SITE_URL}/event/${ev.slug}`;
+  const sideCard =
+    locale === 'en'
+      ? await pieCard(`/event/${ev.slug}`, `${ev.title} - illustrated header image`)
+      : null;
 
   const jsonLd: Record<string, unknown> = {
     '@context': 'https://schema.org',
@@ -292,6 +304,8 @@ export default async function EventDetailPage({ params }: Props) {
           </p>
         </div>
       </div>
+
+      {sideCard && <PieSideImage side={sideCard.side} alt={sideCard.alt} />}
 
       <EventActions ev={ev} isPast={isPast} locale={locale} />
 
