@@ -89,9 +89,50 @@ export default function SiteFooter({ locale }: { locale: Locale }) {
             <Link href={localePath(locale, '/host-a-local-event')} className="hover:underline">
               {dict.footerHost}
             </Link>
+            {/* Served by our own server as static pages, so a plain link, not a route. */}
+            <a href="/cards/" className="hover:underline">
+              Cards
+            </a>
           </div>
           <p>{dict.footerBlurb}</p>
           <p>© {new Date().getFullYear()} EventBeacon · localeventfinder.community</p>
+        </div>
+      </div>
+      <div className="max-w-5xl mx-auto px-4 pb-8">
+        <p className="text-sm font-semibold mb-2">Related Apps</p>
+        <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-stone-600">
+          <a
+            href="https://neighborlocal.community"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:underline"
+          >
+            LocalHive
+          </a>
+          <a
+            href="https://kindnessnearme.org"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:underline"
+          >
+            KindnessNearMe
+          </a>
+          <a
+            href="https://listnear.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:underline"
+          >
+            ListNear
+          </a>
+          <a
+            href="https://dealpass.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:underline"
+          >
+            DealPass
+          </a>
         </div>
       </div>
     </footer>

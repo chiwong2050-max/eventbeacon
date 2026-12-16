@@ -47,7 +47,7 @@ publisher/               # Deployment tooling
 | `places` | id, suburb, state_region, country, postcode, latitude, longitude |
 | `reports` | id, event_id (FK), reason, note, visitor_id, ip_hash, admin_note, status (`open`/`dismissed`), created_at |
 | `feedback` | id, kind (`problem`/`idea`/`feedback`/`done-*`), message, email, page_url, created_at |
-| `newsletter_signups` | id, email, suburb, postcode, latitude, longitude, confirm_token, confirmed_at, unsubscribe_token, unsubscribed_at, consent_at |
+| `newsletter_signups` | id, email, suburb, postcode, latitude, longitude, place_slug, category, confirm_token, confirmed_at, unsubscribe_token, unsubscribed_at, consent_at, created_at |
 | `feed_sources` | id, name, kind (`ics`/`csv`), url, trusted, enabled, last_run_at, last_result |
 | `audit_log` | id, action, detail, created_at |
 

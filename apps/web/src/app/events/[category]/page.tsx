@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import sql from '@/app/api/utils/sql';
+import AreaAlert from '@/components/AreaAlert';
 import EventCard from '@/components/EventCard';
 import { categoryFromSlug, PAGE_SIZE, areaPath, type EventRow } from '@/lib/events';
 import { getLocale } from '@/lib/locale';
@@ -90,6 +91,8 @@ export default async function CategoryPage({ params, searchParams }: Props) {
           ? `${total} upcoming ${name.toLowerCase()} event${total === 1 ? '' : 's'} listed right now, including ${t.this_month} this month.`
           : `We don't have any ${name.toLowerCase()} events listed yet.`}
       </p>
+
+      <AreaAlert locale={locale} label={name} categorySlug={slug} />
 
       {total === 0 ? (
         <div className="mt-6 bg-white border border-stone-200 rounded-2xl p-8 text-center">

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import sql from '@/app/api/utils/sql';
+import AreaAlert from '@/components/AreaAlert';
 import EventCard from '@/components/EventCard';
 import NewsletterSignup from '@/components/NewsletterSignup';
 import PieSideImage from '@/components/PieSideImage';
@@ -238,6 +239,13 @@ export default async function AreaPage({ params, searchParams }: Props) {
       </p>
 
       {sideCard && <PieSideImage side={sideCard.side} alt={sideCard.alt} />}
+
+      <AreaAlert
+        locale={locale}
+        label={place.suburb}
+        suburb={place.suburb}
+        placePath={areaPath(place.country, place.state_region, place.suburb)}
+      />
 
       {total === 0 ? (
         <div className="mt-6 bg-white border border-stone-200 rounded-2xl p-8 text-center">
