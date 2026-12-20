@@ -35,20 +35,27 @@ export async function generateMetadata(): Promise<Metadata> {
       ? 'EventBeacon — Find events near you'
       : `${dict.homeTitle} — EventBeacon`;
 
+  // English keeps the original meta description; other languages reuse the
+  // translated homepage intro from the dictionary so inner pages inherit it too.
+  const description =
+    locale === 'en'
+      ? 'A free directory of local events: markets, classes, meetups, sport, music and community days. We link to organisers — we never sell tickets.'
+      : dict.homeIntro;
+
   return {
     metadataBase: new URL(SITE_URL),
     title: {
       default: homeTitle,
       template: '%s — EventBeacon',
     },
-    description:
-      'A free directory of local events: markets, classes, meetups, sport, music and community days. We link to organisers — we never sell tickets.',
+    description,
     alternates: { canonical: canonicalPath, languages },
     openGraph: {
       type: 'website',
       siteName: 'EventBeacon',
       url: canonical,
       title: homeTitle,
+      description,
       images: [{ url: siteImage, width: 1200, height: 630 }],
     },
     twitter: { card: 'summary_large_image', images: [siteImage] },

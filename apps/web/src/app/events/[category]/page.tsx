@@ -6,7 +6,8 @@ import AreaAlert from '@/components/AreaAlert';
 import EventCard from '@/components/EventCard';
 import { categoryFromSlug, PAGE_SIZE, areaPath, type EventRow } from '@/lib/events';
 import { getLocale } from '@/lib/locale';
-import { getDict } from '@/lib/i18n';
+import { getDict, localePath } from '@/lib/i18n';
+import { absoluteUrl } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
 
@@ -25,9 +26,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   );
   const total = countRows[0]?.total ?? 0;
   if (total === 0) return { title: `${name} events`, robots: { index: false } };
+  const locale = await getLocale();
+  const title = `Free ${name.toLowerCase()} events near you`;
+  const description = `${total} upcoming ${name.toLowerCase()} event${total === 1 ? '' : 's'} listed by local organisers.`;
+  const image = absoluteUrl('/og-image.png');
   return {
-    title: `Free ${name.toLowerCase()} events near you`,
-    description: `${total} upcoming ${name.toLowerCase()} event${total === 1 ? '' : 's'} listed by local organisers.`,
+    title,
+    description,
+    openGraph: {
+      title: `${title} — EventBeacon`,
+      description,
+      url: absoluteUrl(localePath(locale, `/events/${slug}`)),
+      images: [{ url: image, width: 1200, height: 630 }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${title} — EventBeacon`,
+      description,
+      images: [image],
+    },
   };
 }
 

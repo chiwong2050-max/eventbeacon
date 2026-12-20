@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import sql from '@/app/api/utils/sql';
 import { getLocale } from '@/lib/locale';
 import { getDict, localePath } from '@/lib/i18n';
+import { absoluteUrl } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
 
@@ -32,10 +33,14 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const dict = getDict(locale);
   return {
-    title: dict.aboutTitle,
+    title: { absolute: dict.aboutTitle },
     description:
       'What EventBeacon is, how listings work, and how we keep it free and local.',
-    openGraph: { title: dict.aboutTitle, url: localePath(locale, '/about') },
+    openGraph: {
+      title: dict.aboutTitle,
+      url: localePath(locale, '/about'),
+      images: [{ url: absoluteUrl('/og-image.png'), width: 1200, height: 630 }],
+    },
   };
 }
 

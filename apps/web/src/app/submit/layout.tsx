@@ -1,10 +1,26 @@
 import type { Metadata } from 'next';
+import { absoluteUrl } from '@/lib/site';
+
+const title = 'Submit an event — free';
+const description =
+  'List your local event free. Reviewed by our team, linked to your own page, no tickets sold here.';
+const image = absoluteUrl('/og-image.png');
 
 export const metadata: Metadata = {
-  title: 'Submit an event — free',
-  description:
-    'List your local event free. Reviewed by our team, linked to your own page, no tickets sold here.',
+  title,
+  description,
   alternates: { canonical: '/submit' },
+  openGraph: {
+    title: `${title} — EventBeacon`,
+    description,
+    url: '/submit',
+    images: [{ url: image, width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${title} — EventBeacon`,
+    images: [image],
+  },
   robots: { index: true, follow: true },
 };
 

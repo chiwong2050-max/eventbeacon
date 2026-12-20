@@ -5,7 +5,7 @@ import { CATEGORIES, PAGE_SIZE, type EventRow } from '@/lib/events';
 import { containsRudeWords } from '@/lib/profanity';
 import { getLocale } from '@/lib/locale';
 import { getDict, localePath } from '@/lib/i18n';
-import { SITE_URL } from '@/lib/site';
+import { SITE_URL, absoluteUrl } from '@/lib/site';
 import Link from 'next/link';
 
 export const dynamic = 'force-dynamic';
@@ -45,7 +45,10 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   return {
     title: q ? `${dict.eventsMatching} “${q}”` : dict.eventsTitle,
     alternates: { canonical },
-    openGraph: { url: canonical },
+    openGraph: {
+      url: canonical,
+      images: [{ url: absoluteUrl('/og-image.png'), width: 1200, height: 630 }],
+    },
     robots: hasQuery ? { index: false, follow: true } : { index: true, follow: true },
   };
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getLocale } from '@/lib/locale';
 import { getDict, localePath } from '@/lib/i18n';
+import { absoluteUrl } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
 
@@ -10,7 +11,11 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: dict.faqTitle,
     description: 'How EventBeacon works: listing events, privacy, reporting problems, and contact.',
-    openGraph: { title: dict.faqTitle, url: localePath(locale, '/faq') },
+    openGraph: {
+      title: dict.faqTitle,
+      url: localePath(locale, '/faq'),
+      images: [{ url: absoluteUrl('/og-image.png'), width: 1200, height: 630 }],
+    },
   };
 }
 
