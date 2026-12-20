@@ -45,6 +45,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   return {
     title: q ? `${dict.eventsMatching} “${q}”` : dict.eventsTitle,
     alternates: { canonical },
+    openGraph: { url: canonical },
     robots: hasQuery ? { index: false, follow: true } : { index: true, follow: true },
   };
 }

@@ -4,7 +4,7 @@ import './global.css';
 import { Providers } from './providers';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
-import { SITE_URL } from '@/lib/site';
+import { SITE_URL, absoluteUrl } from '@/lib/site';
 import { LOCALES, isCompleteLocale, getDict, dirFor } from '@/lib/i18n';
 import { getLocaleInfo } from '@/lib/locale';
 
@@ -12,8 +12,10 @@ import { getLocaleInfo } from '@/lib/locale';
 // by proxy.ts, so <html lang/dir>, canonical and hreflang are server-rendered.
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, path } = await getLocaleInfo();
+  const dict = getDict(locale);
   const clean = path && path !== '/' ? path : '';
-  const canonical = `${locale === 'en' ? '' : `/${locale}`}${clean}` || '/';
+  const canonicalPath = `${locale === 'en' ? '' : `/${locale}`}${clean}` || '/';
+  const canonical = `${SITE_URL}${canonicalPath}`;
 
   // hreflang: one alternate per language whose dictionary is complete. Each one
   // points at the same page in that language (e.g. /es/events), not just /es.
@@ -23,21 +25,33 @@ export async function generateMetadata(): Promise<Metadata> {
   }
   languages['x-default'] = clean || '/';
 
+  // Shared social image: shown on every page that doesn't supply its own.
+  const siteImage = absoluteUrl('/og-image.png');
+
+  // Keep the existing English homepage title unchanged; give other languages
+  // their own translated title (used for <title> and og:title).
+  const homeTitle =
+    locale === 'en'
+      ? 'EventBeacon — Find events near you'
+      : `${dict.homeTitle} — EventBeacon`;
+
   return {
     metadataBase: new URL(SITE_URL),
     title: {
-      default: 'EventBeacon — Find events near you',
+      default: homeTitle,
       template: '%s — EventBeacon',
     },
     description:
       'A free directory of local events: markets, classes, meetups, sport, music and community days. We link to organisers — we never sell tickets.',
-    alternates: { canonical, languages },
+    alternates: { canonical: canonicalPath, languages },
     openGraph: {
       type: 'website',
       siteName: 'EventBeacon',
-      url: SITE_URL,
+      url: canonical,
+      title: homeTitle,
+      images: [{ url: siteImage, width: 1200, height: 630 }],
     },
-    twitter: { card: 'summary_large_image' },
+    twitter: { card: 'summary_large_image', images: [siteImage] },
     icons: {
       icon: '/favicon.png',
     },

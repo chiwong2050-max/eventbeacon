@@ -4,7 +4,8 @@ import { notFound } from 'next/navigation';
 import sql from '@/app/api/utils/sql';
 import { placeSlug } from '@/lib/events';
 import { getLocale } from '@/lib/locale';
-import { getDict } from '@/lib/i18n';
+import { getDict, localePath } from '@/lib/i18n';
+import { absoluteUrl } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
 
@@ -24,6 +25,10 @@ type StateRow = { state_region: string; places: number };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { country } = await params;
   const name = deSlug(country);
+  const locale = await getLocale();
+  const pagePath = `/events-in/${country}`;
+  const canonicalPath = localePath(locale, pagePath);
+  const url = absoluteUrl(canonicalPath);
   const rows = await sql(
     `SELECT COUNT(*)::int AS total FROM events e
      JOIN places p ON LOWER(p.suburb) = LOWER(e.suburb) AND LOWER(p.country) = LOWER(e.country)
@@ -31,10 +36,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     [name]
   );
   const total = rows[0]?.total ?? 0;
-  if (total === 0) return { title: `Events in ${name}`, robots: { index: false } };
+  if (total === 0)
+    return {
+      title: `Events in ${name}`,
+      robots: { index: false },
+      openGraph: { title: `Events in ${name}`, url },
+    };
   return {
     title: `Events in ${name}`,
     description: `Browse local events across ${name} by state or region. ${total} upcoming event${total === 1 ? '' : 's'} listed.`,
+    alternates: { canonical: canonicalPath },
+    openGraph: { title: `Events in ${name}`, url },
   };
 }
 

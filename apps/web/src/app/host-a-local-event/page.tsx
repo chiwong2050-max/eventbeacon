@@ -1,13 +1,20 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { getLocale } from '@/lib/locale';
+import { localePath } from '@/lib/i18n';
+import { absoluteUrl } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: 'Host a local event',
-  description:
-    'Why small local events matter, simple tips for running one, and a printable checklist.',
-  alternates: { canonical: '/host-a-local-event' },
-  openGraph: { title: 'Host a local event — EventBeacon', url: '/host-a-local-event' },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const canonical = absoluteUrl(localePath(locale, '/host-a-local-event'));
+  return {
+    title: 'Host a local event',
+    description:
+      'Why small local events matter, simple tips for running one, and a printable checklist.',
+    alternates: { canonical: localePath(locale, '/host-a-local-event') },
+    openGraph: { title: 'Host a local event — EventBeacon', url: canonical },
+  };
+}
 
 const CHECKLIST = [
   'Pick a public place anyone can reach — a park, library, hall or community room.',

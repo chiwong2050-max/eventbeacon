@@ -1,14 +1,19 @@
 import type { Metadata } from 'next';
 import CalendarClient from '@/components/CalendarClient';
 import { getLocale } from '@/lib/locale';
-import { getDict } from '@/lib/i18n';
+import { getDict, localePath } from '@/lib/i18n';
+import { absoluteUrl } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: 'Event calendar',
-  description: 'See how many events are on each day near you, and browse day by day.',
-  alternates: { canonical: '/calendar' },
-  openGraph: { title: 'Event calendar — EventBeacon', url: '/calendar' },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const canonical = absoluteUrl(localePath(locale, '/calendar'));
+  return {
+    title: 'Event calendar — EventBeacon',
+    description: 'See how many events are on each day near you, and browse day by day.',
+    alternates: { canonical: localePath(locale, '/calendar') },
+    openGraph: { title: 'Event calendar — EventBeacon', url: canonical },
+  };
+}
 
 export default async function CalendarPage() {
   const locale = await getLocale();

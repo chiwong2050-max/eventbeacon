@@ -6,11 +6,11 @@ import AreaAlert from '@/components/AreaAlert';
 import EventCard from '@/components/EventCard';
 import NewsletterSignup from '@/components/NewsletterSignup';
 import PieSideImage from '@/components/PieSideImage';
-import { SITE_URL } from '@/lib/site';
+import { SITE_URL, absoluteUrl } from '@/lib/site';
 import { pieCard } from '@/lib/pie';
 import { PAGE_SIZE, areaPath, placeSlug, type EventRow, type Place } from '@/lib/events';
 import { getLocale } from '@/lib/locale';
-import { getDict } from '@/lib/i18n';
+import { getDict, localePath } from '@/lib/i18n';
 
 export const dynamic = 'force-dynamic';
 
@@ -66,15 +66,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     [place.suburb]
   );
   const total = countRows[0]?.total ?? 0;
+  const locale = await getLocale();
+  const pagePath = `/events-in/${p.country}/${p.state}/${p.suburb}`;
+  const canonicalPath = localePath(locale, pagePath);
+  const url = absoluteUrl(canonicalPath);
   if (total === 0)
     return {
       title: `Events in ${place.suburb}`,
       robots: { index: false },
-      alternates: { canonical: `/events-in/${p.country}/${p.state}/${p.suburb}` },
+      alternates: { canonical: canonicalPath },
+      openGraph: { title: `Events in ${place.suburb}`, url },
     };
   // Header card for this area page, when the worker has rendered one (English
   // pages only — the translated URLs have no cards).
-  const locale = await getLocale();
   const card =
     locale === 'en'
       ? await pieCard(
@@ -85,11 +89,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `Events in ${place.suburb}${place.state_region ? `, ${place.state_region}` : ''}`,
     description: `Find free and local events in ${place.suburb}. ${total} event${total === 1 ? '' : 's'} listed.`,
-    alternates: { canonical: `/events-in/${p.country}/${p.state}/${p.suburb}` },
+    alternates: { canonical: canonicalPath },
     openGraph: {
       title: `Events in ${place.suburb}`,
       description: `${total} upcoming local event${total === 1 ? '' : 's'} listed.`,
-      url: `/events-in/${p.country}/${p.state}/${p.suburb}`,
+      url,
       ...(card ? { images: [{ url: card.og, width: 1200, height: 630, alt: card.alt }] } : {}),
     },
     twitter: {
