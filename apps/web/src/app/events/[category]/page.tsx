@@ -37,13 +37,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: `${title} — EventBeacon`,
       description,
       url: absoluteUrl(localePath(locale, `/events/${slug}`)),
-      images: [{ url: image, width: 1200, height: 630 }],
+      images: [{ url: image, width: 1200, height: 630, alt: `${name} events near you` }],
     },
     twitter: {
       card: 'summary_large_image',
       title: `${title} — EventBeacon`,
       description,
-      images: [image],
+      images: [{ url: image, alt: `${name} events near you` }],
     },
   };
 }

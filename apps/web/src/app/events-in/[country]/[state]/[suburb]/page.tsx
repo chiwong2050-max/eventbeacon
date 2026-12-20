@@ -100,7 +100,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: card ? 'summary_large_image' : 'summary',
       title: `Events in ${place.suburb}`,
       description: `${total} upcoming local event${total === 1 ? '' : 's'} listed.`,
-      ...(card ? { images: [card.og] } : {}),
+      ...(card ? { images: [{ url: card.og, alt: card.alt }] } : {}),
     },
   };
 }

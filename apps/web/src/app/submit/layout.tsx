@@ -14,12 +14,12 @@ export const metadata: Metadata = {
     title: `${title} — EventBeacon`,
     description,
     url: '/submit',
-    images: [{ url: image, width: 1200, height: 630 }],
+    images: [{ url: image, width: 1200, height: 630, alt: 'EventBeacon logo' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: `${title} — EventBeacon`,
-    images: [image],
+    images: [{ url: image, alt: 'EventBeacon logo' }],
   },
   robots: { index: true, follow: true },
 };

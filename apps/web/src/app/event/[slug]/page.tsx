@@ -76,7 +76,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: 'summary_large_image',
       title: ev.title,
       description,
-      images: [image],
+      images: [{ url: image, alt: ev.title }],
     },
     robots: { index: true, follow: true },
   };

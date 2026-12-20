@@ -56,9 +56,9 @@ export async function generateMetadata(): Promise<Metadata> {
       url: canonical,
       title: homeTitle,
       description,
-      images: [{ url: siteImage, width: 1200, height: 630 }],
+      images: [{ url: siteImage, width: 1200, height: 630, alt: 'EventBeacon logo' }],
     },
-    twitter: { card: 'summary_large_image', images: [siteImage] },
+    twitter: { card: 'summary_large_image', images: [{ url: siteImage, alt: 'EventBeacon logo' }] },
     icons: {
       icon: '/favicon.png',
     },

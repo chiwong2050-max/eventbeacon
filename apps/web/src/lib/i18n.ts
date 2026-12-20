@@ -73,6 +73,7 @@ export type Dict = {
   navFaq: string;
   navContact: string;
   eventsTitle: string;
+  eventsDescription: string;
   eventsMatching: string;
   searchNoMatches: string;
   noEventsMatched: string;
@@ -269,6 +270,8 @@ export const translations: Record<Locale, Dict> = {
     navFaq: 'FAQ',
     navContact: 'Contact',
     eventsTitle: 'Events near you',
+    eventsDescription:
+      'Browse upcoming events near you by category and place: markets, music, sport, classes, meetups and free community days across your area.',
     eventsMatching: 'Events matching',
     searchNoMatches: 'No matches. Try a search like:',
     noEventsMatched: 'No events matched your filters. Try a wider distance, clear a filter, or',
@@ -478,6 +481,8 @@ export const translations: Record<Locale, Dict> = {
     navFaq: 'Preguntas frecuentes',
     navContact: 'Contacto',
     eventsTitle: 'Eventos cerca de ti',
+    eventsDescription:
+      'Explora próximos eventos cerca de ti por categoría y lugar: mercados, música, deporte, clases, quedadas y días comunitarios gratuitos en tu zona.',
     eventsMatching: 'Eventos que coinciden con',
     searchNoMatches: 'Sin coincidencias. Prueba una búsqueda como:',
     noEventsMatched:
@@ -691,6 +696,8 @@ export const translations: Record<Locale, Dict> = {
     navFaq: 'FAQ',
     navContact: 'Contact',
     eventsTitle: 'Événements près de chez vous',
+    eventsDescription:
+      'Parcourez les événements à venir près de chez vous par catégorie et lieu : marchés, musique, sport, cours, rencontres et journées communautaires gratuites.',
     eventsMatching: 'Événements correspondant à',
     searchNoMatches: 'Aucun résultat. Essayez une recherche comme :',
     noEventsMatched:
@@ -903,6 +910,8 @@ export const translations: Record<Locale, Dict> = {
     navFaq: 'FAQ',
     navContact: 'Kontakt',
     eventsTitle: 'Veranstaltungen in deiner Nähe',
+    eventsDescription:
+      'Entdecke kommende Veranstaltungen in deiner Nähe nach Kategorie und Ort: Märkte, Musik, Sport, Kurse, Treffen und kostenlose Gemeinschaftstage.',
     eventsMatching: 'Veranstaltungen passend zu',
     searchNoMatches: 'Keine Treffer. Versuche eine Suche wie:',
     noEventsMatched:
@@ -1116,6 +1125,8 @@ export const translations: Record<Locale, Dict> = {
     navFaq: 'Perguntas frequentes',
     navContact: 'Contato',
     eventsTitle: 'Eventos perto de você',
+    eventsDescription:
+      'Explore próximos eventos perto de você por categoria e lugar: mercados, música, esporte, aulas, encontros e dias comunitários gratuitos na sua região.',
     eventsMatching: 'Eventos correspondentes a',
     searchNoMatches: 'Nenhum resultado. Tente uma busca como:',
     noEventsMatched:
@@ -1326,6 +1337,8 @@ export const translations: Record<Locale, Dict> = {
     navFaq: 'FAQ',
     navContact: 'Contatti',
     eventsTitle: 'Eventi vicino a te',
+    eventsDescription:
+      'Sfoglia i prossimi eventi vicino a te per categoria e luogo: mercatini, musica, sport, corsi, incontri e giornate comunitarie gratuite.',
     eventsMatching: 'Eventi corrispondenti a',
     searchNoMatches: 'Nessun risultato. Prova una ricerca come:',
     noEventsMatched:
@@ -1535,6 +1548,7 @@ export const translations: Record<Locale, Dict> = {
     navFaq: '常见问题',
     navContact: '联系',
     eventsTitle: '您附近的活动',
+    eventsDescription: '按类别和地点浏览您附近的近期活动：集市、音乐、运动、课程、聚会和免费的社区日。',
     eventsMatching: '匹配的活动',
     searchNoMatches: '没有匹配结果。试试这样的搜索：',
     noEventsMatched: '没有活动符合您的筛选条件。试试扩大距离、清除某个筛选，或',
@@ -1734,6 +1748,8 @@ export const translations: Record<Locale, Dict> = {
     navFaq: 'よくある質問',
     navContact: 'お問い合わせ',
     eventsTitle: 'お近くのイベント',
+    eventsDescription:
+      'カテゴリーと場所から近くのイベントを探せます。マーケット、音楽、スポーツ、教室、交流会、無料のコミュニティデーなど。',
     eventsMatching: '一致するイベント',
     searchNoMatches: '一致するものがありません。次のような検索を試してください：',
     noEventsMatched:
@@ -1942,6 +1958,8 @@ export const translations: Record<Locale, Dict> = {
     navFaq: '자주 묻는 질문',
     navContact: '연락처',
     eventsTitle: '내 주변 이벤트',
+    eventsDescription:
+      '카테고리와 장소별로 근처의 다가오는 이벤트를 둘러보세요. 마켓, 음악, 스포츠, 클래스, 모임, 무료 커뮤니티 데이.',
     eventsMatching: '일치하는 이벤트',
     searchNoMatches: '일치하는 항목이 없습니다. 다음과 같이 검색해 보세요:',
     noEventsMatched: '필터에 맞는 이벤트가 없습니다. 거리를 넓히거나, 필터를 해제하거나,',
@@ -2147,6 +2165,8 @@ export const translations: Record<Locale, Dict> = {
     navFaq: 'الأسئلة الشائعة',
     navContact: 'اتصل بنا',
     eventsTitle: 'فعاليات قريبة منك',
+    eventsDescription:
+      'تصفح الفعاليات القادمة القريبة منك حسب الفئة والمكان: الأسواق والموسيقى والرياضة والدروس واللقاءات وأيام المجتمع المجانية.',
     eventsMatching: 'الفعاليات المطابقة لـ',
     searchNoMatches: 'لا توجد نتائج مطابقة. جرّب بحثاً مثل:',
     noEventsMatched:
@@ -2353,6 +2373,8 @@ export const translations: Record<Locale, Dict> = {
     navFaq: 'सामान्य प्रश्न',
     navContact: 'संपर्क',
     eventsTitle: 'आपके पास के इवेंट',
+    eventsDescription:
+      'श्रेणी और स्थान के अनुसार अपने पास होने वाले इवेंट देखें: बाज़ार, संगीत, खेल, कक्षाएँ, मुलाक़ातें और मुफ़्त समुदाय दिवस।',
     eventsMatching: 'से मेल खाते इवेंट',
     searchNoMatches: 'कोई मेल नहीं। ऐसी खोज आज़माएँ:',
     noEventsMatched: 'आपके फ़िल्टर से कोई इवेंट नहीं मिला। अधिक दूरी आज़माएँ, कोई फ़िल्टर हटाएँ, या',

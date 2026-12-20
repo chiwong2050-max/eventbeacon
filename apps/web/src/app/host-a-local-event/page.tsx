@@ -15,7 +15,14 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title: 'Host a local event — EventBeacon',
       url: canonical,
-      images: [{ url: absoluteUrl('/og-image.png'), width: 1200, height: 630 }],
+      images: [
+        {
+          url: absoluteUrl('/og-image.png'),
+          width: 1200,
+          height: 630,
+          alt: 'EventBeacon logo',
+        },
+      ],
     },
   };
 }

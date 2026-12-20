@@ -9,6 +9,31 @@ import { getDict, localePath } from '@/lib/i18n';
 
 export const dynamic = 'force-dynamic';
 
+// Short FAQ near the bottom of the homepage. The same questions feed the
+// FAQPage JSON-LD, so the visible text and the structured data always match.
+const HOME_FAQS = [
+  {
+    q: 'Is EventBeacon free?',
+    a: 'Yes. Browsing is free, and listing a local event is free too. We never sell tickets or take a cut.',
+  },
+  {
+    q: 'How do I submit an event?',
+    a: 'Use the Submit an event page. A person checks every listing before it appears, usually within a day or two.',
+  },
+  {
+    q: 'Do you sell tickets?',
+    a: "No. Each event links to the organiser's own page, where you can book or find out more.",
+  },
+  {
+    q: 'How do I report an event?',
+    a: 'Open the event page and choose Report this event, or send us a note from the form in the footer.',
+  },
+  {
+    q: 'Do I need an account?',
+    a: 'No. You can browse, search, save events and submit listings without signing up.',
+  },
+];
+
 export default async function HomePage() {
   const locale = await getLocale();
   const dict = getDict(locale);
@@ -94,6 +119,41 @@ export default async function HomePage() {
             </Link>
           ))}
         </div>
+      </section>
+
+      <section className="mt-12">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: HOME_FAQS.map((f) => ({
+                '@type': 'Question',
+                name: f.q,
+                acceptedAnswer: { '@type': 'Answer', text: f.a },
+              })),
+            }),
+          }}
+        />
+        <h2 className="text-xl font-semibold mb-3">{dict.faqTitle}</h2>
+        <div className="flex flex-col gap-4">
+          {HOME_FAQS.map((f) => (
+            <div key={f.q}>
+              <h3 className="font-semibold">{f.q}</h3>
+              <p className="text-stone-700 mt-1">{f.a}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-4 text-sm text-stone-600">
+          <Link href={localePath(locale, '/faq')} className="text-[#C2571B] underline">
+            {dict.footerFaq}
+          </Link>
+          {' · '}
+          <Link href={localePath(locale, '/submit')} className="text-[#C2571B] underline">
+            {dict.submitEvent}
+          </Link>
+        </p>
       </section>
 
       <section className="mt-12">

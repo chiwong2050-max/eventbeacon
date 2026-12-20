@@ -42,12 +42,22 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   // stays out of the index (its results are a duplicate of the parent page).
   const hasQuery = QUERY_KEYS.some((k) => first(sp[k]) !== '');
   const canonical = `${SITE_URL}${localePath(locale, '/events')}`;
+  const description = dict.eventsDescription;
   return {
     title: q ? `${dict.eventsMatching} “${q}”` : dict.eventsTitle,
+    description,
     alternates: { canonical },
     openGraph: {
       url: canonical,
-      images: [{ url: absoluteUrl('/og-image.png'), width: 1200, height: 630 }],
+      description,
+      images: [
+        {
+          url: absoluteUrl('/og-image.png'),
+          width: 1200,
+          height: 630,
+          alt: 'EventBeacon logo',
+        },
+      ],
     },
     robots: hasQuery ? { index: false, follow: true } : { index: true, follow: true },
   };

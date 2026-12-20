@@ -6,15 +6,25 @@ import { absoluteUrl } from '@/lib/site';
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
+  const dict = getDict(locale);
   const canonical = absoluteUrl(localePath(locale, '/calendar'));
+  // Plain title: the root layout's template adds "— EventBeacon" once.
+  const title = dict.calendarTitle;
   return {
-    title: { absolute: 'Event calendar — EventBeacon' },
+    title,
     description: 'See how many events are on each day near you, and browse day by day.',
     alternates: { canonical: localePath(locale, '/calendar') },
     openGraph: {
-      title: 'Event calendar — EventBeacon',
+      title: `${title} — EventBeacon`,
       url: canonical,
-      images: [{ url: absoluteUrl('/og-image.png'), width: 1200, height: 630 }],
+      images: [
+        {
+          url: absoluteUrl('/og-image.png'),
+          width: 1200,
+          height: 630,
+          alt: 'EventBeacon logo',
+        },
+      ],
     },
   };
 }

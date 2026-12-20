@@ -39,7 +39,14 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title: dict.aboutTitle,
       url: localePath(locale, '/about'),
-      images: [{ url: absoluteUrl('/og-image.png'), width: 1200, height: 630 }],
+      images: [
+        {
+          url: absoluteUrl('/og-image.png'),
+          width: 1200,
+          height: 630,
+          alt: 'EventBeacon logo',
+        },
+      ],
     },
   };
 }
