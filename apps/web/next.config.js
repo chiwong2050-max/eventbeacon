@@ -45,6 +45,11 @@ const nextConfig = {
         headers: [{ key: 'Cache-Control', value: 'public, max-age=600, s-maxage=600' }],
       },
       {
+        // Child sitemaps referenced by the sitemap index.
+        source: '/sitemap/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=600, s-maxage=600' }],
+      },
+      {
         source: '/robots.txt',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=3600, s-maxage=3600' }],
       },
