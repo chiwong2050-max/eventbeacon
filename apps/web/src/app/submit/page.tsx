@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Check, ChevronLeft, ChevronRight, MapPin } from 'lucide-react';
+import Breadcrumbs from '@/components/Breadcrumbs';
 import LocationPicker from '@/components/LocationPicker';
 import { CATEGORIES, type Place } from '@/lib/events';
 import { getDict, isLocale, localePath, type Locale } from '@/lib/i18n';
@@ -423,6 +424,13 @@ export default function SubmitEventPage() {
 
   return (
     <main className="max-w-2xl mx-auto px-4 py-8">
+      <Breadcrumbs
+        locale={locale}
+        items={[
+          { name: dict.home, href: localePath(locale, '/') },
+          { name: dict.footerSubmit },
+        ]}
+      />
       <h1 className="text-2xl font-bold">{dict.submitTitle}</h1>
       <p className="text-stone-600 mt-2 mb-6">{dict.submitIntro}</p>
 
