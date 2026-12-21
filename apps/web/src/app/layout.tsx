@@ -66,6 +66,7 @@ export async function generateMetadata(): Promise<Metadata> {
     twitter: { card: 'summary_large_image', images: [{ url: siteImage, alt: 'EventBeacon logo' }] },
     icons: {
       icon: '/favicon.png',
+      apple: '/apple-touch-icon.png',
     },
   };
 }
