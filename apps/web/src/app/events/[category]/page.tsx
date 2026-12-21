@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import sql from '@/app/api/utils/sql';
 import AreaAlert from '@/components/AreaAlert';
+import Breadcrumbs from '@/components/Breadcrumbs';
 import EventCard from '@/components/EventCard';
 import { categoryFromSlug, PAGE_SIZE, areaPath, type EventRow } from '@/lib/events';
 import { getLocale } from '@/lib/locale';
@@ -106,6 +107,14 @@ export default async function CategoryPage({ params, searchParams }: Props) {
 
   return (
     <main className="max-w-5xl mx-auto px-4 py-8">
+      <Breadcrumbs
+        locale={locale}
+        items={[
+          { name: dict.home, href: localePath(locale, '/') },
+          { name: dict.eventsTitle, href: localePath(locale, '/events') },
+          { name: `${name} events` },
+        ]}
+      />
       <h1 className="text-2xl md:text-3xl font-bold">{name} events</h1>
       <p className="text-stone-600 mt-2">
         {total > 0

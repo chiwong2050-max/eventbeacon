@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import './global.css';
 import { Providers } from './providers';
 import SiteHeader from '@/components/SiteHeader';
@@ -7,6 +7,11 @@ import SiteFooter from '@/components/SiteFooter';
 import { SITE_URL, absoluteUrl } from '@/lib/site';
 import { LOCALES, isCompleteLocale, getDict, dirFor } from '@/lib/i18n';
 import { getLocaleInfo } from '@/lib/locale';
+
+// Tint mobile browser UI with the EventBeacon brand colour.
+export const viewport: Viewport = {
+  themeColor: '#C2571B',
+};
 
 // Read the locale (and the locale-stripped path) from the request headers set
 // by proxy.ts, so <html lang/dir>, canonical and hreflang are server-rendered.
