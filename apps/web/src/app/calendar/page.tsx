@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Breadcrumbs from '@/components/Breadcrumbs';
 import CalendarClient from '@/components/CalendarClient';
 import { getLocale } from '@/lib/locale';
 import { getDict, localePath } from '@/lib/i18n';
@@ -34,6 +35,10 @@ export default async function CalendarPage() {
   const dict = getDict(locale);
   return (
     <main className="max-w-5xl mx-auto px-4 py-6">
+      <Breadcrumbs
+        locale={locale}
+        items={[{ name: dict.home, href: localePath(locale, '/') }, { name: dict.navCalendar }]}
+      />
       <h1 className="text-2xl font-bold mb-2">{dict.calendarTitle}</h1>
       <p className="text-stone-600 mb-6">{dict.calendarSubtitle}</p>
       <CalendarClient locale={locale} />

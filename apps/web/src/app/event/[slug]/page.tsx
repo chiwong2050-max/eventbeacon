@@ -44,15 +44,28 @@ const CATEGORY_IMAGES: Record<string, string> = {
 };
 const DEFAULT_CARD = '/anything-uploads/0a7db28d-d99b-4754-bd87-b4d7828bf127.jpg';
 
+// Aim for a 110–155 character meta description: the event's own facts first,
+// then what the page offers. A long title is dropped before the facts are trimmed.
+function eventMetaDescription(ev: EventRow): string {
+  const place = [ev.venue_name, ev.suburb].filter(Boolean).join(', ') || 'See listing for details';
+  const price = ev.is_free ? 'Free event' : ev.price_note || 'Paid event';
+  const facts = `${formatEventDate(ev.start_at, ev.timezone)} · ${place}. ${price}.`;
+  const offers = ' See event details, map, directions and more nearby events.';
+  const max = 155;
+  const withTitle = `${ev.title} · ${facts}${offers}`;
+  if (withTitle.length <= max) return withTitle;
+  const withoutTitle = `${facts}${offers}`;
+  if (withoutTitle.length <= max) return withoutTitle;
+  return `${withoutTitle.slice(0, max - 1).trimEnd()}…`;
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const ev = await getEvent(slug);
   const locale = await getLocale();
   if (!ev) return { title: 'Event not found', robots: { index: false } };
 
-  const description = `${formatEventDate(ev.start_at, ev.timezone)} · ${
-    [ev.venue_name, ev.suburb].filter(Boolean).join(', ') || 'See listing for details'
-  }. ${ev.is_free ? 'Free event' : ev.price_note || 'Paid event'}.`.slice(0, 200);
+  const description = eventMetaDescription(ev);
   // Prefer the event's own photo, then the free page card (English pages only),
   // then the shared category/site image.
   const card =
