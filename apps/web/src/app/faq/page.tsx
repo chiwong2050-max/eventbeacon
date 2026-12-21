@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Breadcrumbs from '@/components/Breadcrumbs';
 import { getLocale } from '@/lib/locale';
 import { getDict, localePath } from '@/lib/i18n';
 import { absoluteUrl } from '@/lib/site';
@@ -130,6 +131,10 @@ export default async function FaqPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+      <Breadcrumbs
+        locale={locale}
+        items={[{ name: dict.home, href: localePath(locale, '/') }, { name: dict.footerFaq }]}
       />
       <h1 className="text-3xl font-bold">{dict.faqTitle}</h1>
       {GROUPS.map((g, gi) => (

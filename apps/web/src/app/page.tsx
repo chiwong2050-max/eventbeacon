@@ -6,6 +6,7 @@ import NewsletterSignup from '@/components/NewsletterSignup';
 import { CATEGORIES, CATEGORY_SLUGS, type EventRow } from '@/lib/events';
 import { getLocale } from '@/lib/locale';
 import { getDict, localePath } from '@/lib/i18n';
+import { absoluteUrl } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
 
@@ -38,6 +39,22 @@ export default async function HomePage() {
   const locale = await getLocale();
   const dict = getDict(locale);
 
+  // The homepage is the root of the site, so its breadcrumb trail is just
+  // Home. Rendered as JSON-LD only: a visible breadcrumb would be redundant
+  // above the hero.
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: dict.home,
+        item: absoluteUrl(localePath(locale, '/')),
+      },
+    ],
+  };
+
   let total = 0;
   let events: EventRow[] = [];
   try {
@@ -59,6 +76,10 @@ export default async function HomePage() {
 
   return (
     <main className="max-w-5xl mx-auto px-4 py-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <section className="text-center mb-8">
         <h1 className="text-3xl md:text-4xl font-bold text-stone-900">{dict.homeTitle}</h1>
         <p className="text-stone-600 mt-2 max-w-xl mx-auto">{dict.homeIntro}</p>

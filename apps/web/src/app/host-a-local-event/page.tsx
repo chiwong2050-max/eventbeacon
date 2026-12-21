@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Breadcrumbs from '@/components/Breadcrumbs';
 import { getLocale } from '@/lib/locale';
-import { localePath } from '@/lib/i18n';
+import { getDict, localePath } from '@/lib/i18n';
 import { absoluteUrl } from '@/lib/site';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -37,9 +38,15 @@ const CHECKLIST = [
   'Afterwards, thank everyone and note what to do differently next time.',
 ];
 
-export default function HostPage() {
+export default async function HostPage() {
+  const locale = await getLocale();
+  const dict = getDict(locale);
   return (
     <main className="max-w-2xl mx-auto px-4 py-10">
+      <Breadcrumbs
+        locale={locale}
+        items={[{ name: dict.home, href: localePath(locale, '/') }, { name: dict.footerHost }]}
+      />
       <h1 className="text-3xl font-bold">Host a local event</h1>
 
       <div className="mt-6 flex flex-col gap-4 text-stone-700">

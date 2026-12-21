@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import sql from '@/app/api/utils/sql';
+import Breadcrumbs from '@/components/Breadcrumbs';
 import { getLocale } from '@/lib/locale';
 import { getDict, localePath } from '@/lib/i18n';
 import { absoluteUrl } from '@/lib/site';
@@ -57,6 +58,10 @@ export default async function AboutPage() {
   const sources = await getSources();
   return (
     <main className="max-w-2xl mx-auto px-4 py-10">
+      <Breadcrumbs
+        locale={locale}
+        items={[{ name: dict.home, href: localePath(locale, '/') }, { name: dict.footerAbout }]}
+      />
       <h1 className="text-3xl font-bold">{dict.aboutTitle}</h1>
       <div className="mt-6 flex flex-col gap-4 text-stone-700">
         <p>{dict.aboutPara1}</p>
