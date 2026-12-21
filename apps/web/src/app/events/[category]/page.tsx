@@ -27,8 +27,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const total = countRows[0]?.total ?? 0;
   if (total === 0) return { title: `${name} events`, robots: { index: false } };
   const locale = await getLocale();
+  const dict = getDict(locale);
   const title = `Free ${name.toLowerCase()} events near you`;
-  const description = `${total} upcoming ${name.toLowerCase()} event${total === 1 ? '' : 's'} listed by local organisers.`;
+  const description = dict.categoryMetaDescription
+    .replace('{category}', name.toLowerCase())
+    .replace('{count}', String(total))
+    .replace('{events}', total === 1 ? dict.eventSingular : dict.eventPlural);
   const image = absoluteUrl('/og-image.png');
   return {
     title,

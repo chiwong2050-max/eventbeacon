@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   return {
     title: `Events in ${state}, ${country}`,
-    description: `Browse local events across ${state}. ${total} upcoming event${total === 1 ? '' : 's'} listed.`,
+    description: `Find free and local events across ${state}: markets, classes, community and family events. ${total} upcoming event${total === 1 ? '' : 's'} listed. Save favourites free.`,
     alternates: { canonical: canonicalPath },
     openGraph: { title: `Events in ${state}, ${country}`, url },
   };

@@ -203,6 +203,7 @@ export type Dict = {
   areaTownsAndSuburbs: string;
   areaNoTowns: string;
   areaBrowseCategoryIn: string;
+  categoryMetaDescription: string;
   areaNearby: string;
   townSingular: string;
   townPlural: string;
@@ -415,6 +416,8 @@ export const translations: Record<Locale, Dict> = {
     areaTownsAndSuburbs: 'Towns and suburbs',
     areaNoTowns: 'No towns listed for this region yet.',
     areaBrowseCategoryIn: 'Browse by category in {place}',
+    categoryMetaDescription:
+      'Find free {category} events near you: {count} upcoming {events} from local organisers. Save your favourites free on EventBeacon.',
     areaNearby: 'Nearby areas',
     townSingular: 'town',
     townPlural: 'towns',
@@ -628,6 +631,8 @@ export const translations: Record<Locale, Dict> = {
     areaTownsAndSuburbs: 'Ciudades y barrios',
     areaNoTowns: 'Aún no hay ciudades en esta región.',
     areaBrowseCategoryIn: 'Explora por categoría en {place}',
+    categoryMetaDescription:
+      'Encuentra eventos gratuitos de {category} cerca de ti: {count} {events} próximos de organizadores locales. Guarda tus favoritos gratis.',
     areaNearby: 'Zonas cercanas',
     townSingular: 'ciudad',
     townPlural: 'ciudades',
@@ -844,6 +849,8 @@ export const translations: Record<Locale, Dict> = {
     areaTownsAndSuburbs: 'Villes et quartiers',
     areaNoTowns: "Aucune ville répertoriée pour cette région pour l'instant.",
     areaBrowseCategoryIn: 'Parcourir par catégorie à {place}',
+    categoryMetaDescription:
+      'Trouvez des événements gratuits de {category} près de chez vous : {count} {events} à venir d’organisateurs locaux. Favoris gratuits.',
     areaNearby: 'Zones à proximité',
     townSingular: 'ville',
     townPlural: 'villes',
@@ -1058,6 +1065,8 @@ export const translations: Record<Locale, Dict> = {
     areaTownsAndSuburbs: 'Städte und Stadtteile',
     areaNoTowns: 'Für diese Region sind noch keine Städte aufgeführt.',
     areaBrowseCategoryIn: 'Nach Kategorie stöbern in {place}',
+    categoryMetaDescription:
+      'Finde kostenlose {category}-Veranstaltungen in deiner Nähe: {count} kommende {events} von lokalen Veranstaltern. Favoriten kostenlos speichern.',
     areaNearby: 'Orte in der Nähe',
     townSingular: 'Stadt',
     townPlural: 'Städte',
@@ -1271,6 +1280,8 @@ export const translations: Record<Locale, Dict> = {
     areaTownsAndSuburbs: 'Cidades e bairros',
     areaNoTowns: 'Ainda não há cidades nesta região.',
     areaBrowseCategoryIn: 'Navegue por categoria em {place}',
+    categoryMetaDescription:
+      'Encontre eventos gratuitos de {category} perto de você: {count} {events} próximos de organizadores locais. Guarde seus favoritos grátis.',
     areaNearby: 'Áreas próximas',
     townSingular: 'cidade',
     townPlural: 'cidades',
@@ -1485,6 +1496,8 @@ export const translations: Record<Locale, Dict> = {
     areaTownsAndSuburbs: 'Città e quartieri',
     areaNoTowns: 'Nessuna città elencata per questa regione.',
     areaBrowseCategoryIn: 'Esplora per categoria a {place}',
+    categoryMetaDescription:
+      'Trova eventi gratuiti di {category} vicino a te: {count} {events} in arrivo da organizzatori locali. Salva i tuoi preferiti gratis.',
     areaNearby: 'Zone vicine',
     townSingular: 'città',
     townPlural: 'città',
@@ -1683,6 +1696,8 @@ export const translations: Record<Locale, Dict> = {
     areaTownsAndSuburbs: '城镇和郊区',
     areaNoTowns: '该地区暂时还没有列出城镇。',
     areaBrowseCategoryIn: '浏览 {place} 的分类',
+    categoryMetaDescription:
+      '发现附近的免费{category}活动：{count} 场即将举办的活动，由本地主办方发布。浏览市集、课程、社区与家庭活动，按日期、地点和类别筛选，免费收藏喜欢的活动并随时查看详情与联系方式，EventBeacon 帮你轻松安排周末。',
     areaNearby: '附近地区',
     townSingular: '城镇',
     townPlural: '城镇',
@@ -1893,6 +1908,8 @@ export const translations: Record<Locale, Dict> = {
     areaTownsAndSuburbs: '町と地区',
     areaNoTowns: 'この地域にはまだ町が登録されていません。',
     areaBrowseCategoryIn: '{place} のカテゴリを見る',
+    categoryMetaDescription:
+      '近くの無料{category}イベントを探す：地元主催者の{events}{count}件を掲載中。マーケットや教室、コミュニティイベントを日付と場所で絞り込み、お気に入りは無料で保存して詳細をいつでも確認できます。近所のイベントを見つけて週末を楽しもう。',
     areaNearby: '近くのエリア',
     townSingular: '町',
     townPlural: '町',
@@ -2101,6 +2118,8 @@ export const translations: Record<Locale, Dict> = {
     areaTownsAndSuburbs: '마을과 교외',
     areaNoTowns: '이 지역에는 아직 등록된 마을이 없습니다.',
     areaBrowseCategoryIn: '{place}의 카테고리 찾아보기',
+    categoryMetaDescription:
+      '내 근처 무료 {category} 이벤트를 찾아보세요: 지역 주최자의 다가오는 {events} {count}개. 마켓, 클래스, 커뮤니티 행사를 날짜와 장소로 필터링하고 즐겨찾기를 무료로 저장해 언제든 확인하세요.',
     areaNearby: '주변 지역',
     townSingular: '마을',
     townPlural: '마을',
@@ -2308,6 +2327,8 @@ export const translations: Record<Locale, Dict> = {
     areaTownsAndSuburbs: 'المدن والضواحي',
     areaNoTowns: 'لا توجد مدن مدرجة لهذه المنطقة بعد.',
     areaBrowseCategoryIn: 'تصفح حسب الفئة في {place}',
+    categoryMetaDescription:
+      'اعثر على فعاليات {category} المجانية القريبة منك: {count} {events} قادمة من منظمين محليين. احفظ مفضلاتك مجانًا واطلع على التفاصيل في أي وقت.',
     areaNearby: 'المناطق القريبة',
     townSingular: 'مدينة',
     townPlural: 'مدن',
@@ -2516,6 +2537,8 @@ export const translations: Record<Locale, Dict> = {
     areaTownsAndSuburbs: 'कस्बे और उपनगर',
     areaNoTowns: 'इस क्षेत्र के लिए अभी कोई कस्बा सूचीबद्ध नहीं है।',
     areaBrowseCategoryIn: '{place} में श्रेणी के अनुसार ब्राउज़ करें',
+    categoryMetaDescription:
+      'अपने पास मुफ़्त {category} इवेंट खोजें: स्थानीय आयोजकों के {count} आगामी {events}। तारीख और जगह से फ़िल्टर करें, पसंदीदा मुफ़्त सहेजें।',
     areaNearby: 'आसपास के क्षेत्र',
     townSingular: 'कस्बा',
     townPlural: 'कस्बे',

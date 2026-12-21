@@ -88,7 +88,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       : null;
   return {
     title: `Events in ${place.suburb}${place.state_region ? `, ${place.state_region}` : ''}`,
-    description: `Find free and local events in ${place.suburb}. ${total} event${total === 1 ? '' : 's'} listed.`,
+    description: `Find free and local events in ${place.suburb}${place.state_region ? `, ${place.state_region}` : ''}: markets, classes, community and family events. ${total} event${total === 1 ? '' : 's'} listed. Save favourites free.`,
     alternates: { canonical: canonicalPath },
     openGraph: {
       title: `Events in ${place.suburb}`,

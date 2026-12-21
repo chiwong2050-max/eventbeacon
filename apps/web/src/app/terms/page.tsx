@@ -1,12 +1,22 @@
+import Breadcrumbs from '@/components/Breadcrumbs';
+import { getLocale } from '@/lib/locale';
+import { getDict, localePath } from '@/lib/i18n';
+
 export const metadata = {
   title: 'Terms of Use',
   description: 'The simple terms for using EventBeacon and submitting events.',
   alternates: { canonical: '/terms' },
 };
 
-export default function TermsPage() {
+export default async function TermsPage() {
+  const locale = await getLocale();
+  const dict = getDict(locale);
   return (
     <main className="max-w-2xl mx-auto px-4 py-10">
+      <Breadcrumbs
+        locale={locale}
+        items={[{ name: dict.home, href: localePath(locale, '/') }, { name: dict.footerTerms }]}
+      />
       <h1 className="text-3xl font-bold">Terms of Use</h1>
       <div className="mt-6 flex flex-col gap-4 text-stone-700">
         <p>

@@ -1,12 +1,22 @@
+import Breadcrumbs from '@/components/Breadcrumbs';
+import { getLocale } from '@/lib/locale';
+import { getDict, localePath } from '@/lib/i18n';
+
 export const metadata = {
   title: 'Privacy Policy',
   description: 'What EventBeacon stores, what it never does, and how to contact us.',
   alternates: { canonical: '/privacy' },
 };
 
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
+  const locale = await getLocale();
+  const dict = getDict(locale);
   return (
     <main className="max-w-2xl mx-auto px-4 py-10">
+      <Breadcrumbs
+        locale={locale}
+        items={[{ name: dict.home, href: localePath(locale, '/') }, { name: dict.footerPrivacy }]}
+      />
       <h1 className="text-3xl font-bold">Privacy Policy</h1>
       <div className="mt-6 flex flex-col gap-4 text-stone-700">
         <p>We keep things simple: we collect as little as possible.</p>
