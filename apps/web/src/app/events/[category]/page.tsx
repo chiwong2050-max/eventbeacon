@@ -17,6 +17,14 @@ type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
+// "Business and networking" → "Business & Networking" for titles.
+function categoryTitle(name: string): string {
+  return name
+    .split(' ')
+    .map((word) => (word === 'and' ? '&' : word.charAt(0).toUpperCase() + word.slice(1)))
+    .join(' ');
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category: slug } = await params;
   const name = categoryFromSlug(slug);
@@ -29,24 +37,29 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (total === 0) return { title: `${name} events`, robots: { index: false } };
   const locale = await getLocale();
   const dict = getDict(locale);
-  const title = `Free ${name.toLowerCase()} events near you`;
-  const description = dict.categoryMetaDescription
-    .replace('{category}', name.toLowerCase())
-    .replace('{count}', String(total))
-    .replace('{events}', total === 1 ? dict.eventSingular : dict.eventPlural);
+  const title = `${categoryTitle(name)} Events Near You - Free Listings`;
+  const description =
+    slug === 'business-and-networking'
+      ? `Networking, professional and industry events near you, including property networking: ${total} upcoming business events. Browse free.`
+      : dict.categoryMetaDescription
+          .replace('{category}', name.toLowerCase())
+          .replace('{count}', String(total))
+          .replace('{events}', total === 1 ? dict.eventSingular : dict.eventPlural);
   const image = absoluteUrl('/og-image.png');
+  const branded = `${title} — EventBeacon`;
   return {
-    title,
+    // The layout adds " — EventBeacon"; only keep it when the title still fits.
+    title: branded.length <= 65 ? title : { absolute: title },
     description,
     openGraph: {
-      title: `${title} — EventBeacon`,
+      title: branded.length <= 65 ? branded : title,
       description,
       url: absoluteUrl(localePath(locale, `/events/${slug}`)),
       images: [{ url: image, width: 1200, height: 630, alt: `${name} events near you` }],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${title} — EventBeacon`,
+      title: branded.length <= 65 ? branded : title,
       description,
       images: [{ url: image, alt: `${name} events near you` }],
     },
@@ -121,6 +134,12 @@ export default async function CategoryPage({ params, searchParams }: Props) {
           ? `${total} upcoming ${name.toLowerCase()} event${total === 1 ? '' : 's'} listed right now, including ${t.this_month} this month.`
           : `We don't have any ${name.toLowerCase()} events listed yet.`}
       </p>
+      {slug === 'business-and-networking' && locale === 'en' && (
+        <p className="text-stone-600 mt-2">
+          Meetups, talks, workshops and property networking for founders, freelancers and local
+          businesses.
+        </p>
+      )}
 
       <AreaAlert locale={locale} label={name} categorySlug={slug} />
 

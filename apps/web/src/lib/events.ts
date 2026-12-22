@@ -90,6 +90,88 @@ export function areaPath(country: string, state: string | null, suburb: string):
   return `/events-in/${placeSlug(country)}/${placeSlug(state || '')}/${placeSlug(suburb)}`;
 }
 
+// Compare place names without accents or case, so "Genève" matches "Geneve".
+function normalizePlaceName(value: string): string {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
+// English/common names for region values that geocoded place data stores in
+// another language, keyed by the normalised name. Unknown regions stay as-is.
+const REGION_NAMES: Record<string, string> = {
+  // Netherlands
+  'hollande-septentrionale': 'North Holland',
+  'hollande-meridionale': 'South Holland',
+  'brabant-septentrionale': 'North Brabant',
+  'brabant-meridional': 'South Brabant',
+  frise: 'Friesland',
+  gueldre: 'Gelderland',
+  limbourg: 'Limburg',
+  zelande: 'Zealand',
+  groningue: 'Groningen',
+  // Switzerland
+  geneve: 'Geneva',
+  berne: 'Bern',
+  'bale-ville': 'Basel-City',
+  'bale-campagne': 'Basel-Landschaft',
+  tessin: 'Ticino',
+  argovie: 'Aargau',
+  soleure: 'Solothurn',
+  thurgovie: 'Thurgau',
+  neuchatel: 'Neuchâtel',
+  // Germany / Austria
+  baviere: 'Bavaria',
+  bayern: 'Bavaria',
+  'bade-wurtemberg': 'Baden-Württemberg',
+  'rhinanie-du-nord-westphalie': 'North Rhine-Westphalia',
+  'bassee-saxe': 'Lower Saxony',
+  saxe: 'Saxony',
+  hambourg: 'Hamburg',
+  vienne: 'Vienna',
+  // Italy
+  milano: 'Milan',
+  roma: 'Rome',
+  firenze: 'Florence',
+  napoli: 'Naples',
+  torino: 'Turin',
+  venezia: 'Venice',
+  genova: 'Genoa',
+  // Spain
+  sevilla: 'Seville',
+  gerona: 'Girona',
+  lerida: 'Lleida',
+};
+
+// Province-level names that are not how visitors refer to the city; on a city
+// page the country is the useful label instead.
+const REGION_SHOW_COUNTRY = new Set(['hollande-septentrionale', 'hollande-meridionale']);
+
+// English/common display name for a region, used in headings and breadcrumbs.
+export function regionLabel(region: string | null | undefined): string {
+  const value = (region || '').trim();
+  if (!value) return '';
+  return REGION_NAMES[normalizePlaceName(value)] || value;
+}
+
+// Region to show next to a city: never repeat the city, and fall back to the
+// country when the region is a foreign province name visitors don't search.
+export function cityRegionLabel(
+  city: string,
+  region: string | null | undefined,
+  country: string
+): string {
+  const value = (region || '').trim();
+  if (!value) return country;
+  const key = normalizePlaceName(value);
+  if (key === normalizePlaceName(city)) return country;
+  if (REGION_SHOW_COUNTRY.has(key)) return country;
+  return regionLabel(value);
+}
+
 export function haversineKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
   const R = 6371;
   const dLat = ((lat2 - lat1) * Math.PI) / 180;

@@ -8,7 +8,15 @@ import NewsletterSignup from '@/components/NewsletterSignup';
 import PieSideImage from '@/components/PieSideImage';
 import { SITE_URL, absoluteUrl } from '@/lib/site';
 import { pieCard } from '@/lib/pie';
-import { PAGE_SIZE, areaPath, placeSlug, type EventRow, type Place } from '@/lib/events';
+import {
+  PAGE_SIZE,
+  areaPath,
+  cityRegionLabel,
+  placeSlug,
+  regionLabel,
+  type EventRow,
+  type Place,
+} from '@/lib/events';
 import { getLocale } from '@/lib/locale';
 import { getDict, localePath } from '@/lib/i18n';
 
@@ -21,6 +29,16 @@ type Props = {
 
 function deSlug(s: string): string {
   return decodeURIComponent(s).replace(/-/g, ' ');
+}
+
+// Title with the words people search for, kept under about 65 characters.
+function cityPageTitle(city: string, region: string): string {
+  const base = region ? `Events in ${city}, ${region}` : `Events in ${city}`;
+  const full = `${base}: Calendar, Things to Do & What's On`;
+  if (full.length <= 65) return full;
+  const short = `${base}: Calendar & What's On`;
+  if (short.length <= 65) return short;
+  return base;
 }
 
 // Simple {placeholder} interpolation for the dictionary's area-page copy.
@@ -86,19 +104,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           `${place.suburb} - illustrated header image`
         )
       : null;
+  const region = cityRegionLabel(place.suburb, place.state_region, place.country);
+  const title = cityPageTitle(place.suburb, region);
+  const labelled = `Events in ${place.suburb}${region ? `, ${region}` : ''}`;
+  const description = `${place.suburb} events calendar: ${total} upcoming event${total === 1 ? '' : 's'}, including concerts, markets, classes and community events. Save favourites free.`;
   return {
-    title: `Events in ${place.suburb}${place.state_region ? `, ${place.state_region}` : ''}`,
-    description: `Find free and local events in ${place.suburb}${place.state_region ? `, ${place.state_region}` : ''}: markets, classes, community and family events. ${total} event${total === 1 ? '' : 's'} listed. Save favourites free.`,
+    // The layout adds " — EventBeacon"; only keep it when the title still fits.
+    title: `${title} — EventBeacon`.length <= 65 ? title : { absolute: title },
+    description,
     alternates: { canonical: canonicalPath },
     openGraph: {
-      title: `Events in ${place.suburb}`,
+      title: labelled,
       description: `${total} upcoming local event${total === 1 ? '' : 's'} listed.`,
       url,
       ...(card ? { images: [{ url: card.og, width: 1200, height: 630, alt: card.alt }] } : {}),
     },
     twitter: {
       card: card ? 'summary_large_image' : 'summary',
-      title: `Events in ${place.suburb}`,
+      title: labelled,
       description: `${total} upcoming local event${total === 1 ? '' : 's'} listed.`,
       ...(card ? { images: [{ url: card.og, alt: card.alt }] } : {}),
     },
@@ -194,30 +217,33 @@ export default async function AreaPage({ params, searchParams }: Props) {
       ? ` ${fmt(dict.areaTopCategories, { list: topCats.map((c) => c.category.toLowerCase()).join(', ') })}`
       : '';
 
+  const region = cityRegionLabel(place.suburb, place.state_region, place.country);
+  const regionName = regionLabel(p.state);
+  const showRegionCrumb = regionName.toLowerCase() !== regionLabel(place.suburb).toLowerCase();
+  const crumbItems = [
+    { name: 'Home', item: `${SITE_URL}/` },
+    { name: place.country, item: `${SITE_URL}/events-in/${countrySlug}` },
+    ...(showRegionCrumb
+      ? [
+          {
+            name: regionName,
+            item: `${SITE_URL}/events-in/${countrySlug}/${placeSlug(p.state)}`,
+          },
+        ]
+      : []),
+    {
+      name: place.suburb,
+      item: `${SITE_URL}${areaPath(p.country, place.state_region, place.suburb)}`,
+    },
+  ];
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: deSlug(p.country),
-        item: `${SITE_URL}/events-in/${countrySlug}`,
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: deSlug(p.state),
-        item: `${SITE_URL}/events-in/${countrySlug}/${placeSlug(p.state)}`,
-      },
-      {
-        '@type': 'ListItem',
-        position: 4,
-        name: place.suburb,
-        item: `${SITE_URL}${areaPath(p.country, place.state_region, place.suburb)}`,
-      },
-    ],
+    itemListElement: crumbItems.map((crumb, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      ...crumb,
+    })),
   };
 
   return (
@@ -230,11 +256,11 @@ export default async function AreaPage({ params, searchParams }: Props) {
         href={`/events-in/${countrySlug}/${placeSlug(p.state)}`}
         className="text-sm text-[#C2571B] underline"
       >
-        ← {fmt(dict.areaEventsIn, { place: deSlug(p.state) })}
+        ← {fmt(dict.areaEventsIn, { place: regionName })}
       </Link>
       <h1 className="text-2xl md:text-3xl font-bold mt-3">
         {fmt(dict.areaEventsIn, {
-          place: place.state_region ? `${place.suburb}, ${place.state_region}` : place.suburb,
+          place: region ? `${place.suburb}, ${region}` : place.suburb,
         })}
       </h1>
       <p className="text-stone-600 mt-2">

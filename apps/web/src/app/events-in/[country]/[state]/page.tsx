@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import sql from '@/app/api/utils/sql';
-import { placeSlug } from '@/lib/events';
+import { placeSlug, regionLabel } from '@/lib/events';
 import { getLocale } from '@/lib/locale';
 import { getDict, localePath } from '@/lib/i18n';
 import { absoluteUrl } from '@/lib/site';
@@ -15,6 +15,11 @@ function deSlug(s: string): string {
   return decodeURIComponent(s).replace(/-/g, ' ');
 }
 
+// URL slugs are lower-case; show place names with normal capitalisation.
+function titleCase(s: string): string {
+  return s.replace(/\b[a-z]/g, (c) => c.toUpperCase());
+}
+
 // Simple {placeholder} interpolation for the dictionary's area-page copy.
 function fmt(template: string, vars: Record<string, string>): string {
   return template.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
@@ -24,6 +29,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await params;
   const state = deSlug(p.state);
   const country = deSlug(p.country);
+  const regionName = regionLabel(state);
+  const countryName = titleCase(country);
   const locale = await getLocale();
   const pagePath = `/events-in/${p.country}/${p.state}`;
   const canonicalPath = localePath(locale, pagePath);
@@ -36,15 +43,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const total = rows[0]?.total ?? 0;
   if (total === 0)
     return {
-      title: `Events in ${state}`,
+      title: `Events in ${regionName}`,
       robots: { index: false },
-      openGraph: { title: `Events in ${state}`, url },
+      openGraph: { title: `Events in ${regionName}`, url },
     };
   return {
-    title: `Events in ${state}, ${country}`,
-    description: `Find free and local events across ${state}: markets, classes, community and family events. ${total} upcoming event${total === 1 ? '' : 's'} listed. Save favourites free.`,
+    title: `Events in ${regionName}, ${countryName}`,
+    description: `Find free and local events across ${regionName}: markets, classes, community and family events. ${total} upcoming event${total === 1 ? '' : 's'} listed. Save favourites free.`,
     alternates: { canonical: canonicalPath },
-    openGraph: { title: `Events in ${state}, ${country}`, url },
+    openGraph: { title: `Events in ${regionName}, ${countryName}`, url },
   };
 }
 
@@ -54,6 +61,8 @@ export default async function StatePage({ params }: Props) {
   const dict = getDict(locale);
   const state = deSlug(p.state);
   const country = deSlug(p.country);
+  const regionName = regionLabel(state);
+  const countryName = titleCase(country);
 
   const totals = (await sql(
     `SELECT
@@ -95,8 +104,8 @@ export default async function StatePage({ params }: Props) {
 
   const intro =
     t.upcoming > 0
-      ? `${fmt(dict.areaUpcomingListed, { count: String(t.upcoming), events: eventWord(t.upcoming), place: state })}, ${fmt(dict.areaThisMonth, { count: String(t.this_month) })}, ${fmt(dict.areaAcrossTowns, { count: String(t.towns), towns: townWord(t.towns) })}.`
-      : fmt(dict.areaNoneYet, { place: state });
+      ? `${fmt(dict.areaUpcomingListed, { count: String(t.upcoming), events: eventWord(t.upcoming), place: regionName })}, ${fmt(dict.areaThisMonth, { count: String(t.this_month) })}, ${fmt(dict.areaAcrossTowns, { count: String(t.towns), towns: townWord(t.towns) })}.`
+      : fmt(dict.areaNoneYet, { place: regionName });
   const introCats =
     topCats.length > 0
       ? ` ${fmt(dict.areaTopCategories, { list: topCats.map((c) => c.category.toLowerCase()).join(', ') })}`
@@ -105,10 +114,10 @@ export default async function StatePage({ params }: Props) {
   return (
     <main className="max-w-5xl mx-auto px-4 py-8">
       <Link href={`/events-in/${countrySlug}`} className="text-sm text-[#C2571B] underline">
-        ← {fmt(dict.areaEventsIn, { place: country })}
+        ← {fmt(dict.areaEventsIn, { place: countryName })}
       </Link>
       <h1 className="text-2xl md:text-3xl font-bold mt-3">
-        {fmt(dict.areaEventsIn, { place: `${state}, ${country}` })}
+        {fmt(dict.areaEventsIn, { place: `${regionName}, ${countryName}` })}
       </h1>
       <p className="text-stone-600 mt-2">
         {intro}

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import sql from '@/app/api/utils/sql';
-import { placeSlug } from '@/lib/events';
+import { placeSlug, regionLabel } from '@/lib/events';
 import { getLocale } from '@/lib/locale';
 import { getDict, localePath } from '@/lib/i18n';
 import { absoluteUrl } from '@/lib/site';
@@ -136,7 +136,7 @@ export default async function CountryPage({ params }: Props) {
                   href={`/events-in/${countrySlug}/${placeSlug(s.state_region)}`}
                   className="flex items-center justify-between bg-white border border-stone-200 rounded-xl px-4 py-3 hover:bg-stone-50"
                 >
-                  <span className="font-medium text-sm">{s.state_region}</span>
+                  <span className="font-medium text-sm">{regionLabel(s.state_region)}</span>
                   <span className="text-xs text-stone-400">
                     {Number(s.events)} {eventWord(Number(s.events))}
                   </span>
