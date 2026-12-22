@@ -88,12 +88,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const pagePath = `/events-in/${p.country}/${p.state}/${p.suburb}`;
   const canonicalPath = localePath(locale, pagePath);
   const url = absoluteUrl(canonicalPath);
+  const fallbackImage = {
+    url: absoluteUrl('/og-image.png'),
+    width: 1200,
+    height: 630,
+    alt: `${place.suburb} events on EventBeacon`,
+  };
   if (total === 0)
     return {
       title: `Events in ${place.suburb}`,
       robots: { index: false },
       alternates: { canonical: canonicalPath },
-      openGraph: { title: `Events in ${place.suburb}`, url },
+      openGraph: { title: `Events in ${place.suburb}`, url, images: [fallbackImage] },
     };
   // Header card for this area page, when the worker has rendered one (English
   // pages only — the translated URLs have no cards).
@@ -108,6 +114,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = cityPageTitle(place.suburb, region);
   const labelled = `Events in ${place.suburb}${region ? `, ${region}` : ''}`;
   const description = `${place.suburb} events calendar: ${total} upcoming event${total === 1 ? '' : 's'}, including concerts, markets, classes and community events. Save favourites free.`;
+  const image = card ? { url: card.og, width: 1200, height: 630, alt: card.alt } : fallbackImage;
   return {
     // The layout adds " — EventBeacon"; only keep it when the title still fits.
     title: `${title} — EventBeacon`.length <= 65 ? title : { absolute: title },
@@ -117,13 +124,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: labelled,
       description: `${total} upcoming local event${total === 1 ? '' : 's'} listed.`,
       url,
-      ...(card ? { images: [{ url: card.og, width: 1200, height: 630, alt: card.alt }] } : {}),
+      images: [image],
     },
     twitter: {
-      card: card ? 'summary_large_image' : 'summary',
+      card: 'summary_large_image',
       title: labelled,
       description: `${total} upcoming local event${total === 1 ? '' : 's'} listed.`,
-      ...(card ? { images: [{ url: card.og, alt: card.alt }] } : {}),
+      images: [{ url: image.url, alt: image.alt }],
     },
   };
 }

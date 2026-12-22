@@ -44,6 +44,26 @@ const CATEGORY_IMAGES: Record<string, string> = {
 };
 const DEFAULT_CARD = '/anything-uploads/0a7db28d-d99b-4754-bd87-b4d7828bf127.jpg';
 
+// Two events can share a title, so the <title> also carries the date and town.
+// The town is dropped first when the title would get too long.
+function eventPageTitle(ev: EventRow): string {
+  const start = new Date(ev.start_at);
+  let date: string;
+  try {
+    date = new Intl.DateTimeFormat('en-AU', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      timeZone: ev.timezone,
+    }).format(start);
+  } catch {
+    date = start.toISOString().slice(0, 10);
+  }
+  const withPlace = ev.suburb ? `${ev.title} · ${date} · ${ev.suburb}` : `${ev.title} · ${date}`;
+  if (withPlace.length <= 65) return withPlace;
+  return `${ev.title} · ${date}`;
+}
+
 // Aim for a 110–155 character meta description: the event's own facts first,
 // then what the page offers. A long title is dropped before the facts are trimmed.
 function eventMetaDescription(ev: EventRow): string {
@@ -76,7 +96,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const url = `${SITE_URL}/event/${ev.slug}`;
 
   return {
-    title: ev.title,
+    title: eventPageTitle(ev),
     description,
     openGraph: {
       title: ev.title,

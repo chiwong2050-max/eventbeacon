@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import sql from '@/app/api/utils/sql';
+import Breadcrumbs from '@/components/Breadcrumbs';
 import { placeSlug, regionLabel } from '@/lib/events';
 import { getLocale } from '@/lib/locale';
 import { getDict, localePath } from '@/lib/i18n';
@@ -44,17 +45,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     [name, raw]
   );
   const total = rows[0]?.total ?? 0;
+  const image = {
+    url: absoluteUrl('/og-image.png'),
+    width: 1200,
+    height: 630,
+    alt: `Events in ${name} on EventBeacon`,
+  };
   if (total === 0)
     return {
       title: `Events in ${name}`,
       robots: { index: false },
-      openGraph: { title: `Events in ${name}`, url },
+      openGraph: { title: `Events in ${name}`, url, images: [image] },
     };
   return {
     title: `Events in ${name}`,
     description: `Find free and local events across ${name}: markets, classes, community and family events. ${total} upcoming event${total === 1 ? '' : 's'} listed. Save favourites free.`,
     alternates: { canonical: canonicalPath },
-    openGraph: { title: `Events in ${name}`, url },
+    openGraph: { title: `Events in ${name}`, url, images: [image] },
   };
 }
 
@@ -117,6 +124,13 @@ export default async function CountryPage({ params }: Props) {
 
   return (
     <main className="max-w-5xl mx-auto px-4 py-8">
+      <Breadcrumbs
+        locale={locale}
+        items={[
+          { name: dict.home, href: localePath(locale, '/') },
+          { name: fmt(dict.areaEventsIn, { place: name }) },
+        ]}
+      />
       <h1 className="text-2xl md:text-3xl font-bold">{fmt(dict.areaEventsIn, { place: name })}</h1>
       <p className="text-stone-600 mt-2">
         {intro}

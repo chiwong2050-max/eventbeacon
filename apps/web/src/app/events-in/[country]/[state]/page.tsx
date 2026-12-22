@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import sql from '@/app/api/utils/sql';
+import Breadcrumbs from '@/components/Breadcrumbs';
 import { placeSlug, regionLabel } from '@/lib/events';
 import { getLocale } from '@/lib/locale';
 import { getDict, localePath } from '@/lib/i18n';
@@ -53,17 +54,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     matchParams
   );
   const total = rows[0]?.total ?? 0;
+  const image = {
+    url: absoluteUrl('/og-image.png'),
+    width: 1200,
+    height: 630,
+    alt: `Events in ${regionName} on EventBeacon`,
+  };
   if (total === 0)
     return {
       title: `Events in ${regionName}`,
       robots: { index: false },
-      openGraph: { title: `Events in ${regionName}`, url },
+      openGraph: { title: `Events in ${regionName}`, url, images: [image] },
     };
   return {
     title: `Events in ${regionName}, ${countryName}`,
     description: `Find free and local events across ${regionName}: markets, classes, community and family events. ${total} upcoming event${total === 1 ? '' : 's'} listed. Save favourites free.`,
     alternates: { canonical: canonicalPath },
-    openGraph: { title: `Events in ${regionName}, ${countryName}`, url },
+    openGraph: { title: `Events in ${regionName}, ${countryName}`, url, images: [image] },
   };
 }
 
@@ -125,10 +132,18 @@ export default async function StatePage({ params }: Props) {
 
   return (
     <main className="max-w-5xl mx-auto px-4 py-8">
-      <Link href={`/events-in/${countrySlug}`} className="text-sm text-[#C2571B] underline">
-        ← {fmt(dict.areaEventsIn, { place: countryName })}
-      </Link>
-      <h1 className="text-2xl md:text-3xl font-bold mt-3">
+      <Breadcrumbs
+        locale={locale}
+        items={[
+          { name: dict.home, href: localePath(locale, '/') },
+          {
+            name: fmt(dict.areaEventsIn, { place: countryName }),
+            href: localePath(locale, `/events-in/${countrySlug}`),
+          },
+          { name: regionName },
+        ]}
+      />
+      <h1 className="text-2xl md:text-3xl font-bold">
         {fmt(dict.areaEventsIn, { place: `${regionName}, ${countryName}` })}
       </h1>
       <p className="text-stone-600 mt-2">
