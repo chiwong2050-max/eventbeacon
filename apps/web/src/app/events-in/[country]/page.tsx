@@ -15,6 +15,13 @@ function deSlug(s: string): string {
   return decodeURIComponent(s).replace(/-/g, ' ');
 }
 
+// A country can arrive spaced ("United States") or as its URL slug
+// ("united-states"). Match the stored name in either form, so names that
+// really contain a hyphen ("Guinea-Bissau") resolve too.
+function countryMatch(col: string): string {
+  return `(LOWER(${col}) = LOWER($1) OR LOWER(TRIM(REGEXP_REPLACE(${col}, '\\s+', '-', 'g'))) = LOWER($2))`;
+}
+
 // Simple {placeholder} interpolation for the dictionary's area-page copy.
 function fmt(template: string, vars: Record<string, string>): string {
   return template.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
@@ -25,6 +32,7 @@ type StateRow = { state_region: string; places: number };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { country } = await params;
   const name = deSlug(country);
+  const raw = decodeURIComponent(country);
   const locale = await getLocale();
   const pagePath = `/events-in/${country}`;
   const canonicalPath = localePath(locale, pagePath);
@@ -32,8 +40,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const rows = await sql(
     `SELECT COUNT(*)::int AS total FROM events e
      JOIN places p ON LOWER(p.suburb) = LOWER(e.suburb) AND LOWER(p.country) = LOWER(e.country)
-     WHERE e.status='published' AND e.start_at >= now() AND LOWER(p.country) = LOWER($1)`,
-    [name]
+     WHERE e.status='published' AND e.start_at >= now() AND ${countryMatch('p.country')}`,
+    [name, raw]
   );
   const total = rows[0]?.total ?? 0;
   if (total === 0)
@@ -55,6 +63,7 @@ export default async function CountryPage({ params }: Props) {
   const locale = await getLocale();
   const dict = getDict(locale);
   const name = deSlug(country);
+  const raw = decodeURIComponent(country);
 
   const states = (await sql(
     `SELECT p.state_region, COUNT(DISTINCT p.id)::int AS places,
@@ -64,19 +73,19 @@ export default async function CountryPage({ params }: Props) {
        ON LOWER(e.suburb) = LOWER(p.suburb)
       AND LOWER(COALESCE(e.state_region,'')) = LOWER(COALESCE(p.state_region,''))
       AND e.status = 'published' AND e.start_at >= now()
-     WHERE LOWER(p.country) = LOWER($1) AND p.state_region IS NOT NULL
+     WHERE ${countryMatch('p.country')} AND p.state_region IS NOT NULL
      GROUP BY p.state_region
      ORDER BY p.state_region`,
-    [name]
+    [name, raw]
   )) as (StateRow & { events: number })[];
 
   // Real totals for the intro (events matched directly on the country column).
   const totals = (await sql(
     `SELECT
-       (SELECT COUNT(*)::int FROM events WHERE status='published' AND start_at >= now() AND LOWER(country) = LOWER($1)) AS upcoming,
-       (SELECT COUNT(*)::int FROM events WHERE status='published' AND start_at >= date_trunc('month', now()) AND start_at < date_trunc('month', now()) + interval '1 month' AND LOWER(country) = LOWER($1)) AS this_month,
-       (SELECT COUNT(*)::int FROM places WHERE LOWER(country) = LOWER($1)) AS towns`,
-    [name]
+       (SELECT COUNT(*)::int FROM events WHERE status='published' AND start_at >= now() AND ${countryMatch('country')}) AS upcoming,
+       (SELECT COUNT(*)::int FROM events WHERE status='published' AND start_at >= date_trunc('month', now()) AND start_at < date_trunc('month', now()) + interval '1 month' AND ${countryMatch('country')}) AS this_month,
+       (SELECT COUNT(*)::int FROM places WHERE ${countryMatch('country')}) AS towns`,
+    [name, raw]
   )) as { upcoming: number; this_month: number; towns: number }[];
   const t = totals[0];
 
@@ -84,9 +93,9 @@ export default async function CountryPage({ params }: Props) {
   const topCats = t?.upcoming
     ? ((await sql(
         `SELECT category, COUNT(*)::int AS n FROM events
-         WHERE status='published' AND start_at >= now() AND LOWER(country) = LOWER($1)
+         WHERE status='published' AND start_at >= now() AND ${countryMatch('country')}
          GROUP BY category ORDER BY n DESC LIMIT 3`,
-        [name]
+        [name, raw]
       )) as { category: string; n: number }[])
     : [];
 

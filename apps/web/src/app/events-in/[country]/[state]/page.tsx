@@ -15,6 +15,17 @@ function deSlug(s: string): string {
   return decodeURIComponent(s).replace(/-/g, ' ');
 }
 
+// Region and country names can arrive spaced ("Castilla y León") or as their
+// URL slug ("castilla-y-león"). Match the stored name in either form, so names
+// that really contain a hyphen ("Nouvelle-Aquitaine") resolve too.
+function stateMatch(col: string): string {
+  return `(LOWER(${col}) = LOWER($1) OR LOWER(TRIM(REGEXP_REPLACE(${col}, '\\s+', '-', 'g'))) = LOWER($3))`;
+}
+
+function countryMatch(col: string): string {
+  return `(LOWER(${col}) = LOWER($2) OR LOWER(TRIM(REGEXP_REPLACE(${col}, '\\s+', '-', 'g'))) = LOWER($4))`;
+}
+
 // URL slugs are lower-case; show place names with normal capitalisation.
 function titleCase(s: string): string {
   return s.replace(/\b[a-z]/g, (c) => c.toUpperCase());
@@ -29,6 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await params;
   const state = deSlug(p.state);
   const country = deSlug(p.country);
+  const matchParams = [state, country, decodeURIComponent(p.state), decodeURIComponent(p.country)];
   const regionName = regionLabel(state);
   const countryName = titleCase(country);
   const locale = await getLocale();
@@ -37,8 +49,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const url = absoluteUrl(canonicalPath);
   const rows = await sql(
     `SELECT COUNT(*)::int AS total FROM events
-     WHERE status='published' AND start_at >= now() AND LOWER(state_region) = LOWER($1) AND LOWER(country) = LOWER($2)`,
-    [state, country]
+     WHERE status='published' AND start_at >= now() AND ${stateMatch('state_region')} AND ${countryMatch('country')}`,
+    matchParams
   );
   const total = rows[0]?.total ?? 0;
   if (total === 0)
@@ -61,15 +73,16 @@ export default async function StatePage({ params }: Props) {
   const dict = getDict(locale);
   const state = deSlug(p.state);
   const country = deSlug(p.country);
+  const matchParams = [state, country, decodeURIComponent(p.state), decodeURIComponent(p.country)];
   const regionName = regionLabel(state);
   const countryName = titleCase(country);
 
   const totals = (await sql(
     `SELECT
-       (SELECT COUNT(*)::int FROM events WHERE status='published' AND start_at >= now() AND LOWER(state_region) = LOWER($1) AND LOWER(country) = LOWER($2)) AS upcoming,
-       (SELECT COUNT(*)::int FROM events WHERE status='published' AND start_at >= date_trunc('month', now()) AND start_at < date_trunc('month', now()) + interval '1 month' AND LOWER(state_region) = LOWER($1) AND LOWER(country) = LOWER($2)) AS this_month,
-       (SELECT COUNT(*)::int FROM places WHERE LOWER(state_region) = LOWER($1) AND LOWER(country) = LOWER($2)) AS towns`,
-    [state, country]
+       (SELECT COUNT(*)::int FROM events WHERE status='published' AND start_at >= now() AND ${stateMatch('state_region')} AND ${countryMatch('country')}) AS upcoming,
+       (SELECT COUNT(*)::int FROM events WHERE status='published' AND start_at >= date_trunc('month', now()) AND start_at < date_trunc('month', now()) + interval '1 month' AND ${stateMatch('state_region')} AND ${countryMatch('country')}) AS this_month,
+       (SELECT COUNT(*)::int FROM places WHERE ${stateMatch('state_region')} AND ${countryMatch('country')}) AS towns`,
+    matchParams
   )) as { upcoming: number; this_month: number; towns: number }[];
   const t = totals[0];
   if (!t || (t.towns === 0 && t.upcoming === 0)) notFound();
@@ -77,9 +90,9 @@ export default async function StatePage({ params }: Props) {
   const topCats = t.upcoming
     ? ((await sql(
         `SELECT category, COUNT(*)::int AS n FROM events
-         WHERE status='published' AND start_at >= now() AND LOWER(state_region) = LOWER($1) AND LOWER(country) = LOWER($2)
+         WHERE status='published' AND start_at >= now() AND ${stateMatch('state_region')} AND ${countryMatch('country')}
          GROUP BY category ORDER BY n DESC LIMIT 3`,
-        [state, country]
+        matchParams
       )) as { category: string; n: number }[])
     : [];
 
@@ -91,10 +104,9 @@ export default async function StatePage({ params }: Props) {
                AND LOWER(e.suburb) = LOWER(p.suburb)
                AND LOWER(COALESCE(e.state_region,'')) = LOWER(COALESCE(p.state_region,''))) AS events
      FROM places p
-     WHERE LOWER(p.state_region) = LOWER($1) AND LOWER(p.country) = LOWER($2)
-     ORDER BY p.suburb
-     LIMIT 60`,
-    [state, country]
+     WHERE ${stateMatch('p.state_region')} AND ${countryMatch('p.country')}
+     ORDER BY p.suburb`,
+    matchParams
   )) as { suburb: string; postcode: string | null; events: number }[];
 
   const countrySlug = placeSlug(country);

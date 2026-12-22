@@ -3,7 +3,7 @@ import sql from '@/app/api/utils/sql';
 import SearchForm from '@/components/SearchForm';
 import EventCard from '@/components/EventCard';
 import NewsletterSignup from '@/components/NewsletterSignup';
-import { CATEGORIES, CATEGORY_SLUGS, type EventRow } from '@/lib/events';
+import { CATEGORIES, CATEGORY_SLUGS, placeSlug, type EventRow } from '@/lib/events';
 import { getLocale } from '@/lib/locale';
 import { getDict, localePath } from '@/lib/i18n';
 import { absoluteUrl } from '@/lib/site';
@@ -57,6 +57,7 @@ export default async function HomePage() {
 
   let total = 0;
   let events: EventRow[] = [];
+  let countries: { country: string; places: number }[] = [];
   try {
     const countRows = await sql(
       `SELECT COUNT(*)::int AS total FROM events WHERE status = 'published' AND start_at >= now()`
@@ -70,6 +71,13 @@ export default async function HomePage() {
        ORDER BY start_at ASC
        LIMIT 6`
     )) as EventRow[];
+    // Entry point for the area pages: every country with places, so the
+    // country → region → town pages are reachable by crawlers from the homepage.
+    countries = (await sql(
+      `SELECT country, COUNT(*)::int AS places FROM places
+       WHERE country IS NOT NULL AND country <> ''
+       GROUP BY country ORDER BY places DESC, country`
+    )) as { country: string; places: number }[];
   } catch (error) {
     console.error(error);
   }
@@ -141,6 +149,23 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
+
+      {countries.length > 0 && (
+        <section className="mt-12">
+          <h2 className="text-xl font-semibold mb-3">{dict.areaBrowseByCountry}</h2>
+          <div className="flex flex-wrap gap-2">
+            {countries.map((c) => (
+              <Link
+                key={c.country}
+                href={localePath(locale, `/events-in/${placeSlug(c.country)}`)}
+                className="text-sm px-3 py-1.5 rounded-full border border-stone-300 text-stone-700 hover:bg-stone-50"
+              >
+                {c.country}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="mt-12">
         <script

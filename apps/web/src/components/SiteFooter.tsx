@@ -3,11 +3,15 @@
 import { useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { getDict, localePath, type Locale } from '@/lib/i18n';
+import { getDict, localePath, isLocale, LOCALES, LOCALE_NAMES, type Locale } from '@/lib/i18n';
 
 export default function SiteFooter({ locale }: { locale: Locale }) {
   const pathname = usePathname();
   const dict = getDict(locale);
+  // The path without its language prefix, so the language links point at this
+  // same page in each language (and are crawlable <a> links, not just hreflang).
+  const segments = pathname.split('/').filter(Boolean);
+  const rest = segments[0] && isLocale(segments[0]) ? `/${segments.slice(1).join('/')}` : pathname;
   const [message, setMessage] = useState('');
   const [email, setEmail] = useState('');
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
@@ -95,6 +99,18 @@ export default function SiteFooter({ locale }: { locale: Locale }) {
             </a>
           </div>
           <p>{dict.footerBlurb}</p>
+          <nav aria-label={dict.languageAria} className="flex flex-wrap gap-x-3 gap-y-1">
+            {LOCALES.map((l) => (
+              <Link
+                key={l}
+                href={localePath(l, rest || '/')}
+                hrefLang={l}
+                className={l === locale ? 'font-semibold text-stone-800' : 'hover:underline'}
+              >
+                {LOCALE_NAMES[l]}
+              </Link>
+            ))}
+          </nav>
           <p>© {new Date().getFullYear()} EventBeacon · localeventfinder.community</p>
         </div>
       </div>
