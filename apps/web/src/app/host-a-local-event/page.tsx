@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: 'Host a local event',
     description:
       'Why small local events matter, simple tips for running one, and a printable checklist.',
-    alternates: { canonical: localePath(locale, '/host-a-local-event') },
+    alternates: { canonical: canonical },
     openGraph: {
       title: 'Host a local event — EventBeacon',
       url: canonical,

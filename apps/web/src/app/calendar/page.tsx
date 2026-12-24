@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title,
     description: 'See how many events are on each day near you, and browse day by day.',
-    alternates: { canonical: localePath(locale, '/calendar') },
+    alternates: { canonical: canonical },
     openGraph: {
       title: `${title} — EventBeacon`,
       url: canonical,

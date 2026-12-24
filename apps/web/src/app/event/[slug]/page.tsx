@@ -98,6 +98,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: eventPageTitle(ev),
     description,
+    alternates: { canonical: url },
     openGraph: {
       title: ev.title,
       description,

@@ -55,7 +55,7 @@ export async function generateMetadata(): Promise<Metadata> {
       template: '%s — EventBeacon',
     },
     description,
-    alternates: { canonical: canonicalPath, languages },
+    alternates: { canonical: canonical, languages },
     openGraph: {
       type: 'website',
       siteName: 'EventBeacon',
