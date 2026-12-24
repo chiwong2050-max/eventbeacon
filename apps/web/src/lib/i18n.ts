@@ -60,6 +60,7 @@ export type Dict = {
   footerContact: string;
   footerSubmit: string;
   footerHost: string;
+  footerMoreApps: string;
   footerBlurb: string;
   typeProblem: string;
   typeIdea: string;
@@ -257,6 +258,7 @@ export const translations: Record<Locale, Dict> = {
     footerContact: 'Contact',
     footerSubmit: 'Submit an event',
     footerHost: 'Host a local event',
+    footerMoreApps: 'More helpful apps from us',
     footerBlurb:
       "EventBeacon is a free directory of local events. We link to the organiser's page — we never sell tickets.",
     typeProblem: 'Problem',
@@ -470,6 +472,7 @@ export const translations: Record<Locale, Dict> = {
     footerContact: 'Contacto',
     footerSubmit: 'Publicar un evento',
     footerHost: 'Organiza un evento local',
+    footerMoreApps: 'Más aplicaciones útiles de nosotros',
     footerBlurb:
       'EventBeacon es un directorio gratuito de eventos locales. Enlazamos a la página del organizador: nunca vendemos entradas.',
     typeProblem: 'Problema',
@@ -687,6 +690,7 @@ export const translations: Record<Locale, Dict> = {
     footerContact: 'Contact',
     footerSubmit: 'Publier un événement',
     footerHost: 'Organiser un événement local',
+    footerMoreApps: 'Plus d’applications utiles de notre part',
     footerBlurb:
       "EventBeacon est un annuaire gratuit d'événements locaux. Nous renvoyons vers la page de l'organisateur — nous ne vendons jamais de billets.",
     typeProblem: 'Problème',
@@ -903,6 +907,7 @@ export const translations: Record<Locale, Dict> = {
     footerContact: 'Kontakt',
     footerSubmit: 'Veranstaltung eintragen',
     footerHost: 'Lokale Veranstaltung hosten',
+    footerMoreApps: 'Weitere hilfreiche Apps von uns',
     footerBlurb:
       'EventBeacon ist ein kostenloses Verzeichnis lokaler Veranstaltungen. Wir verlinken auf die Seite des Veranstalters — wir verkaufen nie Tickets.',
     typeProblem: 'Problem',
@@ -1120,6 +1125,7 @@ export const translations: Record<Locale, Dict> = {
     footerContact: 'Contato',
     footerSubmit: 'Enviar um evento',
     footerHost: 'Organizar um evento local',
+    footerMoreApps: 'Mais apps úteis nossos',
     footerBlurb:
       'EventBeacon é um diretório gratuito de eventos locais. Linkamos para a página do organizador — nunca vendemos ingressos.',
     typeProblem: 'Problema',
@@ -1334,6 +1340,7 @@ export const translations: Record<Locale, Dict> = {
     footerContact: 'Contatti',
     footerSubmit: 'Invia un evento',
     footerHost: 'Organizza un evento locale',
+    footerMoreApps: 'Altre app utili da noi',
     footerBlurb:
       'EventBeacon è una directory gratuita di eventi locali. Linkiamo alla pagina dell’organizzatore — non vendiamo mai biglietti.',
     typeProblem: 'Problema',
@@ -1548,6 +1555,7 @@ export const translations: Record<Locale, Dict> = {
     footerContact: '联系',
     footerSubmit: '提交活动',
     footerHost: '举办本地活动',
+    footerMoreApps: '我们的其他实用应用',
     footerBlurb: 'EventBeacon 是一个免费的本地活动目录。我们链接到组织者的页面——绝不售票。',
     typeProblem: '问题',
     typeIdea: '建议',
@@ -1749,6 +1757,7 @@ export const translations: Record<Locale, Dict> = {
     footerContact: 'お問い合わせ',
     footerSubmit: 'イベントを投稿',
     footerHost: '地域イベントを主催する',
+    footerMoreApps: '私たちが提供する他の便利なアプリ',
     footerBlurb:
       'EventBeacon は地域イベントの無料ディレクトリです。主催者のページにリンクし、チケットの販売は一切ありません。',
     typeProblem: '問題',
@@ -1961,6 +1970,7 @@ export const translations: Record<Locale, Dict> = {
     footerContact: '연락처',
     footerSubmit: '이벤트 등록',
     footerHost: '지역 이벤트 주최하기',
+    footerMoreApps: '저희의 다른 유용한 앱',
     footerBlurb:
       'EventBeacon은 지역 이벤트의 무료 디렉터리입니다. 주최자 페이지로 연결되며 티켓을 판매하지 않습니다.',
     typeProblem: '문제',
@@ -2171,6 +2181,7 @@ export const translations: Record<Locale, Dict> = {
     footerContact: 'اتصل بنا',
     footerSubmit: 'أضف فعالية',
     footerHost: 'نظّم فعالية محلية',
+    footerMoreApps: 'تطبيقات مفيدة أخرى منا',
     footerBlurb: 'EventBeacon دليل مجاني للفعاليات المحلية. نربط بصفة المنظم — ولا نبيع تذاكر أبداً.',
     typeProblem: 'مشكلة',
     typeIdea: 'فكرة',
@@ -2380,6 +2391,7 @@ export const translations: Record<Locale, Dict> = {
     footerContact: 'संपर्क',
     footerSubmit: 'इवेंट भेजें',
     footerHost: 'स्थानीय इवेंट आयोजित करें',
+    footerMoreApps: 'हमसे और उपयोगी ऐप्स',
     footerBlurb:
       'EventBeacon स्थानीय इवेंट की एक मुफ़्त निर्देशिका है। हम आयोजक के पेज से जोड़ते हैं — कभी टिकट नहीं बेचते।',
     typeProblem: 'समस्या',

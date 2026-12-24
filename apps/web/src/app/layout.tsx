@@ -7,6 +7,7 @@ import SiteFooter from '@/components/SiteFooter';
 import { SITE_URL, absoluteUrl } from '@/lib/site';
 import { LOCALES, isCompleteLocale, getDict, dirFor } from '@/lib/i18n';
 import { getLocaleInfo } from '@/lib/locale';
+import { getSisterApps } from '@/lib/sister-apps';
 
 // Tint mobile browser UI with the EventBeacon brand colour.
 export const viewport: Viewport = {
@@ -73,6 +74,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const { locale } = await getLocaleInfo();
+  const sisters = await getSisterApps();
   const dict = getDict(locale);
   const dir = dirFor(locale);
   const siteJsonLd = {
@@ -119,7 +121,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           <main id="main-content" className="flex-1">
             {children}
           </main>
-          <SiteFooter locale={locale} />
+          <SiteFooter locale={locale} sisters={sisters} />
         </Providers>
         <script
           dangerouslySetInnerHTML={{

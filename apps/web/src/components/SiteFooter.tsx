@@ -4,8 +4,10 @@ import { useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { getDict, localePath, isLocale, LOCALES, LOCALE_NAMES, type Locale } from '@/lib/i18n';
+import type { SisterApp } from '@/lib/sister-apps';
 
-export default function SiteFooter({ locale }: { locale: Locale }) {
+export default function SiteFooter({ locale, sisters }: { locale: Locale; sisters?: SisterApp[] }) {
+  const visibleSisters = (sisters ?? []).slice(0, 5);
   const pathname = usePathname();
   const dict = getDict(locale);
   // The path without its language prefix, so the language links point at this
@@ -114,43 +116,28 @@ export default function SiteFooter({ locale }: { locale: Locale }) {
           <p>© {new Date().getFullYear()} EventBeacon · localeventfinder.community</p>
         </div>
       </div>
-      <div className="max-w-5xl mx-auto px-4 pb-8">
-        <p className="text-sm font-semibold mb-2">Related Apps</p>
-        <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-stone-600">
-          <a
-            href="https://neighborlocal.community"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:underline"
-          >
-            LocalHive
-          </a>
-          <a
-            href="https://kindnessnearme.org"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:underline"
-          >
-            KindnessNearMe
-          </a>
-          <a
-            href="https://listnear.app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:underline"
-          >
-            ListNear
-          </a>
-          <a
-            href="https://dealpass.app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:underline"
-          >
-            DealPass
-          </a>
+      {visibleSisters.length > 0 && (
+        <div className="max-w-5xl mx-auto px-4 pb-8">
+          <p className="text-sm font-semibold mb-3">{dict.footerMoreApps}</p>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {visibleSisters.map((sister) => {
+              const href = `https://${sister.d}/?utm_source=localeventfinder.community`;
+              return (
+                <a
+                  key={sister.d}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block min-h-[44px] rounded-lg border border-stone-200 bg-white px-4 py-3 hover:border-stone-400"
+                >
+                  <span className="block font-semibold text-stone-800">{sister.n}</span>
+                  {sister.p && <span className="mt-1 block text-sm text-stone-600">{sister.p}</span>}
+                </a>
+              );
+            })}
+          </div>
         </div>
-      </div>
+      )}
     </footer>
   );
 }
