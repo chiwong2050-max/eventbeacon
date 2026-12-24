@@ -37,6 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { absolute: dict.aboutTitle },
     description:
       'What EventBeacon is, how listings work, and how we keep it free and local.',
+    alternates: { canonical: localePath(locale, '/about') },
     openGraph: {
       title: dict.aboutTitle,
       url: localePath(locale, '/about'),

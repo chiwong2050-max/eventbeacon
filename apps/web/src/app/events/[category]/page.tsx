@@ -51,6 +51,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // The layout adds " — EventBeacon"; only keep it when the title still fits.
     title: branded.length <= 65 ? title : { absolute: title },
     description,
+    alternates: { canonical: absoluteUrl(localePath(locale, `/events/${slug}`)) },
     openGraph: {
       title: branded.length <= 65 ? branded : title,
       description,
