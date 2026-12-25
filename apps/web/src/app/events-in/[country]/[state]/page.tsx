@@ -20,11 +20,11 @@ function deSlug(s: string): string {
 // URL slug ("castilla-y-león"). Match the stored name in either form, so names
 // that really contain a hyphen ("Nouvelle-Aquitaine") resolve too.
 function stateMatch(col: string): string {
-  return `(LOWER(${col}) = LOWER($1) OR LOWER(TRIM(REGEXP_REPLACE(${col}, '\\s+', '-', 'g'))) = LOWER($3))`;
+  return `(LOWER(${col}) = LOWER($1) OR LOWER(TRIM(REGEXP_REPLACE(REGEXP_REPLACE(${col}, '\\s*/+\\s*', '-', 'g'), '\\s+', '-', 'g'))) = LOWER($3))`;
 }
 
 function countryMatch(col: string): string {
-  return `(LOWER(${col}) = LOWER($2) OR LOWER(TRIM(REGEXP_REPLACE(${col}, '\\s+', '-', 'g'))) = LOWER($4))`;
+  return `(LOWER(${col}) = LOWER($2) OR LOWER(TRIM(REGEXP_REPLACE(REGEXP_REPLACE(${col}, '\\s*/+\\s*', '-', 'g'), '\\s+', '-', 'g'))) = LOWER($4))`;
 }
 
 // URL slugs are lower-case; show place names with normal capitalisation.
@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const regionName = regionLabel(state);
   const countryName = titleCase(country);
   const locale = await getLocale();
-  const pagePath = `/events-in/${p.country}/${p.state}`;
+  const pagePath = `/events-in/${placeSlug(country)}/${placeSlug(state)}`;
   const canonicalPath = localePath(locale, pagePath);
   const url = absoluteUrl(canonicalPath);
   const rows = await sql(

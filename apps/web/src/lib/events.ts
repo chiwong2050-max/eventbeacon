@@ -77,12 +77,16 @@ export function slugify(text: string): string {
     .slice(0, 80);
 }
 
-// URL slug for a place name: lower-cased, with runs of whitespace turned into
-// hyphens. Hyphens already in the name are kept ("Mt Coot-tha" → "mt-coot-tha")
-// so the generated slug matches the stored name instead of turning every
-// hyphen back into a space.
+// URL slug for a place name: lower-cased, with runs of whitespace or slashes
+// turned into a single hyphen. Hyphens already in the name are kept
+// ("Mt Coot-tha" → "mt-coot-tha"), and slashes must not create extra path
+// segments ("Fribourg/Freiburg" → "fribourg-freiburg") so area URLs resolve.
 export function placeSlug(text: string): string {
-  return text.trim().toLowerCase().replace(/\s+/g, '-');
+  return text
+    .trim()
+    .toLowerCase()
+    .replace(/\s*\/+\s*/g, '-')
+    .replace(/\s+/g, '-');
 }
 
 // Canonical path of a suburb's area page.

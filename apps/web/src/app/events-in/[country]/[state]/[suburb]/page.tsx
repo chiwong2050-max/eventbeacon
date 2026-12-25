@@ -54,13 +54,13 @@ async function getPlace(country: string, state: string, suburb: string): Promise
     `SELECT * FROM places
      WHERE (
        LOWER(country) = LOWER($1)
-       OR LOWER(TRIM(REGEXP_REPLACE(country, '\\s+', '-', 'g'))) = LOWER($4)
+       OR LOWER(TRIM(REGEXP_REPLACE(REGEXP_REPLACE(country, '\\s*/+\\s*', '-', 'g'), '\\s+', '-', 'g'))) = LOWER($4)
      ) AND (
        LOWER(state_region) = LOWER($2)
-       OR LOWER(TRIM(REGEXP_REPLACE(state_region, '\\s+', '-', 'g'))) = LOWER($5)
+       OR LOWER(TRIM(REGEXP_REPLACE(REGEXP_REPLACE(state_region, '\\s*/+\\s*', '-', 'g'), '\\s+', '-', 'g'))) = LOWER($5)
      ) AND (
        LOWER(suburb) = LOWER($3)
-       OR LOWER(TRIM(REGEXP_REPLACE(suburb, '\\s+', '-', 'g'))) = LOWER($6)
+       OR LOWER(TRIM(REGEXP_REPLACE(REGEXP_REPLACE(suburb, '\\s*/+\\s*', '-', 'g'), '\\s+', '-', 'g'))) = LOWER($6)
      )
      LIMIT 1`,
     [
@@ -85,7 +85,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   );
   const total = countRows[0]?.total ?? 0;
   const locale = await getLocale();
-  const pagePath = `/events-in/${p.country}/${p.state}/${p.suburb}`;
+  const pagePath = areaPath(place.country, place.state_region, place.suburb);
   const canonicalPath = localePath(locale, pagePath);
   const url = absoluteUrl(canonicalPath);
   const fallbackImage = {

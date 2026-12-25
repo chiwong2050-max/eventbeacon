@@ -20,7 +20,7 @@ function deSlug(s: string): string {
 // ("united-states"). Match the stored name in either form, so names that
 // really contain a hyphen ("Guinea-Bissau") resolve too.
 function countryMatch(col: string): string {
-  return `(LOWER(${col}) = LOWER($1) OR LOWER(TRIM(REGEXP_REPLACE(${col}, '\\s+', '-', 'g'))) = LOWER($2))`;
+  return `(LOWER(${col}) = LOWER($1) OR LOWER(TRIM(REGEXP_REPLACE(REGEXP_REPLACE(${col}, '\\s*/+\\s*', '-', 'g'), '\\s+', '-', 'g'))) = LOWER($2))`;
 }
 
 // Simple {placeholder} interpolation for the dictionary's area-page copy.
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const name = deSlug(country);
   const raw = decodeURIComponent(country);
   const locale = await getLocale();
-  const pagePath = `/events-in/${country}`;
+  const pagePath = `/events-in/${placeSlug(name)}`;
   const canonicalPath = localePath(locale, pagePath);
   const url = absoluteUrl(canonicalPath);
   const rows = await sql(

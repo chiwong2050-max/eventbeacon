@@ -10,6 +10,11 @@ describe('placeSlug', () => {
     expect(placeSlug('New South Wales')).toBe('new-south-wales');
     expect(placeSlug('Carlton')).toBe('carlton');
   });
+
+  it('replaces slashes so a name stays inside one URL segment', () => {
+    expect(placeSlug('Fribourg/Freiburg')).toBe('fribourg-freiburg');
+    expect(placeSlug('Valais / Wallis')).toBe('valais-wallis');
+  });
 });
 
 describe('areaPath', () => {
@@ -22,6 +27,12 @@ describe('areaPath', () => {
   it('builds plain area URLs unchanged', () => {
     expect(areaPath('Australia', 'Victoria', 'Carlton')).toBe(
       '/events-in/australia/victoria/carlton'
+    );
+  });
+
+  it('keeps bilingual region names in a single path segment', () => {
+    expect(areaPath('Switzerland', 'Fribourg/Freiburg', 'Plaffeien')).toBe(
+      '/events-in/switzerland/fribourg-freiburg/plaffeien'
     );
   });
 });
