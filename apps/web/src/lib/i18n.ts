@@ -34,6 +34,7 @@ export type Dict = {
   comingUp: string;
   eventsListed: string;
   browseByCategory: string;
+  homeExploreTitle: string;
   noEventsYet: string;
   submitFirst: string;
   menu: string;
@@ -232,6 +233,7 @@ export const translations: Record<Locale, Dict> = {
     comingUp: 'Coming up near you',
     eventsListed: 'events listed',
     browseByCategory: 'Browse by category',
+    homeExploreTitle: 'Explore EventBeacon',
     noEventsYet: 'No events listed yet. Be the first —',
     submitFirst: 'submit a local event',
     menu: 'Menu',
@@ -445,6 +447,7 @@ export const translations: Record<Locale, Dict> = {
     comingUp: 'Próximamente cerca de ti',
     eventsListed: 'eventos publicados',
     browseByCategory: 'Explorar por categoría',
+    homeExploreTitle: 'Explora EventBeacon',
     noEventsYet: 'Aún no hay eventos publicados. Sé el primero:',
     submitFirst: 'envía un evento local',
     menu: 'Menú',
@@ -661,6 +664,7 @@ export const translations: Record<Locale, Dict> = {
     comingUp: 'À venir près de chez vous',
     eventsListed: 'événements listés',
     browseByCategory: 'Parcourir par catégorie',
+    homeExploreTitle: 'Explorer EventBeacon',
     noEventsYet: "Aucun événement pour l'instant. Soyez le premier :",
     submitFirst: 'proposer un événement local',
     menu: 'Menu',
@@ -880,6 +884,7 @@ export const translations: Record<Locale, Dict> = {
     comingUp: 'Demnächst in deiner Nähe',
     eventsListed: 'Veranstaltungen gelistet',
     browseByCategory: 'Nach Kategorie stöbern',
+    homeExploreTitle: 'EventBeacon entdecken',
     noEventsYet: 'Noch keine Veranstaltungen. Sei der Erste:',
     submitFirst: 'lokale Veranstaltung eintragen',
     menu: 'Menü',
@@ -1097,6 +1102,7 @@ export const translations: Record<Locale, Dict> = {
     comingUp: 'Em breve perto de você',
     eventsListed: 'eventos listados',
     browseByCategory: 'Explorar por categoria',
+    homeExploreTitle: 'Explore o EventBeacon',
     noEventsYet: 'Ainda não há eventos. Seja o primeiro:',
     submitFirst: 'envie um evento local',
     menu: 'Menu',
@@ -1313,6 +1319,7 @@ export const translations: Record<Locale, Dict> = {
     comingUp: 'In arrivo vicino a te',
     eventsListed: 'eventi elencati',
     browseByCategory: 'Sfoglia per categoria',
+    homeExploreTitle: 'Esplora EventBeacon',
     noEventsYet: 'Ancora nessun evento. Sii il primo:',
     submitFirst: 'proponi un evento locale',
     menu: 'Menu',
@@ -1529,6 +1536,7 @@ export const translations: Record<Locale, Dict> = {
     comingUp: '您附近即将举行',
     eventsListed: '个活动已列出',
     browseByCategory: '按类别浏览',
+    homeExploreTitle: '探索 EventBeacon',
     noEventsYet: '还没有活动。成为第一个：',
     submitFirst: '提交本地活动',
     menu: '菜单',
@@ -1731,6 +1739,7 @@ export const translations: Record<Locale, Dict> = {
     comingUp: 'お近くで開催予定',
     eventsListed: '件のイベントを掲載',
     browseByCategory: 'カテゴリで探す',
+    homeExploreTitle: 'EventBeacon を探索',
     noEventsYet: 'まだイベントがありません。最初の投稿を：',
     submitFirst: '地域のイベントを投稿する',
     menu: 'メニュー',
@@ -1944,6 +1953,7 @@ export const translations: Record<Locale, Dict> = {
     comingUp: '곧 다가오는 이벤트',
     eventsListed: '개의 이벤트 등록됨',
     browseByCategory: '카테고리별 탐색',
+    homeExploreTitle: 'EventBeacon 둘러보기',
     noEventsYet: '아직 이벤트가 없습니다. 첫 번째가 되어보세요:',
     submitFirst: '지역 이벤트 등록하기',
     menu: '메뉴',
@@ -2155,6 +2165,7 @@ export const translations: Record<Locale, Dict> = {
     comingUp: 'قريباً بالقرب منك',
     eventsListed: 'فعالية مدرجة',
     browseByCategory: 'تصفح حسب الفئة',
+    homeExploreTitle: 'استكشف EventBeacon',
     noEventsYet: 'لا توجد فعاليات بعد. كن الأول:',
     submitFirst: 'أضف فعالية محلية',
     menu: 'القائمة',
@@ -2365,6 +2376,7 @@ export const translations: Record<Locale, Dict> = {
     comingUp: 'आपके पास आने वाले',
     eventsListed: 'इवेंट सूचीबद्ध',
     browseByCategory: 'श्रेणी से ब्राउज़ करें',
+    homeExploreTitle: 'EventBeacon को जानें',
     noEventsYet: 'अभी कोई इवेंट नहीं। पहले बनें:',
     submitFirst: 'स्थानीय इवेंट भेजें',
     menu: 'मेनू',

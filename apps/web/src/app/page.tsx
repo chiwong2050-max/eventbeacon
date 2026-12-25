@@ -95,6 +95,26 @@ export default async function HomePage() {
 
       <SearchForm locale={locale} />
 
+      <section className="mt-6">
+        <h2 className="text-xl font-semibold mb-3">{dict.homeExploreTitle}</h2>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { href: '/browse', label: dict.navBrowse },
+            { href: '/calendar', label: dict.navCalendar },
+            { href: '/saved', label: dict.navSaved },
+            { href: '/host-a-local-event', label: dict.navHost },
+          ].map((item) => (
+            <Link
+              key={item.href}
+              href={localePath(locale, item.href)}
+              className="block bg-white border border-stone-200 rounded-2xl p-4 font-semibold hover:border-[#C2571B] hover:shadow-sm transition"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </div>
+      </section>
+
       <section className="mt-10">
         <div className="flex items-baseline justify-between mb-4">
           <h2 className="text-xl font-semibold">{dict.comingUp}</h2>

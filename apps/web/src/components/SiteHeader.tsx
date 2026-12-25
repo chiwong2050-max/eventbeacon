@@ -30,6 +30,12 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
             <LanguageSwitcher current={locale} />
           </div>
           <Link
+            href={localePath(locale, '/browse')}
+            className="hidden sm:inline-flex text-sm px-4 py-2 rounded-full border border-stone-300 text-stone-700 hover:bg-stone-50 min-h-[44px] items-center"
+          >
+            {dict.navBrowse}
+          </Link>
+          <Link
             href={localePath(locale, '/submit')}
             className="hidden sm:inline-flex text-sm px-4 py-2 rounded-full border border-stone-300 text-stone-700 hover:bg-stone-50 min-h-[44px] items-center"
           >
