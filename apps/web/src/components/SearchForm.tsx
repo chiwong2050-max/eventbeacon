@@ -105,7 +105,7 @@ export default function SearchForm({ initialCategory = '', locale = 'en' }: Prop
               onChange={(e) => setQ(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && search()}
               placeholder={ui.searchPlaceholder}
-              className="flex-1 border border-stone-300 rounded-lg px-3 py-2"
+              className="flex-1 min-w-0 border border-stone-300 rounded-lg px-3 py-2"
             />
             <button
               type="button"
@@ -117,7 +117,7 @@ export default function SearchForm({ initialCategory = '', locale = 'en' }: Prop
             </button>
             <button
               onClick={search}
-              className="px-5 py-2 rounded-lg bg-[#C2571B] text-white font-medium hover:bg-[#a94a16]"
+              className="shrink-0 px-3 sm:px-5 py-2 rounded-lg bg-[#C2571B] text-white font-medium hover:bg-[#a94a16]"
             >
               <Search size={16} className="inline mr-1 -mt-0.5" />
               {ui.searchButton}

@@ -115,6 +115,9 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* layout-batch1-20261228: long homepage sections kept in the page (SEO links intact) behind one closed toggle so phones see search + explore first. Undo: bash /root/bk/layout-batch1-20261228/UNDO.sh --yes */}
+      <details className="mt-8 rounded-2xl border border-stone-200 bg-white px-4 py-1">
+        <summary className="cursor-pointer py-3 text-lg font-semibold text-stone-900">More events, categories &amp; FAQ</summary>
       <section className="mt-10">
         <div className="flex items-baseline justify-between mb-4">
           <h2 className="text-xl font-semibold">{dict.comingUp}</h2>
@@ -225,6 +228,7 @@ export default async function HomePage() {
       <section className="mt-12">
         <NewsletterSignup locale={locale} />
       </section>
+      </details>
     </main>
   );
 }
